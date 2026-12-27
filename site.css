@@ -278,6 +278,20 @@ figcaption {
 .news-list li {
   margin-bottom: .62rem;
 }
+.publication-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin: 2rem 0 .7rem;
+}
+.publication-heading h2 {
+  margin: 0;
+}
+.publication-dblp {
+  font-size: .9rem;
+  font-weight: 500;
+}
 .publication-list {
   padding-inline-start: 0;
 }
