@@ -637,21 +637,49 @@ picture {
 .footnote-reference a {
   text-decoration: none;
 }
-/* The course title gem doubles as a link to the note. */
+/* Immediate, theme-aware tooltip for the course-title gem. */
 #title-note-ref {
+  position: relative;
+}
+#title-note-ref .title-gem-icon {
+  display: inline-block;
   transition: transform 150ms ease;
   transform-origin: center;
 }
+#title-note-ref .title-gem-tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + .35rem);
+  z-index: 4;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: .3rem .5rem;
+  border: 1px solid var(--border);
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: .8rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
 @media (hover: hover) {
-  #title-note-ref:hover {
-    transform: scale(1.25);
+  #title-note-ref:hover .title-gem-icon {
+    transform: scale(1.5);
+  }
+  #title-note-ref:hover .title-gem-tooltip {
+    visibility: visible;
   }
 }
-#title-note-ref:focus-visible {
-  transform: scale(1.25);
+#title-note-ref:focus-visible .title-gem-icon {
+  transform: scale(1.5);
+}
+#title-note-ref:focus-visible .title-gem-tooltip {
+  visibility: visible;
 }
 @media (prefers-reduced-motion: reduce) {
-  #title-note-ref {
+  #title-note-ref .title-gem-icon {
     transition: none;
   }
 }
