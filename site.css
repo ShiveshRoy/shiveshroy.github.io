@@ -457,7 +457,7 @@ figcaption {
 }
 .thesis-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 120px;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 24%);
   align-items: center;
   column-gap: clamp(1rem, 3vw, 1.75rem);
   row-gap: .75rem;
@@ -467,12 +467,12 @@ figcaption {
   display: block;
   justify-self: end;
   width: 100%;
-  max-width: 120px;
+  max-width: 230px;
   min-width: 0;
 }
 .thesis-cover {
   display: block;
-  max-width: 120px;
+  max-width: 230px;
   width: 100%;
   height: auto;
   border: 1px solid var(--border);
@@ -499,6 +499,16 @@ figcaption {
 }
 .contact a {
   overflow-wrap: anywhere;
+}
+.contact h3 {
+  margin: 1rem 0 .3rem;
+  color: var(--text);
+  font-size: 1.035rem;
+  font-weight: 600;
+}
+.contact address {
+  font-style: normal;
+  line-height: 1.6;
 }
 .contact-preferred {
   margin-inline-start: .6rem;
@@ -567,12 +577,19 @@ picture {
   color: var(--accent);
 }
 .syllabus-topic {
-  margin: 1.12rem 0 .25rem;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  column-gap: .25rem;
+  margin: 1.12rem 0 .25rem .4rem;
   font-size: 1.035rem;
   font-weight: 600;
   color: var(--text);
 }
+.syllabus-number {
+  white-space: nowrap;
+}
 .syllabus-topic + p {
+  margin-inline-start: 2.15rem;
   margin-bottom: .7rem;
 }
 .grade-table {
@@ -714,7 +731,7 @@ picture {
     margin: 0;
   }
   .thesis-layout {
-    grid-template-columns: minmax(0, 1fr) 96px;
+    grid-template-columns: minmax(0, 1fr) 150px;
     column-gap: .9rem;
   }
   .publication-resources {
@@ -729,6 +746,12 @@ picture {
   .course-page section + section {
     margin-top: 1.8rem;
   }
+  .syllabus-topic {
+    margin-inline-start: 0;
+  }
+  .syllabus-topic + p {
+    margin-inline-start: 1.75rem;
+  }
 }
 @media (max-width: 480px) {
   .thesis-layout {
@@ -736,7 +759,7 @@ picture {
   }
   .thesis-cover-link,
   .thesis-cover {
-    max-width: 110px;
+    max-width: 190px;
     justify-self: start;
   }
   .course-details {
