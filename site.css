@@ -343,6 +343,9 @@ figcaption {
 .publication-conference {
   font-weight: 650;
 }
+.publication-location {
+  white-space: nowrap;
+}
 .publication-resources {
   display: inline-flex;
   flex-wrap: wrap;
@@ -454,14 +457,15 @@ figcaption {
 }
 .thesis-layout {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  align-items: center;
   column-gap: clamp(1rem, 3vw, 1.75rem);
   row-gap: .75rem;
   margin: .8rem 0 1.75rem;
 }
 .thesis-cover-link {
   display: block;
+  justify-self: end;
   width: 100%;
   max-width: 120px;
   min-width: 0;
@@ -528,17 +532,30 @@ picture {
   font-weight: 550;
 }
 .course-details {
-  list-style: none;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: .18rem 1rem;
   margin: .35rem 0 0;
   padding: 0;
   color: var(--text);
 }
-.course-details li {
-  margin: .18rem 0;
-  padding: 0;
-}
-.course-details strong {
+.course-details dt {
   color: var(--accent);
+  font-weight: 700;
+}
+.course-details dd {
+  margin: 0;
+  min-width: 0;
+}
+.course-lecturer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .95rem;
+}
+.course-email {
+  min-width: 0;
 }
 .course-page section + section {
   margin-top: 2.1rem;
@@ -697,7 +714,7 @@ picture {
     margin: 0;
   }
   .thesis-layout {
-    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 96px;
     column-gap: .9rem;
   }
   .publication-resources {
@@ -713,13 +730,17 @@ picture {
     margin-top: 1.8rem;
   }
 }
-@media (max-width: 370px) {
+@media (max-width: 480px) {
   .thesis-layout {
     grid-template-columns: minmax(0, 1fr);
   }
   .thesis-cover-link,
   .thesis-cover {
     max-width: 110px;
+    justify-self: start;
+  }
+  .course-details {
+    column-gap: .65rem;
   }
 }
 @media print {
@@ -786,7 +807,7 @@ picture {
   margin-top: 1.9rem;
 }
 .links-page h2:first-of-type {
-  margin-top: 1.45rem;
+  margin-top: 0;
 }
 .links-page li {
   margin-bottom: .68rem;

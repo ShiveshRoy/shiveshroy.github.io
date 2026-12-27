@@ -17,7 +17,7 @@ try {
 }
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2a583bee8b">
-<link rel="stylesheet" href="site.css?v=11afd6a95e">
+<link rel="stylesheet" href="site.css?v=fec044f1">
 <script src="theme.js?v=9beecdfcfe" defer></script>
 </head>
 <body id="top" class="page-gga">
@@ -34,33 +34,27 @@ try {
 <main class="site-main" id="main-content">
 <article id="course-text" class="course-page"><header class="course-header"><h1 id="gems-in-graph-algorithms-gga-spring-2027">Gems<sup class="footnote-reference"><a href="#title-note" id="title-note-ref" aria-label="Read note on the course title">*</a></sup> in Graph Algorithms</h1>
 <p class="course-semester">Spring 2027</p>
-<ul class="course-details">
-<li>
-<strong>Lecturer:</strong> Shivesh Roy (skroy [at] cmi [dot] ac [dot] in)</li>
-<li>
-<strong>Venue:</strong> Lecture Hall 801</li>
-<li>
-<strong>Class meetings:</strong> Mondays and Thursdays, 15:30–16:45</li>
-</ul>
-</header><nav class="course-jump" aria-label="Course sections"><a href="#course-description">Description</a><a href="#who-should-take-this-course">Who should take this course?</a><a href="#prerequisites">Prerequisites</a><a href="#learning-outcomes">Learning outcomes</a><a href="#tentative-syllabus">Syllabus</a><a href="#teaching-methodology">Teaching methodology</a><a href="#tentative-evaluation-scheme">Evaluation</a><a href="#resources">Resources</a></nav><section aria-labelledby="course-description"><h2 id="course-description">Course Description</h2>
+<dl class="course-details">
+<dt>Lecturer:</dt>
+<dd class="course-lecturer"><span>Shivesh Roy</span><span class="course-email">(skroy [at] cmi [dot] ac [dot] in)</span></dd>
+<dt>Venue:</dt>
+<dd>Lecture Hall 801</dd>
+<dt>Class meetings:</dt>
+<dd>Mondays and Thursdays, 15:30–16:45</dd>
+</dl>
+</header><nav class="course-jump" aria-label="Course sections"><a href="#course-description">Description</a><a href="#prerequisites">Prerequisites</a><a href="#learning-outcomes">Learning outcomes</a><a href="#tentative-syllabus">Syllabus</a><a href="#tentative-evaluation-scheme">Evaluation</a><a href="#resources">Resources</a></nav><section aria-labelledby="course-description"><h2 id="course-description">Course Description</h2>
 <p>This course is intended as a second course in algorithms for students who have completed an introductory algorithms course. We will study a selection of fundamental and elegant graph algorithms that go beyond those typically encountered in a first course, with particular emphasis on understanding the ideas behind their design, proving their correctness, and analyzing their running times.</p>
 <p>A central theme of the course is the interplay between graph theory and algorithm design. Often, the key to designing an efficient algorithm lies in discovering a structural property of the underlying graph, finding a suitable representation of the problem, or viewing a familiar problem from a different perspective.</p>
 <p>For instance, we will see how a single tree can encode the minimum-cut values between every pair of vertices in an undirected graph, how a simple randomized algorithm can find a global minimum cut, and how the structural properties of planar graphs can be exploited to design efficient approximation algorithms for certain computationally hard problems.</p>
 <p>The broader aim of the course is to help students appreciate the elegance and beauty of algorithmic ideas, understand how these ideas can be adapted to solve other problems, and develop their own approaches to algorithm design.</p>
-</section><section aria-labelledby="who-should-take-this-course"><h2 id="who-should-take-this-course">Who Should Take This Course?</h2>
-<p>If you enjoyed your introductory algorithms course and would like to explore algorithm design in greater depth, this course may be of interest to you. It should particularly appeal to students who enjoy mathematical problem solving, graph theory, combinatorics, and understanding the ideas behind efficient algorithms.</p>
-<p>The course may also be valuable for students interested in pursuing research in theoretical computer science. Through exposure to classical algorithms and selected research papers, students will have an opportunity to become familiar with how algorithmic ideas are developed, analyzed, and communicated in the research literature.</p>
-<p>More generally, the course aims to strengthen mathematical reasoning, independent problem solving, and the ability to develop and communicate rigorous arguments. These skills are valuable in advanced coursework and research.</p>
 </section><section aria-labelledby="prerequisites"><h2 id="prerequisites">Prerequisites</h2>
-<p><strong class="course-accent">An introductory course in data structures and algorithms is sufficient.</strong> Students are expected to be familiar with basic graph terminology, graph traversal techniques, fundamental algorithm design paradigms, and running-time analysis.</p>
-<p>The course will primarily focus on mathematical reasoning, algorithm design, correctness proofs, and problem solving.</p>
+<p><strong>An introductory course in data structures and algorithms is sufficient.</strong></p>
 </section><section aria-labelledby="learning-outcomes"><h2 id="learning-outcomes">Learning Outcomes</h2>
 <p>By the end of the course, students should be able to:</p>
 <ul>
 <li>Identify and exploit structural properties of graphs to design efficient algorithms.</li>
 <li>Recognize the underlying ideas behind classical graph algorithms and adapt these ideas to solve new and unfamiliar problems.</li>
 <li>Develop rigorous correctness proofs and analyze the running times of graph algorithms.</li>
-<li>Understand how structural restrictions on graphs can be exploited to obtain efficient exact and approximation algorithms for computationally hard problems.</li>
 <li>Read and understand research papers in graph algorithms, identify their key technical contributions, and communicate these ideas effectively.</li>
 </ul>
 </section><section aria-labelledby="tentative-syllabus"><h2 id="tentative-syllabus">Tentative Syllabus</h2>
@@ -94,9 +88,6 @@ try {
 <h3 id="14-bakers-technique-and-approximation-schemes-for-planar-graphs" class="syllabus-topic">14. Baker’s Technique and Approximation Schemes for Planar Graphs</h3>
 <p>We will explore how graph structure can be exploited to obtain solutions arbitrarily close to optimal for certain NP-hard problems on planar graphs. In particular, we will study Baker’s layering and shifting technique and its applications to approximation schemes for independent set problems.</p>
 <p><strong class="course-accent">Note:</strong> The extent to which individual topics are covered may vary depending on the pace of the course and the time allocated to student presentations.</p>
-</section><section aria-labelledby="teaching-methodology"><h2 id="teaching-methodology">Teaching Methodology</h2>
-<p>The lectures will emphasize the motivation behind an algorithm, the process of developing its central ideas, and the mathematical arguments that establish its correctness and running time. Students are encouraged to actively participate in discussions, question the arguments presented in class, suggest alternative approaches, and explore whether an idea developed for one problem can be applied to another.</p>
-<p>Practice assignments will provide opportunities to engage with the material beyond the lectures, develop independent problem-solving skills, and explore extensions and applications of the algorithms discussed in class.</p>
 </section><section aria-labelledby="tentative-evaluation-scheme"><h2 id="tentative-evaluation-scheme">Tentative Evaluation Scheme</h2>
 <table class="grade-table" aria-labelledby="tentative-evaluation-scheme"><tbody>
 <tr>
@@ -124,21 +115,17 @@ try {
 <td>25%</td>
 </tr>
 </tbody></table>
-<p class="course-assessment-note"><strong class="course-accent">Practice assignments will not contribute to the final grade.</strong></p>
 <p><strong class="course-accent">Paper presentations may be individual or in groups.</strong> The presentation format and any necessary adjustments to the evaluation scheme will be finalized once the class size is known.</p>
 <h3 id="examinations-and-quizzes">Examinations and Quizzes</h3>
 <p>The examinations and quizzes will primarily assess students’ understanding of the algorithms and techniques discussed in class, their ability to develop rigorous mathematical arguments, and their ability to apply these ideas to unfamiliar problems.</p>
 <h3 id="practice-assignments">Practice Assignments</h3>
-<p>Given the widespread use of AI tools, assignments will be provided periodically for ungraded practice. Solutions will be made available subsequently. Students are strongly encouraged to attempt the problems independently before consulting the solutions or using AI tools.</p>
-<p>Working through these problems is an important part of developing algorithmic intuition and mathematical problem-solving skills. The questions in the quizzes and examinations are expected to be comparable in difficulty to those in the practice assignments.</p>
+<p>Given the widespread use of AI tools, assignments will be provided periodically for practice. <strong class="course-accent">Practice assignments will not contribute to the final grade.</strong> Solutions will be made available subsequently. Students are strongly encouraged to <span class="course-accent">attempt the problems independently</span> before consulting the solutions or using AI tools.</p>
+<p>Working through these problems is an important part of developing algorithmic intuition and mathematical problem-solving skills. <span class="course-accent">The questions in the quizzes and examinations are expected to be comparable in difficulty to those in the practice assignments.</span></p>
 <h3 id="class-participation">Class Participation</h3>
-<p>Active engagement in classroom discussions is an important part of the course. Students are encouraged to ask questions, share their observations, suggest alternative approaches, and discuss the mathematical ideas behind the algorithms. A small proportion of the overall evaluation is intended to encourage such participation.</p>
+<p>Active engagement in classroom discussions is an important part of the course. Students are encouraged to <span class="course-accent">ask questions, share their observations, suggest alternative approaches, and discuss the mathematical ideas</span> behind the algorithms. A small proportion of the overall evaluation is intended to encourage such participation.</p>
 <h3 id="paper-presentations">Paper Presentations</h3>
-<p>An objective of this course is to give students some experience in reading and understanding research papers in algorithms.</p>
-<p>A list of selected research papers related to the course topics will be made available, from which students may choose a paper to read and present. This exercise is intended to help students explore a topic of their interest in greater depth, identify the key contributions of a research paper, understand its technical ideas, and explain them clearly to others.</p>
-<p>During the course, if you come across a research paper that interests you and is relevant to the course, feel free to discuss it with me. If we agree, you may present that paper instead.</p>
-<p>The presentations will also provide an opportunity for students to receive constructive feedback on their understanding of the material, their approach to reading research papers, and their presentation skills.</p>
-<p>If required, some regular lecture slots may be set aside for student presentations.</p>
+<p>An objective of this course is to give students some experience in reading and understanding research papers in algorithms. A list of selected research papers related to the course topics will be made available, from which students may choose a paper to read and present. The aim is to <span class="course-accent">help students explore a topic of their interest in greater depth, identify the key contributions of a research paper, understand its technical ideas, and explain them clearly to others.</span></p>
+<p>During the course, if you come across a research paper that interests you and is relevant to the course, feel free to discuss it with me. If we agree, you may present that paper instead. The presentations will also provide an opportunity for students to receive constructive feedback on their understanding of the material, their approach to reading research papers, and their presentation skills. If required, some regular lecture slots may be set aside for student presentations.</p>
 </section><section aria-labelledby="resources"><h2 id="resources">Resources</h2>
 <p>There is no prescribed textbook for this course. We will draw upon lecture notes, research papers, and relevant monographs. Appropriate reading material will be made available as the course progresses.</p>
 </section><aside class="course-footnote" aria-label="Note on the course title"><hr class="footnote-rule">
