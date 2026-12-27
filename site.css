@@ -637,6 +637,24 @@ picture {
 .footnote-reference a {
   text-decoration: none;
 }
+/* The course title gem doubles as a link to the note. */
+#title-note-ref {
+  transition: transform 150ms ease;
+  transform-origin: center;
+}
+@media (hover: hover) {
+  #title-note-ref:hover {
+    transform: scale(1.15);
+  }
+}
+#title-note-ref:focus-visible {
+  transform: scale(1.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  #title-note-ref {
+    transition: none;
+  }
+}
 .course-footnote {
   margin-top: 2rem;
 }
