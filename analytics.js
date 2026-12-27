@@ -1,7 +1,8 @@
-/* Google Analytics 4: regional consent defaults, no automatic notice. */
+/* Google Analytics 4 and GoatCounter: shared privacy controls, no automatic notice. */
 (() => {
   'use strict';
   const measurementId = 'G-GYT1HV6H2E';
+  const goatCounterEndpoint = 'https://shiveshroy.goatcounter.com/count';
   const preferenceKey = 'academic-site-analytics-v1';
   const disableKey = 'ga-disable-' + measurementId;
   // Do not enable analytics cookies by default in the EEA, UK or Switzerland.
@@ -72,6 +73,19 @@
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
     document.head.appendChild(tag);
+
+    // GoatCounter is cookieless. Share the existing opt-out and count only
+    // the page path (not arbitrary query values) to keep reports concise.
+    window.goatcounter = {
+      no_events: true,
+      path: () => browserOptOut || preference === 'decline' || window[disableKey]
+        ? null : location.pathname
+    };
+    const goatTag = document.createElement('script');
+    goatTag.async = true;
+    goatTag.setAttribute('data-goatcounter', goatCounterEndpoint);
+    goatTag.src = 'https://gc.zgo.at/count.js';
+    document.head.appendChild(goatTag);
   }
 
   function stopAnalytics() {
@@ -100,7 +114,7 @@
   notice.setAttribute('aria-labelledby', 'analytics-notice-title');
   notice.hidden = true;
   notice.innerHTML = `<p id="analytics-notice-title" class="analytics-notice-title">Optional website analytics</p>
-<p>This website uses Google Analytics to understand visits, page usage, approximate location, and device information. Analytics cookies are used according to regional settings and your choice; limited measurement without analytics cookies may occur where cookies are disabled. You can disable analytics anytime without affecting access to the site. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google processes data</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>.</p>
+<p>This website uses Google Analytics and GoatCounter to understand visits, page usage, approximate location, and device information. Google Analytics uses analytics cookies according to regional settings and your choice; limited cookieless measurement may occur where cookies are disabled. GoatCounter measures traffic without setting visitor cookies. You can disable both services anytime without affecting access to the site. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google processes data</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy</a> · <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter privacy policy</a>.</p>
 <p class="analytics-status" aria-live="polite"></p>
 <div class="analytics-actions"><button type="button" data-analytics-choice="decline">Disable analytics</button><button type="button" data-analytics-choice="allow">Allow analytics</button></div>`;
   document.body.appendChild(notice);
