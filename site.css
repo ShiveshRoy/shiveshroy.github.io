@@ -684,6 +684,28 @@ picture {
 .links-page li strong a {
   font-weight: inherit;
 }
+/* Desktop-only sticky header; leave the mobile header and thesis layout unchanged. */
+@media screen and (min-width: 851px) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .thesis-layout {
+    grid-template-columns: minmax(0, 1fr) 175px;
+    margin-block-end: 1.1rem;
+  }
+  .thesis-cover-link,
+  .thesis-cover {
+    max-width: 175px;
+  }
+  .thesis-section + .publication-heading {
+    margin-block-start: 1.4rem;
+  }
+}
 @media (max-width: 850px) {
   .header-inner {
     display: grid;
