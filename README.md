@@ -2,7 +2,7 @@
 
 Live website: [shiveshroy.github.io](https://shiveshroy.github.io/)
 
-This is a simple static website hosted on GitHub Pages. The HTML files contain the text and links, the CSS file controls the design, and the JavaScript file controls the theme switch.
+This is a simple static website hosted on GitHub Pages. The HTML files contain the text and links, the CSS file controls the design, and the JavaScript files handle the theme switch and optional website analytics.
 
 ## File guide
 
@@ -15,6 +15,8 @@ This is a simple static website hosted on GitHub Pages. The HTML files contain t
 | [`links.html`](links.html) | Interesting Links page, including research advice and useful resources. |
 | [`site.css`](site.css) | Shared visual design: colors in both themes, fonts, spacing, image sizes, navigation, and responsive layouts. |
 | [`theme.js`](theme.js) | The light/dark mode toggle and saving the visitor's theme preference. |
+| [`analytics.js`](analytics.js) | Optional Google Analytics 4 integration. Loads the Google tag only after a visitor opts in. |
+| [`analytics.css`](analytics.css) | Styles for the analytics notice and footer privacy control, using the existing theme colors. |
 
 ### Images
 
@@ -58,3 +60,9 @@ To open a content hyperlink in a new tab, use `target="_blank" rel="noopener nor
 5. Refresh the live website. If your browser still shows older styling, use Ctrl + Shift + R.
 
 The website files refer to each other by name, and the HTML names determine public page URLs. Avoid renaming or moving them without updating all references and preserving existing public links.
+
+## Website analytics
+
+The three HTML pages load `analytics.js` and `analytics.css`. The new GA4 stream is `G-GYT1HV6H2E`. The tag is loaded only after the visitor allows analytics; declining or withdrawing consent blocks collection. The visitor's choice is stored locally in their browser. The footer's **Privacy & analytics** control allows changing that choice. Advertising signals and personalization are disabled in the site configuration. To change the GA4 stream, edit the `measurementId` constant in `analytics.js`. For a future custom domain, update the hostname check as well (it intentionally prevents local previews from affecting the live analytics). Add both shared files to any new page.
+
+Check Google Analytics → Reports → Realtime after a test visit with analytics allowed. The reports remain in Google Analytics; this site does not display visitor statistics.
