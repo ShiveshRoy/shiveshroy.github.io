@@ -1,9 +1,17 @@
-/* Google Analytics 4: optional, consent-first measurement on every page. */
+/* Google Analytics 4: regional consent defaults, no automatic notice. */
 (() => {
   'use strict';
   const measurementId = 'G-GYT1HV6H2E';
   const preferenceKey = 'academic-site-analytics-v1';
   const disableKey = 'ga-disable-' + measurementId;
+  // Do not enable analytics cookies by default in the EEA, UK or Switzerland.
+  const consentRegions = [
+    'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE',
+    'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT',
+    'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
+    'AX', 'GF', 'GP', 'MQ', 'YT', 'RE', 'MF'
+  ];
+  const browserOptOut = window.navigator?.globalPrivacyControl === true;
   let started = false;
   let preference = null;
   let openedFromFooter = false;
@@ -34,7 +42,7 @@
   }
 
   function startAnalytics() {
-    if (preference !== 'allow' || location.protocol !== 'https:' || location.hostname !== 'shiveshroy.github.io') return;
+    if (browserOptOut || preference === 'decline' || location.protocol !== 'https:' || location.hostname !== 'shiveshroy.github.io') return;
     window[disableKey] = false;
     if (started) return;
     started = true;
@@ -42,11 +50,17 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', {
       analytics_storage: 'denied',
+      region: consentRegions
+    });
+    window.gtag('consent', 'default', {
+      analytics_storage: 'granted',
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied'
     });
-    window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    if (preference === 'allow') {
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
     window.gtag('set', 'allow_google_signals', false);
     window.gtag('set', 'allow_ad_personalization_signals', false);
     window.gtag('js', new Date());
@@ -86,38 +100,43 @@
   notice.setAttribute('aria-labelledby', 'analytics-notice-title');
   notice.hidden = true;
   notice.innerHTML = `<p id="analytics-notice-title" class="analytics-notice-title">Optional website analytics</p>
-<p>This site uses Google Analytics, with your permission, to understand visits, page usage, approximate location, and device information. It uses cookies for this purpose. You can change your choice anytime via the footer. Declining does not affect access to the site. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>.</p>
+<p>This website uses Google Analytics to understand visits, page usage, approximate location, and device information. Analytics cookies are used according to regional settings and your choice; limited measurement without analytics cookies may occur where cookies are disabled. You can disable analytics anytime without affecting access to the site. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google processes data</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>.</p>
 <p class="analytics-status" aria-live="polite"></p>
-<div class="analytics-actions"><button type="button" data-analytics-choice="decline">Decline</button><button type="button" data-analytics-choice="allow">Allow analytics</button></div>`;
+<div class="analytics-actions"><button type="button" data-analytics-choice="decline">Disable analytics</button><button type="button" data-analytics-choice="allow">Allow analytics</button></div>`;
   document.body.appendChild(notice);
   const status = notice.querySelector('.analytics-status');
+  if (browserOptOut) notice.querySelector('[data-analytics-choice="allow"]').disabled = true;
 
   function toggleNotice(show) {
     notice.hidden = !show;
     settings.setAttribute('aria-expanded', String(show));
-    status.textContent = preference === 'allow' ? 'Current choice: allowed.' :
-      preference === 'decline' ? 'Current choice: declined.' : '';
+    status.textContent = browserOptOut ? 'Analytics is disabled by your browser privacy preference.' :
+      preference === 'allow' ? 'Current choice: allowed.' :
+      preference === 'decline' ? 'Current choice: disabled.' : 'Automatic measurement; cookies depend on your region.';
   }
 
   function applyChoice(value, save) {
-    const wasTracking = preference === 'allow' && started;
+    if (browserOptOut) return;
+    const wasTracking = started && !window[disableKey];
     preference = value;
     const persisted = save ? savePreference(value) : true;
-    if (value === 'allow') {
-      // A reload after a previous opt-out resets the tag cleanly.
-      if (started && window[disableKey] && persisted) {
-        location.reload();
-        return;
-      }
-      startAnalytics();
-    } else {
+    if (value === 'decline') {
       stopAnalytics();
       if (wasTracking && persisted) {
         location.reload();
         return;
       }
+    } else if (started && persisted && (window[disableKey] || value === null)) {
+      // Apply a newly enabled or reset choice with a fresh tag.
+      location.reload();
+      return;
+    } else if (started && value === 'allow') {
+      window[disableKey] = false;
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    } else {
+      startAnalytics();
     }
-    toggleNotice(value === null);
+    toggleNotice(false);
     if (save && openedFromFooter) settings.focus({ preventScroll: true });
     openedFromFooter = false;
   }
@@ -141,9 +160,10 @@
   });
 
   preference = storedPreference();
-  if (preference === 'allow') startAnalytics();
-  else if (preference === 'decline') stopAnalytics();
-  toggleNotice(preference === null);
+  if (browserOptOut || preference === 'decline') stopAnalytics();
+  else startAnalytics();
+  // Never show a consent popup automatically; settings open only on request.
+  toggleNotice(false);
 
   // Respect changes made in other tabs or while this page was cached.
   function syncPreference() {
