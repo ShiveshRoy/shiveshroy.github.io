@@ -290,7 +290,7 @@ figcaption {
 }
 .publication-dblp {
   font-size: .9rem;
-  font-weight: 500;
+  font-weight: 650;
 }
 .publication-list {
   padding-inline-start: 0;
@@ -324,54 +324,100 @@ figcaption {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .35rem;
+  gap: .35rem .85rem;
   max-width: 100%;
   vertical-align: middle;
-  margin: .15rem 0 .15rem .45rem;
+  margin: .12rem 0 .12rem .65rem;
+}
+.journal-info {
+  display: block;
+  margin-top: .2rem;
+}
+.journal-info strong {
+  font-weight: 600;
 }
 .resource-link {
   display: inline-flex;
   align-items: center;
-  gap: .38em;
+  gap: .32rem;
   max-width: 100%;
   min-width: 0;
-  padding: .12em .57em;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  font-size: .84rem;
+  padding: .12rem .12rem;
+  border-radius: 4px;
+  font-size: .88rem;
   font-weight: 500;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--link);
   text-decoration: none;
 }
 .resource-link:hover {
   color: var(--link-hover);
-  border-color: var(--heading);
   background: var(--surface);
 }
-.resource-link::before {
-  content: "";
-  flex: 0 0 auto;
+.resource-icon {
+  position: relative;
   display: inline-block;
-  box-sizing: border-box;
-  width: 1.05em;
-  height: .8em;
-  border: 1.3px solid currentColor;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 21px;
   border-radius: 2px;
 }
-.resource-slides::before {
-  background:
-    linear-gradient(currentColor, currentColor) center 33% / 57% 1px no-repeat,
-    linear-gradient(currentColor, currentColor) center 66% / 57% 1px no-repeat;
+.resource-icon--slides,
+.resource-icon--pdf {
+  clip-path: polygon(0 0, 70% 0, 100% 25%, 100% 100%, 0 100%);
 }
-.resource-video::before {
-  content: "▶";
-  width: 1.25em;
-  height: 1em;
-  font-size: .75em;
-  line-height: .9;
+.resource-icon--slides {
+  background: #f4b400;
+}
+.resource-icon--pdf {
+  background: #d83535;
+}
+.resource-icon--slides::before,
+.resource-icon--pdf::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30%;
+  height: 25%;
+  border-radius: 0 0 0 1px;
+  background: rgba(0, 0, 0, .22);
+}
+.resource-icon--slides::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 4px;
+  height: 8px;
+  border: 1.5px solid #fff;
+  border-radius: 1px;
+}
+.resource-icon--pdf::after {
+  content: "PDF";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
   text-align: center;
-  border-radius: 3px;
+  font: 700 7px/1.1 Arial, sans-serif;
+  color: #fff;
+}
+.resource-icon--video {
+  width: 23px;
+  height: 16px;
+  border-radius: 4px;
+  background: #e50023;
+}
+.resource-icon--video::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-40%, -50%);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 7px solid #fff;
 }
 .thesis-layout {
   display: grid;
@@ -407,7 +453,10 @@ figcaption {
   font-size: .94rem;
 }
 .thesis-links {
-  font-weight: 500;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .85rem;
 }
 .contact a {
   overflow-wrap: anywhere;
