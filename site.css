@@ -6,10 +6,10 @@
   --surface: #272a2e;
   --text: #ffffff;
   --muted: #c4cbd2;
-  --heading: #8bd5ca;
+  --heading: #7ac9a2;
   --accent: #f2ca80;
-  --link: #9cd4f7;
-  --link-hover: #d0edff;
+  --link: #e6a0b5;
+  --link-hover: #f3c4d2;
   --grade: #f3f5f5;
   --border: #51565d;
   --focus: #f2ca80;
@@ -28,13 +28,13 @@
   --surface: #edf2ef;
   --text: #20272a;
   --muted: #515d60;
-  --heading: #176c60;
+  --heading: #00784b;
   --accent: #85600e;
-  --link: #185d86;
-  --link-hover: #10415f;
+  --link: #912d4b;
+  --link-hover: #6d2137;
   --grade: #20272a;
   --border: #c5d1ce;
-  --focus: #185d86;
+  --focus: #912d4b;
 }
 * {
   box-sizing: border-box;
@@ -181,7 +181,7 @@ h1 {
   font-size: clamp(1.8rem, 3.8vw, 2.35rem);
   letter-spacing: -.025em;
   margin: 0 0 1rem;
-  color: var(--text);
+  color: var(--heading);
 }
 h2 {
   font-size: clamp(1.32rem, 2.7vw, 1.5rem);
@@ -314,7 +314,7 @@ figcaption {
   margin: 0 0 .25rem;
   font-size: 1rem;
   font-weight: 650;
-  color: var(--text);
+  color: var(--heading);
 }
 .publication-list .authors,
 .publication-list .publication-venue {
@@ -441,7 +441,7 @@ figcaption {
 }
 .thesis-title {
   font-size: 1.08rem;
-  color: var(--text);
+  color: var(--heading);
   margin: 0 0 .3rem;
 }
 .thesis-text p {
@@ -498,7 +498,7 @@ figcaption {
 .syllabus-topic {
   margin: 1.12rem 0 .25rem;
   font-size: 1.06rem;
-  color: var(--text);
+  color: var(--heading);
 }
 .syllabus-topic + p {
   margin-bottom: .7rem;
