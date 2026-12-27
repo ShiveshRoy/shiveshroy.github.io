@@ -510,6 +510,9 @@ figcaption {
   font-style: normal;
   line-height: 1.6;
 }
+:root[data-theme="light"] .contact address {
+  color: #111111;
+}
 .contact-preferred {
   margin-inline-start: .6rem;
   color: var(--accent);
