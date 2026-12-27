@@ -295,6 +295,7 @@ figcaption {
   margin: 0;
 }
 .publication-dblp {
+  color: var(--text);
   font-size: .9rem;
   font-weight: 650;
 }
@@ -324,32 +325,46 @@ figcaption {
 .publication-title a {
   font-weight: inherit;
 }
-.publication-authors,
-.publication-context {
-  color: var(--muted);
-  font-size: .93rem;
+.publication-details {
+  font-size: .88rem;
   line-height: 1.6;
+}
+.publication-authors,
+.publication-context,
+.publication-status {
+  color: var(--muted);
+}
+.publication-conference-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
 }
 .publication-conference {
   font-weight: 650;
-}
-.publication-status {
-  font-size: .93rem;
-  color: var(--muted);
 }
 .publication-resources {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .35rem .85rem;
+  gap: .35rem 1.15rem;
   max-width: 100%;
   vertical-align: middle;
   margin: .12rem 0 .12rem .65rem;
 }
+.publication-details .publication-resources {
+  margin: .12rem 0;
+}
 .journal-info {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1rem;
+  row-gap: .15rem;
   margin-top: .25rem;
-  font-size: .95rem;
+}
+.journal-doi {
+  max-width: 100%;
 }
 .journal-info strong {
   font-weight: 600;
@@ -690,6 +705,9 @@ picture {
   }
   .news-resources {
     margin-inline-start: .25rem;
+  }
+  .publication-conference-row {
+    column-gap: .85rem;
   }
   .course-page section + section {
     margin-top: 1.8rem;
