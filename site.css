@@ -644,7 +644,7 @@ picture {
 #title-note-ref .title-gem-icon {
   display: inline-block;
   transition: transform 150ms ease;
-  transform-origin: center;
+  transform-origin: left center;
 }
 #title-note-ref .title-gem-tooltip {
   position: absolute;
@@ -666,14 +666,14 @@ picture {
 }
 @media (hover: hover) {
   #title-note-ref:hover .title-gem-icon {
-    transform: scale(1.5);
+    transform: scale(2);
   }
   #title-note-ref:hover .title-gem-tooltip {
     visibility: visible;
   }
 }
 #title-note-ref:focus-visible .title-gem-icon {
-  transform: scale(1.5);
+  transform: scale(2);
 }
 #title-note-ref:focus-visible .title-gem-tooltip {
   visibility: visible;
