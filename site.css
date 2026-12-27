@@ -100,10 +100,10 @@ img {
   flex-wrap: wrap;
 }
 .site-brand {
-  font-size: 1.18rem;
+  font-size: 1.35rem;
   line-height: 1.25;
   color: var(--text);
-  font-weight: 650;
+  font-weight: 700;
   letter-spacing: -.01em;
   text-decoration: none;
 }
