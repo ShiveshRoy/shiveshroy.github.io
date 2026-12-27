@@ -244,10 +244,7 @@ table {
 .profile-text {
   grid-area: bio;
 }
-.profile-text h2:first-of-type {
-  margin-top: 0;
-}
-.profile-text h2:not(:first-of-type) {
+.profile-text h2 {
   margin-top: 1.25rem;
 }
 .profile-text p:last-child {
@@ -282,13 +279,16 @@ figcaption {
   margin-bottom: .62rem;
 }
 .publication-list {
-  padding-inline-start: 1.6rem;
+  padding-inline-start: 0;
 }
-.publication-list > li {
+.publication-list > ol {
+  padding-inline-start: 1.5rem;
+}
+.publication-list > ol > li {
   padding-inline-start: .18rem;
-  margin-bottom: 1.13rem;
+  margin-bottom: 1.15rem;
 }
-.publication-list > li > ul {
+.publication-list > ol > li > ul {
   margin: .3rem 0 .5rem;
   padding-inline-start: 1.2rem;
 }
@@ -305,6 +305,59 @@ figcaption {
 .publication-list .authors,
 .publication-list .publication-venue {
   color: var(--muted);
+}
+.publication-resources {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  max-width: 100%;
+  vertical-align: middle;
+  margin: .15rem 0 .15rem .45rem;
+}
+.resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  max-width: 100%;
+  min-width: 0;
+  padding: .12em .57em;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: .84rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--link);
+  text-decoration: none;
+}
+.resource-link:hover {
+  color: var(--link-hover);
+  border-color: var(--heading);
+  background: var(--surface);
+}
+.resource-link::before {
+  content: "";
+  flex: 0 0 auto;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 1.05em;
+  height: .8em;
+  border: 1.3px solid currentColor;
+  border-radius: 2px;
+}
+.resource-slides::before {
+  background:
+    linear-gradient(currentColor, currentColor) center 33% / 57% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center 66% / 57% 1px no-repeat;
+}
+.resource-video::before {
+  content: "▶";
+  width: 1.25em;
+  height: 1em;
+  font-size: .75em;
+  line-height: .9;
+  text-align: center;
+  border-radius: 3px;
 }
 .thesis-layout {
   display: grid;
@@ -490,6 +543,9 @@ figcaption {
   .thesis-layout {
     grid-template-columns: 96px minmax(0, 1fr);
     column-gap: .9rem;
+  }
+  .publication-resources {
+    margin-inline-start: 0;
   }
   .course-page section + section {
     margin-top: 1.5rem;
