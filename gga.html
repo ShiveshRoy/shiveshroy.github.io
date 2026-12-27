@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Course information, tentative syllabus, learning outcomes and assessment for Gems in Graph Algorithms, Spring 2027.">
+<meta name="color-scheme" content="dark light">
+<title>Gems in Graph Algorithms (GGA), Spring 2027 | Shivesh K. Roy</title>
+<link rel="stylesheet" href="site.css">
+<script src="theme.js" defer></script>
+</head>
+<body id="top" class="page-gga">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+<a class="site-brand" href="index.html">Shivesh K. Roy</a>
+<nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="index.html#publications">Publications</a>
+<a href="gga.html" aria-current="page">GGA</a>
+<a href="links.html">Interesting Links</a>
+<a href="index.html#emails">Contact</a></nav>
+<button class="theme-toggle" type="button" aria-label="Switch to light theme" hidden>Light mode</button>
+</div></header>
+<main class="site-main" id="main-content">
+<article id="course-text" class="course-page"><header class="course-header"><h1 id="gems-in-graph-algorithms-gga-spring-2027">Gems<sup class="footnote-reference"><a href="#title-note" id="title-note-ref" aria-label="Read note on the course title">*</a></sup> in Graph Algorithms (GGA), Spring 2027</h1>
+<ul class="course-details">
+<li>
+<strong>Lecturer:</strong> Shivesh Roy (skroy [at] cmi [dot] ac [dot] in)</li>
+<li>
+<strong>Venue:</strong> Lecture Hall 801</li>
+<li>
+<strong>Class meetings:</strong> Mondays and Thursdays, 15:30–16:45</li>
+</ul>
+</header><nav class="course-jump" aria-label="Course sections"><a href="#course-description">Description</a><a href="#prerequisites">Prerequisites</a><a href="#learning-outcomes">Learning outcomes</a><a href="#tentative-syllabus">Syllabus</a><a href="#tentative-evaluation-scheme">Evaluation</a><a href="#resources">Resources</a></nav><section aria-labelledby="course-description"><h2 id="course-description">Course Description</h2>
+<p>This course is intended as a second course in algorithms for students who have completed an introductory algorithms course. We will study a selection of fundamental and elegant graph algorithms that go beyond those typically encountered in a first course, with particular emphasis on understanding the ideas behind their design, proving their correctness, and analyzing their running times.</p>
+<p>A central theme of the course is the interplay between graph theory and algorithm design. Often, the key to designing an efficient algorithm lies in discovering a structural property of the underlying graph, finding a suitable representation of the problem, or viewing a familiar problem from a different perspective.</p>
+<p>For instance, we will see how a single tree can encode the minimum-cut values between every pair of vertices in an undirected graph, how a simple randomized algorithm can find a global minimum cut, and how the structural properties of planar graphs can be exploited to design efficient approximation algorithms for certain computationally hard problems.</p>
+<p>The broader aim of the course is to help students appreciate the elegance and beauty of algorithmic ideas, understand how these ideas can be adapted to solve other problems, and develop their own approaches to algorithm design.</p>
+</section><section aria-labelledby="who-should-take-this-course"><h2 id="who-should-take-this-course">Who Should Take This Course?</h2>
+<p>If you enjoyed your introductory algorithms course and would like to explore algorithm design in greater depth, this course may be of interest to you. It should particularly appeal to students who enjoy mathematical problem solving, graph theory, combinatorics, and understanding the ideas behind efficient algorithms.</p>
+<p>The course may also be valuable for students interested in pursuing research in theoretical computer science. Through exposure to classical algorithms and selected research papers, students will have an opportunity to become familiar with how algorithmic ideas are developed, analyzed, and communicated in the research literature.</p>
+<p>More generally, the course aims to strengthen mathematical reasoning, independent problem solving, and the ability to develop and communicate rigorous arguments. These skills are valuable in advanced coursework and research.</p>
+</section><section aria-labelledby="prerequisites"><h2 id="prerequisites">Prerequisites</h2>
+<p><strong class="course-accent">An introductory course in data structures and algorithms is sufficient.</strong> Students are expected to be familiar with basic graph terminology, graph traversal techniques, fundamental algorithm design paradigms, and running-time analysis.</p>
+<p>The course will primarily focus on mathematical reasoning, algorithm design, correctness proofs, and problem solving.</p>
+</section><section aria-labelledby="learning-outcomes"><h2 id="learning-outcomes">Learning Outcomes</h2>
+<p>By the end of the course, students should be able to:</p>
+<ul>
+<li>Identify and exploit structural properties of graphs to design efficient algorithms.</li>
+<li>Recognize the underlying ideas behind classical graph algorithms and adapt these ideas to solve new and unfamiliar problems.</li>
+<li>Develop rigorous correctness proofs and analyze the running times of graph algorithms.</li>
+<li>Understand how structural restrictions on graphs can be exploited to obtain efficient exact and approximation algorithms for computationally hard problems.</li>
+<li>Read and understand research papers in graph algorithms, identify their key technical contributions, and communicate these ideas effectively.</li>
+</ul>
+</section><section aria-labelledby="tentative-syllabus"><h2 id="tentative-syllabus">Tentative Syllabus</h2>
+<p>The following is a tentative list of topics. The emphasis will be on understanding the central algorithmic ideas, their mathematical foundations, and their broader applications.</p>
+<h3 id="1-borůvkas-minimum-spanning-tree-algorithm" class="syllabus-topic">1. Borůvka’s Minimum Spanning Tree Algorithm</h3>
+<p>An elegant approach to constructing minimum spanning trees through simultaneous greedy choices and graph contraction. We will explore how local decisions can be combined to obtain a globally optimal solution and examine the role of contraction in algorithm design.</p>
+<h3 id="2-biconnectivity-and-triconnectivity" class="syllabus-topic">2. Biconnectivity and Triconnectivity</h3>
+<p>How can a depth-first search reveal the connectivity structure of a graph? We will study Tarjan’s linear-time algorithm for computing biconnected components, followed by separation pairs, triconnected components, and the main ideas of the Hopcroft–Tarjan algorithm for triconnected decomposition.</p>
+<h3 id="3-block-cut-trees-and-their-applications" class="syllabus-topic">3. Block-Cut Trees and Their Applications</h3>
+<p>We will explore how the connectivity structure of a connected graph can be represented by a tree and how this representation simplifies questions concerning articulation points, biconnected components, and connectivity under vertex failures.</p>
+<h3 id="4-ear-decompositions-and-their-applications" class="syllabus-topic">4. Ear Decompositions and Their Applications</h3>
+<p>A structural approach to understanding graph connectivity by constructing graphs incrementally from cycles and paths. We will study the algorithmic construction of ear decompositions, their applications to graph orientations, and connections with matching theory.</p>
+<h3 id="5-eventarjan-algorithm-for-st-numbering-and-its-applications" class="syllabus-topic">5. Even–Tarjan Algorithm for st-Numbering and Its Applications</h3>
+<p>Given an edge <em>st</em> in a biconnected graph, we will investigate how its vertices can be ordered with <em>s</em> first and <em>t</em> last so that every other vertex has both an earlier and a later neighbor. This seemingly simple ordering leads to elegant algorithms for graph orientations and connected graph partitions.</p>
+<h3 id="6-pushrelabel-maximum-flow" class="syllabus-topic">6. Push–Relabel Maximum Flow</h3>
+<p>An alternative perspective on the maximum-flow problem based on local operations, preflows, and vertex labels. We will study how these operations gradually transform a preflow into a maximum flow and understand the mathematical invariants that ensure correctness and efficiency.</p>
+<h3 id="7-random-contraction-and-minimum-cuts" class="syllabus-topic">7. Random Contraction and Minimum Cuts</h3>
+<p>Karger’s random contraction algorithm illustrates how a remarkably simple randomized procedure can solve a fundamental graph optimization problem. We will explore its probability of success, amplification, and the structural insights it provides into the number of global minimum cuts in a graph.</p>
+<h3 id="8-gomoryhu-trees-and-their-applications" class="syllabus-topic">8. Gomory–Hu Trees and Their Applications</h3>
+<p>A remarkable representation of the minimum-cut values between every pair of vertices in an undirected graph using a single weighted tree. We will study the structure of minimum cuts, uncrossing arguments, and the construction and applications of cut-equivalent trees.</p>
+<h3 id="9-cactus-representation-of-all-global-minimum-cuts" class="syllabus-topic">9. Cactus Representation of All Global Minimum Cuts</h3>
+<p>Although a graph may have many distinct global minimum cuts, their structure can be captured by a compact representation known as a cactus. We will investigate the structural properties of minimum cuts that make this representation possible and explore its algorithmic construction.</p>
+<h3 id="10-edge-connectivity-augmentation" class="syllabus-topic">10. Edge-Connectivity Augmentation</h3>
+<p>How can we make a graph more robust against edge failures by adding as few edges as possible? We will study algorithms for increasing the edge-connectivity of a connected undirected graph by one, allowing parallel edges, and see how cactus representations provide useful insights into this optimization problem.</p>
+<h3 id="11-a-constructive-proof-of-vizings-theorem" class="syllabus-topic">11. A Constructive Proof of Vizing’s Theorem</h3>
+<p>Vizing’s theorem guarantees that the edges of a simple graph can be properly colored using at most one more color than its maximum degree. We will study how alternating paths, fans, and carefully chosen recoloring operations lead to the constructive Misra–Gries algorithm.</p>
+<h3 id="12-planarity-testing" class="syllabus-topic">12. Planarity Testing</h3>
+<p>How can an algorithm determine whether a graph can be drawn in the plane without crossing edges? We will explore planar embeddings, their structural properties, and an algorithm that incrementally constructs a planar embedding.</p>
+<h3 id="13-planar-separators-and-divide-and-conquer" class="syllabus-topic">13. Planar Separators and Divide-and-Conquer</h3>
+<p>One of the most powerful structural properties of planar graphs is the existence of small vertex separators that divide a graph into substantially smaller pieces. We will study a constructive proof of the planar separator theorem and explore how recursive decomposition leads to efficient divide-and-conquer algorithms.</p>
+<h3 id="14-bakers-technique-and-approximation-schemes-for-planar-graphs" class="syllabus-topic">14. Baker’s Technique and Approximation Schemes for Planar Graphs</h3>
+<p>We will explore how graph structure can be exploited to obtain solutions arbitrarily close to optimal for certain NP-hard problems on planar graphs. In particular, we will study Baker’s layering and shifting technique and its applications to approximation schemes for independent set problems.</p>
+<p><strong class="course-accent">Note:</strong> The extent to which individual topics are covered may vary depending on the pace of the course and the time allocated to student presentations.</p>
+</section><section aria-labelledby="teaching-methodology"><h2 id="teaching-methodology">Teaching Methodology</h2>
+<p>The lectures will emphasize the motivation behind an algorithm, the process of developing its central ideas, and the mathematical arguments that establish its correctness and running time. Students are encouraged to actively participate in discussions, question the arguments presented in class, suggest alternative approaches, and explore whether an idea developed for one problem can be applied to another.</p>
+<p>Practice assignments will provide opportunities to engage with the material beyond the lectures, develop independent problem-solving skills, and explore extensions and applications of the algorithms discussed in class.</p>
+</section><section aria-labelledby="tentative-evaluation-scheme"><h2 id="tentative-evaluation-scheme">Tentative Evaluation Scheme</h2>
+<table class="grade-table" aria-labelledby="tentative-evaluation-scheme"><tbody>
+<tr>
+<th scope="row">Mid-semester examination</th>
+<td>20%</td>
+</tr>
+<tr>
+<th scope="row">End-semester examination</th>
+<td>30%</td>
+</tr>
+<tr>
+<th scope="row">Quiz 1</th>
+<td>10%</td>
+</tr>
+<tr>
+<th scope="row">Quiz 2</th>
+<td>10%</td>
+</tr>
+<tr>
+<th scope="row">Class participation</th>
+<td>5%</td>
+</tr>
+<tr>
+<th scope="row">Paper presentation</th>
+<td>25%</td>
+</tr>
+</tbody></table>
+<p><strong class="course-accent">Paper presentations may be individual or in groups.</strong> The presentation format and any necessary adjustments to the evaluation scheme will be finalized once the class size is known.</p>
+<h3 id="examinations-and-quizzes">Examinations and Quizzes</h3>
+<p>The examinations and quizzes will primarily assess students’ understanding of the algorithms and techniques discussed in class, their ability to develop rigorous mathematical arguments, and their ability to apply these ideas to unfamiliar problems.</p>
+<h3 id="practice-assignments">Practice Assignments</h3>
+<p>Given the widespread use of AI tools, assignments will be provided periodically for practice and <strong class="course-accent">will not contribute to the final grade</strong>. Solutions will be made available subsequently. Students are strongly encouraged to attempt the problems independently before consulting the solutions or using AI tools.</p>
+<p>Working through these problems is an important part of developing algorithmic intuition and mathematical problem-solving skills. The questions in the quizzes and examinations are expected to be comparable in difficulty to those in the practice assignments.</p>
+<h3 id="class-participation">Class Participation</h3>
+<p>Active engagement in classroom discussions is an important part of the course. Students are encouraged to ask questions, share their observations, suggest alternative approaches, and discuss the mathematical ideas behind the algorithms. A small proportion of the overall evaluation is intended to encourage such participation.</p>
+<h3 id="paper-presentations">Paper Presentations</h3>
+<p>An objective of this course is to give students some experience in reading and understanding research papers in algorithms.</p>
+<p>A list of selected research papers related to the course topics will be made available, from which students may choose a paper to read and present. This exercise is intended to help students explore a topic of their interest in greater depth, identify the key contributions of a research paper, understand its technical ideas, and explain them clearly to others.</p>
+<p>During the course, if you come across a research paper that interests you and is relevant to the course, feel free to discuss it with me. If we agree, you may present that paper instead.</p>
+<p>The presentations will also provide an opportunity for students to receive constructive feedback on their understanding of the material, their approach to reading research papers, and their presentation skills.</p>
+<p>If required, some regular lecture slots may be set aside for student presentations.</p>
+</section><section aria-labelledby="resources"><h2 id="resources">Resources</h2>
+<p>There is no prescribed textbook for this course. We will draw upon lecture notes, research papers, and relevant monographs. Appropriate reading material will be made available as the course progresses.</p>
+</section><aside class="course-footnote" aria-label="Note on the course title"><hr class="footnote-rule">
+<p id="title-note" class="course-footnote-text"><strong class="course-accent">*</strong> The selection of topics is biased toward the kinds of algorithmic ideas I enjoy exploring in my day-to-day research. It is by no means meant to represent all the gems in graph algorithms. In case you are wondering about the title, the use of the word “Gems” was inspired by a talk titled “<a href="https://bjansen.win.tue.nl/talks.html" class="course-link">Gems in kernelization</a>” that my PhD supervisor, <a href="https://bjansen.win.tue.nl/" class="course-link">Bart</a>, gave at CWI.</p></aside></article>
+
+</main>
+<footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
+</body></html>
