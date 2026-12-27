@@ -273,10 +273,16 @@ figcaption {
   line-height: 1.45;
 }
 .news-list {
-  padding-inline-start: 1.25rem;
+  padding-inline-start: 0;
 }
 .news-list li {
   margin-bottom: .62rem;
+}
+.news-resources {
+  margin-inline-start: .38rem;
+}
+.news-list li .resource-link {
+  vertical-align: middle;
 }
 .publication-heading {
   display: flex;
@@ -311,13 +317,24 @@ figcaption {
 }
 .publication-list h3,
 .publication-list .publication-title {
-  margin: 0 0 .25rem;
   font-size: 1rem;
-  font-weight: 650;
-  color: var(--heading);
+  font-weight: 700;
+  color: var(--text);
 }
-.publication-list .authors,
-.publication-list .publication-venue {
+.publication-title a {
+  font-weight: inherit;
+}
+.publication-authors,
+.publication-context {
+  color: var(--muted);
+  font-size: .93rem;
+  line-height: 1.6;
+}
+.publication-conference {
+  font-weight: 650;
+}
+.publication-status {
+  font-size: .93rem;
   color: var(--muted);
 }
 .publication-resources {
@@ -331,7 +348,8 @@ figcaption {
 }
 .journal-info {
   display: block;
-  margin-top: .2rem;
+  margin-top: .25rem;
+  font-size: .95rem;
 }
 .journal-info strong {
   font-weight: 600;
@@ -429,7 +447,9 @@ figcaption {
 }
 .thesis-cover-link {
   display: block;
-  width: fit-content;
+  width: 100%;
+  max-width: 120px;
+  min-width: 0;
 }
 .thesis-cover {
   display: block;
@@ -461,6 +481,18 @@ figcaption {
 .contact a {
   overflow-wrap: anywhere;
 }
+.contact-preferred {
+  margin-inline-start: .6rem;
+  color: var(--accent);
+  font-weight: 550;
+}
+picture {
+  display: block;
+}
+.profile-portrait picture,
+.thesis-cover-link picture {
+  width: 100%;
+}
 .course-page {
   max-width: var(--text-width);
   margin-inline: auto;
@@ -471,7 +503,14 @@ figcaption {
   border-bottom: 1px solid var(--border);
 }
 .course-header h1 {
-  margin-block-end: .95rem;
+  margin-block-end: .35rem;
+}
+.course-semester {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--muted);
+  font-weight: 550;
 }
 .course-details {
   list-style: none;
@@ -487,7 +526,7 @@ figcaption {
   color: var(--accent);
 }
 .course-page section + section {
-  margin-top: 1.65rem;
+  margin-top: 2.1rem;
 }
 .course-page h2 {
   margin-top: 0;
@@ -497,8 +536,9 @@ figcaption {
 }
 .syllabus-topic {
   margin: 1.12rem 0 .25rem;
-  font-size: 1.06rem;
-  color: var(--heading);
+  font-size: 1.035rem;
+  font-weight: 600;
+  color: var(--text);
 }
 .syllabus-topic + p {
   margin-bottom: .7rem;
@@ -532,6 +572,10 @@ figcaption {
 .grade-table tr:last-child td {
   border-bottom-color: transparent;
 }
+.course-assessment-note {
+  font-size: .95rem;
+  margin: 0 0 .85rem;
+}
 .footnote-reference {
   font-size: .65em;
   line-height: 0;
@@ -558,36 +602,70 @@ figcaption {
 .course-footnote-text .course-accent {
   font-size: 1.15em;
 }
+.course-footnote-return {
+  font-size: .83rem;
+  margin: .45rem 0 0;
+}
 .site-footer {
   border-top: 1px solid var(--border);
   font-size: .86rem;
   color: var(--muted);
 }
-.site-footer > div,
-.site-footer > p {
+.footer-inner {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 1.1rem var(--page-padding);
+  text-align: right;
+}
+.page-gga .footer-inner,
+.page-links .footer-inner {
+  max-width: calc(var(--text-width) + 2 * var(--page-padding));
+}
+.profile-text p a,
+.news-list li a:not(.resource-link),
+.publication-authors a,
+.publication-context a,
+.journal-info a,
+.thesis-committee a,
+.course-page p a:not(.resource-link),
+.links-page li a {
+  font-weight: 500;
+}
+.course-page p strong a,
+.links-page li strong a {
+  font-weight: inherit;
+}
+@media (max-width: 850px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand toggle"
+      "nav nav";
+    gap: .45rem .9rem;
+    padding-block: .75rem;
+  }
+  .site-brand {
+    grid-area: brand;
+  }
+  .site-nav {
+    grid-area: nav;
+    gap: .2rem .85rem;
+  }
+  .site-nav a {
+    padding-block: .38rem;
+  }
+  .theme-toggle {
+    grid-area: toggle;
+    justify-self: end;
+    width: 44px;
+    height: 44px;
+  }
 }
 @media (max-width: 680px) {
   :root {
     font-size: 16px;
     line-height: 1.62;
-  }
-  .header-inner {
-    justify-content: flex-start;
-    column-gap: .9rem;
-    padding-block: .75rem;
-  }
-  .site-nav {
-    flex-basis: 100%;
-    gap: .3rem .85rem;
-  }
-  .site-nav ul {
-    gap: .3rem .85rem;
-  }
-  .theme-toggle {
-    margin-inline-start: auto;
   }
   main.site-main {
     padding-top: 1.55rem;
@@ -610,14 +688,18 @@ figcaption {
   .publication-resources {
     margin-inline-start: 0;
   }
+  .news-resources {
+    margin-inline-start: .25rem;
+  }
   .course-page section + section {
-    margin-top: 1.5rem;
+    margin-top: 1.8rem;
   }
 }
 @media (max-width: 370px) {
   .thesis-layout {
     grid-template-columns: minmax(0, 1fr);
   }
+  .thesis-cover-link,
   .thesis-cover {
     max-width: 110px;
   }
@@ -678,8 +760,16 @@ figcaption {
   margin: 0 0 1.65rem;
 }
 .course-jump a { color: var(--link); }
-.news-list, .publication-list { padding-inline-start: 0; }
-.publication-list > ol > li { margin-bottom: 1.15rem; }
-.thesis-layout { display: flex; }
-.links-page { max-width: var(--text-width); margin-inline: auto; }
-.links-page li { margin-bottom: .82rem; }
+.links-page {
+  max-width: var(--text-width);
+  margin-inline: auto;
+}
+.links-page h2 {
+  margin-top: 1.9rem;
+}
+.links-page h2:first-of-type {
+  margin-top: 1.45rem;
+}
+.links-page li {
+  margin-bottom: .68rem;
+}
