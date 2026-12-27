@@ -17,9 +17,11 @@
     function updateButtons() {
       const light = root.dataset.theme === 'light';
       for (const button of buttons) {
+        const label = light ? 'Switch to dark theme' : 'Switch to light theme';
+        button.textContent = light ? '☾' : '☀︎';
+        button.setAttribute('aria-label', label);
+        button.title = label;
         button.hidden = false;
-        button.textContent = light ? 'Dark mode' : 'Light mode';
-        button.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
       }
     }
     updateButtons();

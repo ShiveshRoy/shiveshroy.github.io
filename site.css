@@ -152,17 +152,23 @@ img {
 }
 .theme-toggle {
   cursor: pointer;
-  white-space: nowrap;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  padding: 0;
   background: transparent;
-  color: var(--muted);
+  color: var(--heading);
   border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: .26rem .64rem;
-  font-size: .82rem;
-  line-height: 1.4;
+  border-radius: 50%;
+  font-family: "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols 2", sans-serif;
+  font-size: 1.35rem;
+  line-height: 1;
 }
 .theme-toggle:hover {
   color: var(--text);
+  background: var(--surface);
   border-color: var(--heading);
 }
 main.site-main {
