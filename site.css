@@ -644,11 +644,11 @@ picture {
 }
 @media (hover: hover) {
   #title-note-ref:hover {
-    transform: scale(1.15);
+    transform: scale(1.25);
   }
 }
 #title-note-ref:focus-visible {
-  transform: scale(1.15);
+  transform: scale(1.25);
 }
 @media (prefers-reduced-motion: reduce) {
   #title-note-ref {
