@@ -52,13 +52,10 @@ body {
 }
 a {
   color: var(--link);
-  text-decoration-line: underline;
-  text-decoration-thickness: .055em;
-  text-underline-offset: .19em;
+  text-decoration: none;
 }
 a:hover {
   color: var(--link-hover);
-  text-decoration-thickness: .12em;
 }
 a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid var(--focus);
@@ -141,14 +138,13 @@ img {
   color: var(--text);
   text-decoration: none;
   padding-block: .22rem;
-  border-bottom: 2px solid transparent;
 }
 .site-nav a:hover {
   color: var(--heading);
 }
 .site-nav a[aria-current="page"], .site-nav a.active {
   color: var(--heading);
-  border-bottom-color: var(--heading);
+  font-weight: 650;
 }
 .theme-toggle {
   cursor: pointer;
@@ -225,28 +221,47 @@ table {
 }
 .profile-layout {
   display: grid;
-  grid-template-columns: minmax(145px, 24%) minmax(0, 1fr);
-  gap: clamp(1.2rem, 4vw, 2.6rem);
+  grid-template-columns: minmax(0, 1fr) minmax(175px, 23%);
+  grid-template-areas:
+    "name portrait"
+    "bio portrait";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+  row-gap: .95rem;
   align-items: start;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.45rem;
 }
 .profile-layout > * {
   min-width: 0;
 }
 .profile-layout h1 {
-  margin-bottom: .8rem;
+  grid-area: name;
+  margin: 0;
 }
-.profile-layout h2:first-of-type {
+.profile-text {
+  grid-area: bio;
+}
+.profile-text h2:first-of-type {
   margin-top: 0;
+}
+.profile-text h2:not(:first-of-type) {
+  margin-top: 1.25rem;
+}
+.profile-text p:last-child {
+  margin-bottom: 0;
+}
+.profile-portrait {
+  grid-area: portrait;
+  margin-top: .15rem;
 }
 .profile-photo {
   display: block;
   width: 100%;
   max-width: 245px;
   height: auto;
-  border-radius: 3px;
+  border-radius: 6px;
   border: 1px solid var(--border);
-  margin: .18rem 0 .75rem;
+  margin-left: auto;
 }
 figure {
   margin: 0;
@@ -290,19 +305,39 @@ figcaption {
 }
 .thesis-layout {
   display: grid;
-  grid-template-columns: minmax(96px, 150px) minmax(0, 1fr);
+  grid-template-columns: 120px minmax(0, 1fr);
   align-items: start;
-  column-gap: 1.5rem;
-  row-gap: .85rem;
-  margin: 1rem 0 1.75rem;
+  column-gap: clamp(1rem, 3vw, 1.75rem);
+  row-gap: .75rem;
+  margin: .8rem 0 1.75rem;
+}
+.thesis-cover-link {
+  display: block;
+  width: fit-content;
 }
 .thesis-cover {
   display: block;
-  max-width: 150px;
+  max-width: 120px;
   width: 100%;
   height: auto;
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: 3px;
+}
+.thesis-title {
+  font-size: 1.08rem;
+  color: var(--text);
+  margin: 0 0 .3rem;
+}
+.thesis-text p {
+  margin: 0 0 .45rem;
+}
+.thesis-meta,
+.thesis-committee {
+  color: var(--muted);
+  font-size: .94rem;
+}
+.thesis-links {
+  font-weight: 500;
 }
 .contact a {
   overflow-wrap: anywhere;
@@ -440,14 +475,19 @@ figcaption {
   }
   .profile-layout {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "name"
+      "portrait"
+      "bio";
+    grid-template-rows: auto;
     gap: 1rem;
   }
   .profile-photo {
-    max-width: 180px;
-    margin-bottom: .25rem;
+    max-width: 175px;
+    margin: 0;
   }
   .thesis-layout {
-    grid-template-columns: minmax(90px, 120px) minmax(0, 1fr);
+    grid-template-columns: 96px minmax(0, 1fr);
     column-gap: .9rem;
   }
   .course-page section + section {
@@ -500,9 +540,6 @@ figcaption {
   }
   .grade-table {
     break-inside: avoid;
-  }
-  a {
-    text-decoration-thickness: 1px;
   }
   .course-footnote-text {
     color: #333;
