@@ -1310,6 +1310,11 @@ picture {
   .site-nav a {
     font-size: .98rem;
   }
+  /* Keep the desktop navigation aligned with pages that have an Expand all button. */
+  .page-talks .header-actions .page-toggle[hidden] {
+    display: inline-flex !important;
+    visibility: hidden;
+  }
   .site-header {
     position: sticky;
     top: 0;
