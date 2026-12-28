@@ -457,7 +457,7 @@ figcaption {
 }
 .thesis-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(180px, 24%);
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 26%);
   align-items: center;
   column-gap: clamp(1rem, 3vw, 1.75rem);
   row-gap: .75rem;
@@ -506,6 +506,9 @@ figcaption {
 .thesis-links .resource-link,
 .thesis-text .thesis-committee a {
   font-weight: 600;
+}
+.thesis-committee {
+  text-wrap: balance;
 }
 .thesis-committee a {
   white-space: nowrap;
@@ -872,7 +875,7 @@ picture {
 .links-page li strong a {
   font-weight: inherit;
 }
-/* Desktop-only sticky header; leave the mobile header and thesis layout unchanged. */
+/* Desktop sticky header and thesis layout. */
 @media screen and (min-width: 851px) {
   html {
     scroll-padding-top: 6rem;
@@ -883,12 +886,12 @@ picture {
     z-index: 5;
   }
   .thesis-layout {
-    grid-template-columns: minmax(0, 1fr) 205px;
+    grid-template-columns: minmax(0, 1fr) min(26.2%, 250px);
     margin-block-end: 1.1rem;
   }
   .thesis-cover-link,
   .thesis-cover {
-    max-width: 205px;
+    max-width: 250px;
   }
   .thesis-section + .publication-heading {
     margin-block-start: 1.4rem;
@@ -940,10 +943,6 @@ picture {
     max-width: 175px;
     margin: 0;
   }
-  .thesis-layout {
-    grid-template-columns: minmax(0, 1fr) 150px;
-    column-gap: .9rem;
-  }
   .publication-resources {
     margin-inline-start: 0;
   }
@@ -963,15 +962,16 @@ picture {
     margin-inline-start: 2.1rem;
   }
 }
-@media (max-width: 480px) {
+@media screen and (max-width: 760px) {
   .thesis-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-  .thesis-cover-link,
-  .thesis-cover {
-    max-width: 190px;
-    justify-self: start;
+  .thesis-cover-link {
+    max-width: min(70%, 225px);
+    justify-self: center;
   }
+}
+@media (max-width: 480px) {
   .course-details {
     column-gap: .65rem;
   }
