@@ -356,8 +356,25 @@ figcaption {
   flex-wrap: wrap;
   gap: .25rem 1.25rem;
 }
-.publication-conference {
-  font-weight: 650;
+.conference-venue {
+  display: inline-flex;
+  align-items: center;
+  gap: .12rem;
+  margin-inline-end: .65rem;
+  white-space: nowrap;
+}
+.conference-venue .conference-toggle {
+  margin-inline-start: 0;
+  justify-content: center;
+  width: 1.6rem;
+  min-height: 1.6rem;
+  font-size: inherit;
+}
+.conference-details {
+  margin-top: .25rem;
+  text-wrap: pretty;
+}
+.publication-conference {  font-weight: 650;
 }
 .publication-location {
   white-space: nowrap;
@@ -1188,6 +1205,9 @@ picture {
   .publication-conference-row {
     column-gap: .85rem;
   }
+  .conference-venue {
+    margin-inline-end: .35rem;
+  }
   .publication-details .publication-resources {
     display: contents;
   }
@@ -1232,7 +1252,8 @@ picture {
     font-size: 11.5pt;
     line-height: 1.4;
   }
-  .thesis-more[hidden], .extra-readings[hidden], .publication-overview[hidden] {
+  .thesis-more[hidden], .extra-readings[hidden], .publication-overview[hidden],
+  .conference-details[hidden] {
     display: block !important;
   }
   :is(.assessment-detail, .postal-details, .topic-description)::details-content {

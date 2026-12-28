@@ -17,7 +17,7 @@
         button.textContent = open ? 'Show less' : 'Show ' + count + ' more';
         button.setAttribute('aria-label', open ? 'Show less of the reading list' :
           button.textContent + (count === 1 ? ' reading' : ' readings'));
-      } else if (!isOverview) {
+      } else if (panel.classList.contains('thesis-more')) {
         button.textContent = open ? 'Read less' : 'Read more';
       }
     }
