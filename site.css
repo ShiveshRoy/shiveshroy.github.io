@@ -154,6 +154,20 @@ img {
   color: var(--heading);
   font-weight: 650;
 }
+.header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1rem;
+}
+.header-actions .page-toggle {
+  margin-inline-start: 0;
+  min-height: 42px;
+  /* Reserve room for the longer label so the navigation stays still. */
+  min-width: 7.3em;
+  justify-content: flex-end;
+  font-size: .84rem;
+}
 .theme-toggle {
   cursor: pointer;
   display: inline-grid;
@@ -1146,6 +1160,17 @@ picture {
     margin-block-start: 1.4rem;
   }
 }
+@media screen and (min-width: 851px) and (max-width: 1024px) {
+  .header-inner {
+    column-gap: 12px;
+  }
+  .site-nav {
+    column-gap: .6rem;
+  }
+  .header-actions {
+    gap: .7rem;
+  }
+}
 @media (max-width: 850px) {
   .header-inner {
     display: grid;
@@ -1166,9 +1191,12 @@ picture {
   .site-nav a {
     padding-block: .38rem;
   }
-  .theme-toggle {
+  .header-actions {
     grid-area: toggle;
     justify-self: end;
+    gap: .7rem;
+  }
+  .theme-toggle {
     width: 44px;
     height: 44px;
   }
@@ -1232,6 +1260,17 @@ picture {
   }
   .course-details {
     column-gap: .65rem;
+  }
+}
+@media (max-width: 380px) {
+  .header-inner, .header-actions {
+    column-gap: .35rem;
+  }
+  .site-brand {
+    font-size: clamp(1.07rem, 5.45vw, 1.3rem);
+  }
+  .header-actions .page-toggle {
+    font-size: .8rem;
   }
 }
 @media print {

@@ -17,8 +17,9 @@ try {
 }
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=54210ca0b6">
-<link rel="stylesheet" href="site.css?v=chevrons-1">
+<link rel="stylesheet" href="site.css?v=page-expand-1">
 <script src="theme.js?v=9beecdfcfe" defer></script>
+<script src="disclosures.js?v=page-expand-1" defer></script>
 <link rel="stylesheet" href="analytics.css">
 <script src="analytics.js?v=4" defer></script>
 </head>
@@ -31,7 +32,10 @@ try {
 <a href="gga.html">Teaching</a>
 <a href="links.html" aria-current="page">Interesting Links</a>
 <a href="index.html#emails">Contact</a></nav>
-<button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme" hidden>☀︎</button>
+<div class="header-actions">
+  <button type="button" class="inline-toggle page-toggle" hidden>Expand all</button>
+  <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme" hidden>☀︎</button>
+</div>
 </div></header>
 <main class="site-main" id="main-content">
 <article class="links-page"><h1 id="interesting-links" class="visually-hidden">Interesting Links</h1>
@@ -43,7 +47,7 @@ try {
 <li><a href="https://fs.blog/richard-feynman-what-problems-to-solve/" target="_blank" rel="noopener noreferrer">Do Not Remain Nameless to Yourself</a> (Feynman’s letter to his former student Koichi Mano)</li>
 <li><a href="https://ww2.ams.org/journals/notices/202007/rnoti-p1007.pdf" target="_blank" rel="noopener noreferrer">A Close Call: How a Near Failure Propelled Me to Succeed</a> by Terence Tao</li>
 </ul>
-<details class="advice-more">
+<details class="advice-more" id="more-advice">
 <summary><span class="read-more">Show more</span><span class="read-less">Show less</span></summary>
 <ul>
 <li><a href="https://la.utexas.edu/users/hcleaver/330T/350kPEESchopenThinkingTable.pdf" target="_blank" rel="noopener noreferrer">On Thinking for Oneself</a> by Arthur Schopenhauer</li>

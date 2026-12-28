@@ -1,13 +1,12 @@
 // Without JavaScript, all inline sections remain readable.
 (() => {
-  const readings = [];
-  const overviews = [];
+  const sections = [];
+  const groups = [];
 
-  for (const button of document.querySelectorAll('.inline-toggle[aria-controls]')) {
+  for (const button of document.querySelectorAll('main .inline-toggle[aria-controls]')) {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
     if (!panel) continue;
     const isReading = panel.classList.contains('extra-readings');
-    const isOverview = panel.classList.contains('publication-overview');
     const count = isReading ? panel.querySelectorAll('li').length : 0;
 
     function setOpen(open) {
@@ -21,53 +20,55 @@
         button.textContent = open ? 'Read less' : 'Read more';
       }
     }
-    button.addEventListener('click', () => setOpen(panel.hidden));
-    if (isReading) readings.push({ button, panel, setOpen });
-    if (isOverview) overviews.push({ button, panel, setOpen });
+    button.addEventListener('click', () => {
+      setOpen(panel.hidden);
+      syncGroups();
+    });
+    sections.push({ panel, isOpen: () => !panel.hidden, setOpen });
     setOpen(false);
     button.hidden = false;
   }
 
-  function connectGroup(all, items, label) {
-    if (!all || !items.length) return;
-    function syncAll() {
-      const open = items.every(item => !item.panel.hidden);
-      all.textContent = (open ? 'Collapse all ' : 'Expand all ') + label;
-      all.setAttribute('aria-expanded', String(open));
+  // The topic menu is navigation. Leave its open/closed state to the reader.
+  for (const panel of document.querySelectorAll('main details:not(.topic-index)')) {
+    sections.push({
+      panel,
+      isOpen: () => panel.open,
+      setOpen(open) { panel.open = open; }
+    });
+    panel.addEventListener('toggle', syncGroups);
+  }
+
+  // A partially open group offers to expand the remaining sections.
+  function syncGroups() {
+    for (const { button, items, suffix } of groups) {
+      const expanded = String(items.every(item => item.isOpen()));
+      if (button.getAttribute('aria-expanded') === expanded) continue;
+      const action = expanded === 'true' ? 'Collapse all' : 'Expand all';
+      button.textContent = action + suffix;
+      if (!suffix) button.setAttribute('aria-label', action + ' on this page');
+      button.setAttribute('aria-expanded', expanded);
     }
-    all.setAttribute('aria-controls', items.map(item => item.panel.id).join(' '));
-    all.addEventListener('click', () => {
-      const expand = items.some(item => item.panel.hidden);
+  }
+
+  function connectGroup(selector, items, suffix = '') {
+    const button = document.querySelector(selector);
+    if (!button || !items.length) return;
+    groups.push({ button, items, suffix });
+    button.setAttribute('aria-controls', items.map(item => item.panel.id).join(' '));
+    button.addEventListener('click', () => {
+      const expand = items.some(item => !item.isOpen());
       for (const item of items) item.setOpen(expand);
-      syncAll();
+      syncGroups();
     });
-    for (const item of items) item.button.addEventListener('click', syncAll);
-    syncAll();
-    all.hidden = false;
+    button.hidden = false;
   }
 
-  connectGroup(document.querySelector('.all-readings'), readings, 'readings');
-  connectGroup(document.querySelector('.all-overviews'), overviews, 'overviews');
-
-  // The topic titles open native details elements, independently of the readings.
-  const allDescriptions = document.querySelector('.all-descriptions');
-  const topics = [...document.querySelectorAll('.topic-description')];
-  if (allDescriptions && topics.length) {
-    function syncDescriptions() {
-      const open = topics.every(topic => topic.open);
-      allDescriptions.textContent = open ? 'Collapse all descriptions' : 'Expand all descriptions';
-      allDescriptions.setAttribute('aria-expanded', String(open));
-    }
-    allDescriptions.setAttribute('aria-controls', topics.map(topic => topic.id).join(' '));
-    allDescriptions.addEventListener('click', () => {
-      const expand = topics.some(topic => !topic.open);
-      for (const topic of topics) topic.open = expand;
-      syncDescriptions();
-    });
-    for (const topic of topics) topic.addEventListener('toggle', syncDescriptions);
-    syncDescriptions();
-    allDescriptions.hidden = false;
-  }
+  const matching = name => sections.filter(item => item.panel.classList.contains(name));
+  connectGroup('.all-readings', matching('extra-readings'), ' readings');
+  connectGroup('.all-overviews', matching('publication-overview'), ' overviews');
+  connectGroup('.all-descriptions', matching('topic-description'), ' descriptions');
+  connectGroup('.page-toggle', sections);
 
   // Direct links should still reveal the address or an assessment explanation.
   function revealSection() {
@@ -76,5 +77,6 @@
     if (section) section.open = true;
   }
   revealSection();
+  syncGroups();
   window.addEventListener('hashchange', revealSection);
 })();

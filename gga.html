@@ -17,9 +17,9 @@ try {
 }
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=54210ca0b6">
-<link rel="stylesheet" href="site.css?v=chevrons-1">
+<link rel="stylesheet" href="site.css?v=page-expand-1">
 <script src="theme.js?v=9beecdfcfe" defer></script>
-<script src="disclosures.js?v=2" defer></script>
+<script src="disclosures.js?v=page-expand-1" defer></script>
 <link rel="stylesheet" href="analytics.css">
 <script src="analytics.js?v=4" defer></script>
 <style>
@@ -61,7 +61,10 @@ try {
 <a href="gga.html" aria-current="page">Teaching</a>
 <a href="links.html">Interesting Links</a>
 <a href="index.html#emails">Contact</a></nav>
-<button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme" hidden>☀︎</button>
+<div class="header-actions">
+  <button type="button" class="inline-toggle page-toggle" hidden>Expand all</button>
+  <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme" hidden>☀︎</button>
+</div>
 </div></header>
 <main class="site-main" id="main-content">
 <article id="course-text" class="course-page"><header class="course-header"><h1 id="gems-in-graph-algorithms-gga-spring-2027"><span class="course-title-interaction">Gems in Graph Algorithms<a href="#title-note" id="title-note-ref" aria-label="Read note on the course title" style="display: inline-block; font-size: .3525em; line-height: 1; vertical-align: super; padding: .18em .2em; min-width: 24px; min-height: 24px; text-align: left; cursor: pointer;"><span class="title-gem-icon" aria-hidden="true">💎</span><span class="title-gem-tooltip" aria-hidden="true"><span class="title-gem-bulb" aria-hidden="true"></span>Why Gems?</span></a></span></h1>
@@ -404,20 +407,20 @@ try {
 </tr>
 </tbody></table>
 <p><span class="course-accent">Paper presentations may be individual or in groups.</span> The evaluation scheme may be adjusted depending on the final class size.</p>
-<details class="assessment-detail">
+<details class="assessment-detail" id="examinations-and-quizzes-details">
 <summary><h3 id="examinations-and-quizzes">Examinations and Quizzes</h3></summary>
 <p>The examinations and quizzes will primarily assess students’ understanding of the algorithms and techniques discussed in class, their ability to develop rigorous mathematical arguments, and their ability to apply these ideas to unfamiliar problems.</p>
 </details>
-<details class="assessment-detail">
+<details class="assessment-detail" id="practice-assignments-details">
 <summary><h3 id="practice-assignments">Practice Assignments</h3></summary>
 <p>Practice assignments will be provided periodically to encourage students to explore problems independently, experiment with different approaches, and develop their mathematical problem-solving skills without the pressure of grades. <span class="course-accent">Practice assignments will not contribute to the final grade</span>, and solutions will be made available subsequently.</p>
 <p>Given the widespread use of AI tools, students are particularly encouraged to <span class="course-accent">attempt the problems independently</span> before consulting the solutions or using AI tools. Working through these problems will also help students prepare for the quizzes and examinations, as <span class="course-accent">the questions in these assessments are expected to be comparable in difficulty to those in the practice assignments.</span></p>
 </details>
-<details class="assessment-detail">
+<details class="assessment-detail" id="class-participation-details">
 <summary><h3 id="class-participation">Class Participation</h3></summary>
 <p>Active engagement in classroom discussions is an important part of the course. Students are encouraged to <span class="course-accent">ask questions, share their observations, suggest alternative approaches, and discuss the mathematical ideas</span> behind the algorithms. A small proportion of the overall evaluation is intended to encourage such participation.</p>
 </details>
-<details class="assessment-detail">
+<details class="assessment-detail" id="paper-presentations-details">
 <summary><h3 id="paper-presentations">Paper Presentations</h3></summary>
 <p>During the semester, I will share a list of research papers related to the course topics. You may choose any one of them to read and present. You are also welcome to suggest another relevant paper and discuss its suitability with me before making your choice.</p>
 <p>The aim is to <span class="course-accent">explore a topic in greater depth, identify the paper’s main contributions, and explain the key technical ideas clearly to your classmates.</span> As you read, consider what makes the problem difficult and how the authors overcome that difficulty. I will provide feedback on how you approached the paper, your understanding of the results, and your presentation. If needed, I will set aside some regular lecture slots for presentations.</p>
