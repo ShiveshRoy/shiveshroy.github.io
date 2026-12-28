@@ -1,4 +1,12 @@
-/* Site-wide design. Native system fonts and no external styling dependencies. */
+/* System text and a self-hosted subset of Latin Modern Math for notation. */
+@font-face {
+  font-family: "Academic Inline Math";
+  src: url("fonts/inline-math.woff") format("woff");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
 :root {
   color-scheme: dark;
   --background: #202124;
@@ -382,8 +390,22 @@ figcaption {
   margin-top: .32rem;
   text-wrap: pretty;
 }
-.publication-overview .math {
+/* The font contains math-italic letters and upright digits and operators.
+   Keep Greek letters as ordinary Unicode for selection and copying. */
+.math,
+var {
+  font-family: "Academic Inline Math", "Latin Modern Math", "Cambria Math", "STIX Two Math", serif;
+  font-style: normal;
+  font-size: 1.15em;
+  line-height: 1;
+}
+.math {
   white-space: nowrap;
+  word-spacing: -.07em;
+}
+.math var {
+  font-size: inherit;
+  line-height: inherit;
 }
 .publication-overview sub,
 .publication-overview sup {
