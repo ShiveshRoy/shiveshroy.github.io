@@ -631,6 +631,31 @@ var {
 .thesis-text .thesis-committee a {
   font-weight: 600;
 }
+.defense-resource {
+  position: relative;
+  display: inline-flex;
+  padding: .2rem;
+  margin: -.2rem;
+}
+#defense-note {
+  position: absolute;
+  z-index: 4;
+  top: 100%;
+  width: min(22rem, 100vw - 2rem);
+  padding: .6rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 12%);
+  font-size: .85rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+#defense-note.above {
+  top: auto;
+  bottom: 100%;
+}
 .thesis-committee a {
   white-space: nowrap;
 }

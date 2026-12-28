@@ -3,6 +3,7 @@
   const sections = [];
   const groups = [];
 
+  // Activates when the two older-news blocks in index.html are uncommented.
   const news = document.getElementById('older-news');
   if (news) {
     const count = news.querySelectorAll(':scope > ul > li').length;
@@ -99,6 +100,35 @@
     const resetTip = () => pageToggle.removeAttribute('data-tip-dismissed');
     pageToggle.addEventListener('pointerenter', resetTip);
     pageToggle.addEventListener('focus', resetTip);
+  }
+
+  // Keep the defense note within the viewport, including when the link wraps.
+  const note = document.getElementById('defense-note');
+  if (note) {
+    const group = note.parentElement;
+    const link = group.querySelector('a');
+    function showNote() {
+      note.hidden = false;
+      const box = group.getBoundingClientRect();
+      const centered = box.left + (box.width - note.offsetWidth) / 2;
+      const rightLimit = document.documentElement.clientWidth - note.offsetWidth - 12;
+      note.style.left = Math.max(12, Math.min(centered, rightLimit)) - box.left + 'px';
+      const fitsBelow = box.bottom + note.offsetHeight + 12 <= window.innerHeight;
+      note.classList.toggle('above', !fitsBelow && box.top > note.offsetHeight + 12);
+    }
+    const hideNote = () => { note.hidden = true; };
+    group.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') showNote();
+    });
+    group.addEventListener('pointerleave', hideNote);
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) showNote();
+    });
+    link.addEventListener('blur', hideNote);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') hideNote();
+    });
+    window.addEventListener('resize', () => { if (!note.hidden) showNote(); });
   }
 
   // The Readings shortcut opens every reference without changing descriptions.
