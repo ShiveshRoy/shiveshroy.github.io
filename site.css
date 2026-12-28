@@ -161,12 +161,40 @@ img {
   gap: 1rem;
 }
 .header-actions .page-toggle {
+  position: relative;
   margin-inline-start: 0;
   min-height: 42px;
   /* Reserve room for the longer label so the navigation stays still. */
-  min-width: 7.3em;
+  width: 11.8em;
   justify-content: flex-end;
   font-size: .84rem;
+}
+.page-toggle::before {
+  content: attr(aria-label);
+  visibility: hidden;
+  position: absolute;
+  z-index: 6;
+  top: 100%;
+  inset-inline-end: 0;
+  width: max-content;
+  max-width: calc(100vw - 6rem);
+  padding: .35rem .6rem;
+  border: 1px solid var(--border);
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--text);
+  white-space: normal;
+  text-align: center;
+  font-size: .8rem;
+  line-height: 1.35;
+}
+.page-toggle:focus-visible:not([data-tip-dismissed])::before {
+  visibility: visible;
+}
+@media (hover: hover) {
+  .page-toggle:hover:not([data-tip-dismissed])::before {
+    visibility: visible;
+  }
 }
 .theme-toggle {
   cursor: pointer;
@@ -296,6 +324,9 @@ figcaption {
 }
 .news-list {
   padding-inline-start: 0;
+}
+.news-celebration {
+  font-size: 90%;
 }
 .news-list > ul,
 .advice-picks {
@@ -1260,6 +1291,15 @@ picture {
   }
   .course-details {
     column-gap: .65rem;
+  }
+}
+/* On narrow headers, wrap the label rather than the row of controls. */
+@media (max-width: 450px), (min-width: 851px) and (max-width: 970px) {
+  .header-actions .page-toggle {
+    width: 7.3em;
+    white-space: normal;
+    line-height: 1.15;
+    text-align: right;
   }
 }
 @media (max-width: 380px) {

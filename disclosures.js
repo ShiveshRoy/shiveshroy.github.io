@@ -46,7 +46,7 @@
       if (button.getAttribute('aria-expanded') === expanded) continue;
       const action = expanded === 'true' ? 'Collapse all' : 'Expand all';
       button.textContent = action + suffix;
-      if (!suffix) button.setAttribute('aria-label', action + ' on this page');
+      if (button === pageToggle) button.setAttribute('aria-label', button.textContent + ' on this page');
       button.setAttribute('aria-expanded', expanded);
     }
   }
@@ -68,7 +68,20 @@
   connectGroup('.all-readings', matching('extra-readings'), ' readings');
   connectGroup('.all-overviews', matching('publication-overview'), ' overviews');
   connectGroup('.all-descriptions', matching('topic-description'), ' descriptions');
-  connectGroup('.page-toggle', sections);
+  const pageToggle = document.querySelector('.page-toggle');
+  connectGroup('.page-toggle', sections, ' sections');
+
+  // The immediate tooltip uses the same wording as the accessible label.
+  if (pageToggle) {
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && pageToggle.matches(':hover, :focus-visible')) {
+        pageToggle.setAttribute('data-tip-dismissed', '');
+      }
+    });
+    const resetTip = () => pageToggle.removeAttribute('data-tip-dismissed');
+    pageToggle.addEventListener('pointerenter', resetTip);
+    pageToggle.addEventListener('focus', resetTip);
+  }
 
   // Direct links should still reveal the address or an assessment explanation.
   function revealSection() {
