@@ -366,6 +366,24 @@ figcaption {
 .publication-details .publication-resources {
   margin: .12rem 0;
 }
+.publication-heading .all-overviews,
+.publication-details .overview-toggle {
+  margin-inline-start: 0;
+  min-height: 1.6em;
+}
+.publication-details .overview-toggle {
+  font-size: inherit;
+}
+.publication-overview {
+  margin-top: .32rem;
+  text-wrap: pretty;
+}
+.publication-overview .math {
+  white-space: nowrap;
+}
+.publication-overview sup {
+  line-height: 0;
+}
 .journal-info {
   display: flex;
   flex-wrap: wrap;
@@ -1141,6 +1159,9 @@ picture {
   .publication-conference-row {
     column-gap: .85rem;
   }
+  .publication-details .publication-resources {
+    display: contents;
+  }
   .course-page section + section {
     margin-top: 1.8rem;
   }
@@ -1182,7 +1203,7 @@ picture {
     font-size: 11.5pt;
     line-height: 1.4;
   }
-  .thesis-more[hidden], .extra-readings[hidden] {
+  .thesis-more[hidden], .extra-readings[hidden], .publication-overview[hidden] {
     display: block !important;
   }
   :is(.assessment-detail, .postal-details, .topic-description)::details-content {
