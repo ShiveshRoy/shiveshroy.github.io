@@ -661,6 +661,9 @@ picture {
 }
 #title-note-ref .title-gem-tooltip {
   position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
   left: calc(100% + .5rem);
   bottom: calc(100% - .25rem);
   z-index: 4;
@@ -674,9 +677,52 @@ picture {
   background: var(--surface);
   color: var(--text);
   font-size: .8rem;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.25;
   letter-spacing: normal;
+}
+/* Small theme-aware idea bulb, drawn with CSS rather than an image. */
+#title-note-ref .title-gem-bulb {
+  position: relative;
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--accent);
+  background:
+    linear-gradient(currentColor, currentColor) center top / 1px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) left 44% / 2px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) right 44% / 2px 1px no-repeat;
+}
+#title-note-ref .title-gem-bulb::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: .19rem;
+  left: 50%;
+  width: .65rem;
+  height: .64rem;
+  transform: translateX(-50%);
+  border: 1.4px solid currentColor;
+  border-radius: 50% 50% 40% 40%;
+  background: rgba(255, 206, 82, .35);
+  box-shadow: 0 0 4px rgba(255, 208, 90, .6), 0 0 8px rgba(255, 208, 90, .25);
+}
+#title-note-ref .title-gem-bulb::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: .82rem;
+  left: 50%;
+  width: .34rem;
+  height: .19rem;
+  transform: translateX(-50%);
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0 0 .1rem .1rem;
+}
+:root[data-theme="light"] #title-note-ref .title-gem-bulb::before {
+  background: rgba(255, 205, 66, .5);
+  box-shadow: 0 0 5px rgba(214, 149, 35, .38);
 }
 @media (hover: hover) {
   /* Keep the floating link visible while the course header is hovered,
