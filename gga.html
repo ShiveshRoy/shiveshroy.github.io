@@ -17,7 +17,7 @@ try {
 }
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=54210ca0b6">
-<link rel="stylesheet" href="site.css?v=gem-hover-8">
+<link rel="stylesheet" href="site.css?v=thesis-topics-1">
 <script src="theme.js?v=9beecdfcfe" defer></script>
 <link rel="stylesheet" href="analytics.css">
 <script src="analytics.js?v=3" defer></script>
@@ -75,12 +75,33 @@ try {
 <dd>Mondays and Thursdays, 15:30–16:45</dd>
 </dl>
 </header><nav class="course-jump" aria-label="Course sections"><a href="#course-description">Description</a><a href="#prerequisites">Prerequisites</a><a href="#tentative-syllabus">Syllabus</a><a href="#tentative-evaluation-scheme">Evaluation</a><a href="#resources">Resources</a></nav><section aria-labelledby="course-description"><h2 id="course-description">Course Description</h2>
-<p>This course is intended as a second course in algorithms for advanced undergraduate and graduate students who have completed an introductory algorithms course. We will study a selection of fundamental and elegant graph algorithms that go beyond those typically encountered in a first course, with particular emphasis on understanding the ideas behind their design, proving their correctness, and analyzing their running times.</p>
+<p>This is a second course in graph algorithms for advanced undergraduate and graduate students who have completed an introductory algorithms course. We will study a selection of elegant graph algorithms, explore the ideas behind their design, prove their correctness, and analyze their running times.</p>
 <p>A central theme of the course is the interplay between graph theory and algorithm design. Often, the key to designing an efficient algorithm lies in discovering a structural property of the underlying graph, finding a suitable representation of the problem, or viewing a familiar problem from a different perspective. For instance, we will see how a single tree can encode the minimum-cut values between every pair of vertices in an undirected graph, how a simple randomized algorithm can find a global minimum cut, and how the structural properties of planar graphs can be exploited to design efficient approximation algorithms for certain computationally hard problems.</p>
-<p>The broader aim of the course is to help students appreciate the elegance and beauty of algorithmic ideas, understand how these ideas can be adapted to solve other problems, and develop their own approaches to algorithm design.</p>
+<p>Throughout the course, we will ask how these ideas can help us design algorithms for unfamiliar problems.</p>
 </section><section aria-labelledby="prerequisites"><h2 id="prerequisites">Prerequisites</h2>
 <p>An introductory course in data structures and algorithms, together with familiarity with mathematical proofs and basic graph theory, is sufficient. Additional mathematical background will be introduced as needed.</p>
 </section><section aria-labelledby="tentative-syllabus"><h2 id="tentative-syllabus">Tentative Syllabus</h2>
+<details class="topic-index">
+  <summary>Jump to a topic</summary>
+  <nav aria-label="Syllabus topics">
+    <ol>
+      <li><a href="#1-borůvkas-minimum-spanning-tree-algorithm">Borůvka’s Minimum Spanning Tree Algorithm</a></li>
+      <li><a href="#2-biconnectivity-and-triconnectivity">Biconnectivity and Triconnectivity</a></li>
+      <li><a href="#3-block-cut-trees-and-their-applications">Block-Cut Trees and Their Applications</a></li>
+      <li><a href="#4-ear-decompositions-and-their-applications">Ear Decompositions and Their Applications</a></li>
+      <li><a href="#5-eventarjan-algorithm-for-st-numbering-and-its-applications">Even–Tarjan Algorithm for st-Numbering and Its Applications</a></li>
+      <li><a href="#6-pushrelabel-maximum-flow">Push–Relabel Maximum Flow</a></li>
+      <li><a href="#7-random-contraction-and-minimum-cuts">Random Contraction and Minimum Cuts</a></li>
+      <li><a href="#8-gomoryhu-trees-and-their-applications">Gomory–Hu Trees and Their Applications</a></li>
+      <li><a href="#9-cactus-representation-of-all-global-minimum-cuts">Cactus Representation of All Global Minimum Cuts</a></li>
+      <li><a href="#10-edge-connectivity-augmentation">Edge-Connectivity Augmentation</a></li>
+      <li><a href="#11-a-constructive-proof-of-vizings-theorem">A Constructive Proof of Vizing’s Theorem</a></li>
+      <li><a href="#12-planarity-testing">Planarity Testing</a></li>
+      <li><a href="#13-planar-separators-and-divide-and-conquer">Planar Separators and Divide-and-Conquer</a></li>
+      <li><a href="#14-bakers-technique-and-approximation-schemes-for-planar-graphs">Baker’s Technique and Approximation Schemes for Planar Graphs</a></li>
+    </ol>
+  </nav>
+</details>
 <h3 id="1-borůvkas-minimum-spanning-tree-algorithm" class="syllabus-topic"><span class="syllabus-number">1.</span> <span class="syllabus-title">Borůvka’s Minimum Spanning Tree Algorithm</span></h3>
 <p>An elegant approach to constructing minimum spanning trees through simultaneous greedy choices and graph contraction. We will explore how local decisions can be combined to obtain a globally optimal solution and examine the role of contraction in algorithm design.</p>
 <div class="syllabus-readings">
@@ -298,14 +319,14 @@ try {
 <h3 id="class-participation">Class Participation</h3>
 <p>Active engagement in classroom discussions is an important part of the course. Students are encouraged to <span class="course-accent">ask questions, share their observations, suggest alternative approaches, and discuss the mathematical ideas</span> behind the algorithms. A small proportion of the overall evaluation is intended to encourage such participation.</p>
 <h3 id="paper-presentations">Paper Presentations</h3>
-<p>An objective of this course is to give students some experience in reading and understanding research papers in algorithms. A list of selected research papers related to the course topics will be made available, from which students may choose a paper to read and present. The aim is to <span class="course-accent">help students explore a topic of their interest in greater depth, identify the key contributions of a research paper, understand its technical ideas, and explain them clearly to others.</span></p>
-<p>During the course, if you come across a research paper that interests you and is relevant to the course, feel free to discuss it with me. If we agree, you may present that paper instead. The presentations will also provide an opportunity for students to receive constructive feedback on their understanding of the material, their approach to reading research papers, and their presentation skills. If required, some regular lecture slots may be set aside for student presentations.</p>
-<p>The assessment will primarily focus on students’ understanding of the key ideas of the paper, the mathematical correctness and clarity of their exposition, and their ability to answer questions. In the case of group presentations, individual contributions will also be taken into account. The presentation format and detailed assessment criteria will be finalized once the class size is known.</p>
+<p>During the semester, I will share a list of research papers related to the course topics. You may choose any one of them to read and present. You are also welcome to suggest another relevant paper and discuss its suitability with me before making your choice.</p>
+<p>The aim is to <span class="course-accent">explore a topic in greater depth, identify the paper’s main contributions, and explain the key technical ideas clearly to your classmates.</span> As you read, consider what makes the problem difficult and how the authors overcome that difficulty. I will provide feedback on how you approached the paper, your understanding of the results, and your presentation. If needed, I will set aside some regular lecture slots for presentations.</p>
+<p>I will assess your understanding of the paper, the mathematical correctness and clarity of your presentation, and your ability to answer questions. For group presentations, I will also consider each student’s contribution. I will finalize the presentation format and detailed assessment criteria once the class size is known.</p>
 </section><section aria-labelledby="resources"><h2 id="resources">Resources</h2>
 <p>There is no prescribed textbook for this course. A preliminary list of suggested readings is provided for each topic above. I will update these references as I come across additional relevant material during the course.</p>
 </section><aside class="course-footnote" aria-label="Note on the course title"><hr class="footnote-rule">
 <p id="title-note" class="course-footnote-text"><strong class="course-accent">💎</strong> The title of the course was inspired by a talk titled “<a href="https://bjansen.win.tue.nl/talks.html" class="course-link" target="_blank" rel="noopener noreferrer">Gems in kernelization</a>” that my PhD supervisor <a href="https://bjansen.win.tue.nl/" class="course-link" target="_blank" rel="noopener noreferrer">Bart</a> gave at CWI.<br />
-The selection of topics is naturally biased toward the kinds of algorithmic ideas I enjoy learning about and exploring in my own research. Many classical gems covered in introductory algorithms courses have been deliberately omitted, and the syllabus has been designed to minimize overlap with <a href="https://www.cmi.ac.in/~prajakta/" class="course-link" target="_blank" rel="noopener noreferrer">Prajakta</a>’s concurrent course on <a href="https://www.cmi.ac.in/~prajakta/courses/s2023/" class="course-link" target="_blank" rel="noopener noreferrer">Linear Programming and Combinatorial Optimization</a>. The selection is by no means exhaustive.</p>
+The selection of topics is naturally biased toward the kinds of algorithmic ideas I enjoy learning about and exploring in my own research. Many classical gems covered in introductory algorithms courses have been deliberately omitted, and the syllabus has been designed to minimize overlap with <a href="https://www.cmi.ac.in/~prajakta/" class="course-link" target="_blank" rel="noopener noreferrer">Prajakta</a>’s concurrent course on Linear Programming and Combinatorial Optimization (<a href="https://www.cmi.ac.in/~prajakta/courses/s2023/" class="course-link" target="_blank" rel="noopener noreferrer">previous offering, Spring 2023</a>). The selection is by no means exhaustive.</p>
 <p class="course-footnote-return"><a href="#title-note-ref" aria-label="Return to the course title">Back to course title ↑</a></p></aside></article>
 
 </main>
