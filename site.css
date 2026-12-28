@@ -676,9 +676,9 @@ picture {
   letter-spacing: normal;
 }
 @media (hover: hover) {
-  /* Bridge the space above the title only while it is hovered, so a pointer
-     moving from any part of the title to the floating link keeps it visible. */
-  .course-title-interaction:hover::before {
+  /* Keep the floating link visible while the course header is hovered,
+     including when the pointer crosses the bridge above the title. */
+  .course-header:hover .course-title-interaction::before {
     content: "";
     position: absolute;
     inset-inline: 0;
@@ -686,10 +686,10 @@ picture {
     height: 2.4rem;
     cursor: default;
   }
-  .course-title-interaction:hover #title-note-ref .title-gem-icon {
+  .course-header:hover #title-note-ref .title-gem-icon {
     transform: scale(1.5);
   }
-  .course-title-interaction:hover #title-note-ref .title-gem-tooltip {
+  .course-header:hover #title-note-ref .title-gem-tooltip {
     visibility: visible;
     pointer-events: auto;
   }
