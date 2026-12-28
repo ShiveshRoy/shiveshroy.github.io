@@ -294,6 +294,9 @@ table {
 .profile-text {
   grid-area: bio;
 }
+.profile-text > p:first-child {
+  margin-bottom: 10px;
+}
 .profile-text h2 {
   margin-top: 1.25rem;
 }
