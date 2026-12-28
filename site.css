@@ -660,6 +660,7 @@ var {
 .thesis-problem {
   font-variant-caps: small-caps;
 }
+.research-reference,
 .thesis-result {
   color: inherit;
   text-decoration: underline;
@@ -667,6 +668,7 @@ var {
   text-underline-offset: .17em;
   text-decoration-thickness: 1px;
 }
+.research-reference:is(:hover, :focus-visible),
 .thesis-result:is(:hover, :focus-visible) {
   color: var(--link);
   text-decoration-color: currentColor;

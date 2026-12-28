@@ -131,24 +131,25 @@
     window.addEventListener('resize', () => { if (!note.hidden) showNote(); });
   }
 
-  // The PDF fragment is the single source for each reference's page number.
-  const thesis = document.querySelector('.thesis-section');
-  if (thesis) {
+  // Research and thesis references share the same hover and focus behavior.
+  const references = document.querySelectorAll('[data-wiki-ref], [data-thesis-ref]');
+  if (references.length) {
     let currentTip;
     function dismissTip() {
       if (currentTip) currentTip.hidden = true;
       currentTip = null;
     }
 
-    for (const [index, link] of thesis.querySelectorAll('[data-thesis-ref]').entries()) {
-      const page = link.hash.slice('#page='.length);
+    for (const [index, link] of references.entries()) {
       const tip = document.createElement('span');
-      tip.id = 'thesis-ref-' + index;
+      tip.id = 'reference-tip-' + index;
       tip.className = 'thesis-ref-tip';
       tip.setAttribute('role', 'tooltip');
-      tip.textContent = link.dataset.thesisRef + ' · PhD thesis · PDF page ' + page;
+      tip.textContent = link.dataset.wikiRef
+        ? link.dataset.wikiRef + ' · Wikipedia'
+        : link.dataset.thesisRef + ' · PhD thesis · PDF page ' + link.hash.slice('#page='.length);
       tip.hidden = true;
-      thesis.append(tip);
+      document.body.append(tip);
       link.setAttribute('aria-describedby', tip.id);
 
       function showTip(event) {
