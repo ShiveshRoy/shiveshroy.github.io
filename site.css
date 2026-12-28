@@ -641,9 +641,16 @@ picture {
 #title-note-ref {
   position: relative;
 }
+/* Extend the clickable target to at least 44 × 44px without moving the gem. */
+#title-note-ref::before {
+  content: "";
+  position: absolute;
+  inset: -10px -18px -10px -2px;
+  cursor: pointer;
+}
 #title-note-ref .title-gem-icon {
   display: inline-block;
-  transition: transform 150ms ease;
+  transition: transform 180ms ease;
   transform-origin: left center;
 }
 #title-note-ref .title-gem-tooltip {
@@ -665,15 +672,15 @@ picture {
   letter-spacing: normal;
 }
 @media (hover: hover) {
-  #title-note-ref:hover .title-gem-icon {
-    transform: scale(2);
+  .course-title-interaction:hover #title-note-ref .title-gem-icon {
+    transform: scale(1.5);
   }
-  #title-note-ref:hover .title-gem-tooltip {
+  .course-title-interaction:hover #title-note-ref .title-gem-tooltip {
     visibility: visible;
   }
 }
 #title-note-ref:focus-visible .title-gem-icon {
-  transform: scale(2);
+  transform: scale(1.5);
 }
 #title-note-ref:focus-visible .title-gem-tooltip {
   visibility: visible;
