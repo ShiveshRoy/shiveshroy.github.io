@@ -106,7 +106,8 @@
   settings.textContent = 'Privacy & analytics';
   settings.setAttribute('aria-controls', 'analytics-notice');
   settings.setAttribute('aria-expanded', 'false');
-  footer.prepend(settings);
+  const showSettings = !document.body.classList.contains('page-home');
+  if (showSettings) footer.prepend(settings);
 
   const notice = document.createElement('aside');
   notice.id = 'analytics-notice';
@@ -117,7 +118,7 @@
 <p>This website uses Google Analytics and GoatCounter to understand visits, page usage, approximate location, and device information. Google Analytics uses analytics cookies according to regional settings and your choice; limited cookieless measurement may occur where cookies are disabled. GoatCounter measures traffic without setting visitor cookies. You can disable both services anytime without affecting access to the site. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google processes data</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy</a> · <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter privacy policy</a>.</p>
 <p class="analytics-status" aria-live="polite"></p>
 <div class="analytics-actions"><button type="button" data-analytics-choice="decline">Disable analytics</button><button type="button" data-analytics-choice="allow">Allow analytics</button></div>`;
-  document.body.appendChild(notice);
+  if (showSettings) document.body.appendChild(notice);
   const status = notice.querySelector('.analytics-status');
   if (browserOptOut) notice.querySelector('[data-analytics-choice="allow"]').disabled = true;
 

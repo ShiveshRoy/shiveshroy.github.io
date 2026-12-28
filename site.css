@@ -543,7 +543,8 @@ figcaption {
 }
 :is(.advice-more, .news-more) summary,
 .inline-toggle,
-.all-readings,
+.syllabus-actions button,
+.postal-details summary,
 .assessment-detail summary {
   display: inline-flex;
   align-items: center;
@@ -567,12 +568,13 @@ figcaption {
   line-height: 1.4;
   white-space: nowrap;
 }
-:is(.advice-more, .news-more, .assessment-detail) summary::-webkit-details-marker {
+:is(.advice-more, .news-more, .assessment-detail, .postal-details) summary::-webkit-details-marker {
   display: none;
 }
-:is(.advice-more, .news-more, .assessment-detail) summary::after,
+:is(.advice-more, .news-more, .assessment-detail, .postal-details) summary::after,
 .inline-toggle::after,
-.all-readings::after {
+.syllabus-actions button::after,
+.syllabus-title::after {
   content: "";
   flex: none;
   width: .42em;
@@ -581,19 +583,20 @@ figcaption {
   border-bottom: 1.5px solid currentColor;
   transform: translateY(-.1em) rotate(45deg);
 }
-:is(.advice-more, .news-more, .assessment-detail)[open] summary::after,
-:is(.inline-toggle, .all-readings)[aria-expanded="true"]::after {
+:is(.advice-more, .news-more, .assessment-detail, .postal-details)[open] summary::after,
+:is(.inline-toggle, .all-descriptions, .all-readings)[aria-expanded="true"]::after,
+.topic-description[open] .syllabus-title::after {
   transform: translateY(.1em) rotate(225deg);
 }
 :is(.advice-more, .news-more):not([open]) .read-less,
 :is(.advice-more, .news-more)[open] .read-more {
   display: none;
 }
-:is(.advice-more, .news-more, .assessment-detail) summary:hover,
-.inline-toggle:hover, .all-readings:hover {
+:is(.advice-more, .news-more, .assessment-detail, .postal-details) summary:hover,
+.inline-toggle:hover, .syllabus-actions button:hover {
   color: var(--link-hover);
 }
-:is(.advice-more, .news-more, .assessment-detail) summary:focus-visible {
+:is(.advice-more, .news-more, .assessment-detail, .postal-details) summary:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
@@ -614,6 +617,20 @@ figcaption {
   color: var(--text);
   font-size: 1.035rem;
   font-weight: 600;
+}
+.postal-details {
+  margin-top: 1rem;
+}
+.postal-details summary {
+  display: flex;
+  padding: 0 0 .3rem;
+  font-size: 1rem;
+}
+.postal-details h3 {
+  margin: 0;
+}
+.postal-details summary:hover h3 {
+  color: var(--link-hover);
 }
 .contact address {
   font-style: normal;
@@ -702,16 +719,24 @@ picture {
   grid-area: 1 / 1 / 2 / -1;
   min-width: 0;
 }
-.all-readings {
+.syllabus-actions {
   grid-area: 1 / 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .12rem 1.4rem;
+}
+.syllabus-actions button {
   font: inherit;
   font-weight: 550;
   padding-block: .15rem;
 }
-@media (max-width: 370px) {
+@media (max-width: 650px) {
   .syllabus-tools {
     display: block;
   }
+}
+.syllabus-readings > .syllabus-reading-label {
+  display: inline-block;
 }
 .syllabus-readings .inline-toggle {
   margin-inline-start: .55rem;
@@ -774,11 +799,35 @@ picture {
     break-before: column;
   }
 }
+.topic-description {
+  margin-top: 1.12rem;
+}
+.topic-description summary {
+  cursor: pointer;
+  list-style: none;
+}
+.topic-description summary::-webkit-details-marker {
+  display: none;
+}
+.topic-description summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.topic-description summary:hover .syllabus-title {
+  color: var(--link-hover);
+}
+.syllabus-title::after {
+  display: inline-block;
+  color: var(--link);
+  font-size: .85em;
+  vertical-align: middle;
+  margin-inline-start: .65em;
+}
 .syllabus-topic {
   display: grid;
   grid-template-columns: 1.85rem minmax(0, 1fr);
   column-gap: .25rem;
-  margin: 1.12rem 0 .25rem .4rem;
+  margin: 0 0 .25rem .4rem;
   font-size: 1.035rem;
   font-weight: 600;
   color: var(--text);
@@ -786,7 +835,7 @@ picture {
 .syllabus-number {
   white-space: nowrap;
 }
-.syllabus-topic + p {
+.topic-description > p {
   margin-inline-start: 2.5rem;
   margin-bottom: .7rem;
 }
@@ -1093,7 +1142,7 @@ picture {
   .syllabus-topic {
     margin-inline-start: 0;
   }
-  .syllabus-topic + p {
+  .topic-description > p {
     margin-inline-start: 2.1rem;
   }
 }
@@ -1131,11 +1180,12 @@ picture {
   .thesis-more[hidden], .extra-readings[hidden] {
     display: block !important;
   }
-  .assessment-detail::details-content {
+  :is(.assessment-detail, .postal-details, .topic-description)::details-content {
     content-visibility: visible;
   }
   .site-header, .site-footer, .theme-toggle, .skip-link, .syllabus-tools,
-  .inline-toggle, .assessment-detail summary::after {
+  .inline-toggle, .assessment-detail summary::after, .postal-details summary::after,
+  .syllabus-title::after {
     display: none !important;
   }
   main.site-main, .course-page {

@@ -20,8 +20,12 @@
       panel.hidden = !open;
       button.setAttribute('aria-expanded', String(open));
       button.textContent = isReading
-        ? (open ? 'Fewer readings' : 'More readings (' + count + ')')
+        ? (open ? 'Show less' : 'Show ' + count + ' more')
         : (open ? 'Read less' : 'Read more');
+      if (isReading) {
+        button.setAttribute('aria-label', open ? 'Show less of the reading list' :
+          button.textContent + (count === 1 ? ' reading' : ' readings'));
+      }
     }
     button.addEventListener('click', () => {
       setOpen(panel.hidden);
@@ -43,12 +47,32 @@
     all.hidden = false;
   }
 
-  // Preserve direct links to individual assessment headings.
-  function revealAssessment() {
+  // The topic titles open native details elements, independently of the readings.
+  const allDescriptions = document.querySelector('.all-descriptions');
+  const topics = [...document.querySelectorAll('.topic-description')];
+  if (allDescriptions && topics.length) {
+    function syncDescriptions() {
+      const open = topics.every(topic => topic.open);
+      allDescriptions.textContent = open ? 'Collapse all descriptions' : 'Expand all descriptions';
+      allDescriptions.setAttribute('aria-expanded', String(open));
+    }
+    allDescriptions.setAttribute('aria-controls', topics.map(topic => topic.id).join(' '));
+    allDescriptions.addEventListener('click', () => {
+      const expand = topics.some(topic => !topic.open);
+      for (const topic of topics) topic.open = expand;
+      syncDescriptions();
+    });
+    for (const topic of topics) topic.addEventListener('toggle', syncDescriptions);
+    syncDescriptions();
+    allDescriptions.hidden = false;
+  }
+
+  // Direct links should still reveal the address or an assessment explanation.
+  function revealSection() {
     const target = document.getElementById(location.hash.slice(1));
-    const section = target?.closest('.assessment-detail');
+    const section = target?.closest('.assessment-detail, .postal-details');
     if (section) section.open = true;
   }
-  revealAssessment();
-  window.addEventListener('hashchange', revealAssessment);
+  revealSection();
+  window.addEventListener('hashchange', revealSection);
 })();
