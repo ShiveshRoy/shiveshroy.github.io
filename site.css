@@ -480,7 +480,7 @@ figcaption {
 }
 .thesis-title {
   font-size: 1.08rem;
-  color: var(--heading);
+  color: var(--text);
   margin: 0 0 .3rem;
 }
 .thesis-text p {
@@ -491,11 +491,27 @@ figcaption {
   color: var(--muted);
   font-size: .94rem;
 }
+.thesis-meta,
 .thesis-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .3rem .85rem;
+}
+.thesis-meta {
+  gap: .25rem 1.8rem;
+}
+.thesis-links {
+  gap: .2rem .65rem;
+}
+.thesis-links .resource-link,
+.thesis-text .thesis-committee a {
+  font-weight: 600;
+}
+.thesis-committee a {
+  white-space: nowrap;
+}
+.thesis-text .thesis-summary {
+  margin: .75rem 0 0;
 }
 .contact a {
   overflow-wrap: anywhere;
