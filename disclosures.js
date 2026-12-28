@@ -131,6 +131,60 @@
     window.addEventListener('resize', () => { if (!note.hidden) showNote(); });
   }
 
+  // The PDF fragment is the single source for each reference's page number.
+  const thesis = document.querySelector('.thesis-section');
+  if (thesis) {
+    let currentTip;
+    function dismissTip() {
+      if (currentTip) currentTip.hidden = true;
+      currentTip = null;
+    }
+
+    for (const link of thesis.querySelectorAll('[data-thesis-ref]')) {
+      const page = link.hash.slice('#page='.length);
+      const tip = document.createElement('span');
+      tip.id = 'thesis-ref-' + page;
+      tip.className = 'thesis-ref-tip';
+      tip.setAttribute('role', 'tooltip');
+      tip.textContent = link.dataset.thesisRef + ' · PhD thesis · PDF page ' + page;
+      tip.hidden = true;
+      thesis.append(tip);
+      link.setAttribute('aria-describedby', tip.id);
+
+      function showTip(event) {
+        if (event.pointerType === 'touch') return;
+        dismissTip();
+        currentTip = tip;
+        tip.hidden = false;
+        // Position near the hovered line even when a reference spans two lines.
+        const lines = Array.from(link.getClientRects());
+        const box = lines.find(r => event.clientY >= r.top && event.clientY <= r.bottom)
+          || lines[0] || link.getBoundingClientRect();
+        const left = box.left + (box.width - tip.offsetWidth) / 2;
+        const limit = document.documentElement.clientWidth - tip.offsetWidth - 12;
+        tip.style.left = Math.max(12, Math.min(left, limit)) + 'px';
+        const fitsBelow = box.bottom + tip.offsetHeight + 8 <= window.innerHeight;
+        tip.style.top = (fitsBelow ? Math.floor(box.bottom) : Math.ceil(box.top) - tip.offsetHeight) + 'px';
+      }
+      function leave(event) {
+        if (currentTip === tip && !link.contains(event.relatedTarget) && event.relatedTarget !== tip) dismissTip();
+      }
+      link.addEventListener('pointerenter', showTip);
+      link.addEventListener('pointerleave', leave);
+      tip.addEventListener('pointerleave', leave);
+      link.addEventListener('focus', event => {
+        if (link.matches(':focus-visible')) showTip(event);
+      });
+      link.addEventListener('blur', leave);
+      link.addEventListener('click', dismissTip);
+    }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') dismissTip();
+    });
+    window.addEventListener('resize', dismissTip);
+    window.addEventListener('scroll', dismissTip, { passive: true });
+  }
+
   // The Readings shortcut opens every reference without changing descriptions.
   // A topic link closes the menu before positioning the selected heading.
   function revealSection() {

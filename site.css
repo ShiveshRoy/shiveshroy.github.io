@@ -657,6 +657,36 @@ var {
 .thesis-summary p {
   margin-bottom: 0;
 }
+.thesis-problem {
+  font-variant-caps: small-caps;
+}
+.thesis-result {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent);
+  text-underline-offset: .17em;
+  text-decoration-thickness: 1px;
+}
+.thesis-result:is(:hover, :focus-visible) {
+  color: var(--link);
+  text-decoration-color: currentColor;
+}
+.thesis-ref-tip {
+  position: fixed;
+  z-index: 6;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: .35rem .6rem;
+  border: 1px solid var(--border);
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 12%);
+  font-size: .8rem;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
 .summary-end {
   white-space: nowrap;
 }
@@ -1275,6 +1305,9 @@ picture {
   .site-brand {
     font-size: 1.45rem;
   }
+  .site-nav a {
+    font-size: .98rem;
+  }
   .site-header {
     position: sticky;
     top: 0;
@@ -1424,6 +1457,7 @@ picture {
   }
 }
 @media print {
+  .thesis-ref-tip { display: none; }
   :root,
   :root[data-theme="light"] {
     color-scheme: light;
