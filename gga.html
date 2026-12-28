@@ -21,6 +21,35 @@ try {
 <script src="theme.js?v=9beecdfcfe" defer></script>
 <link rel="stylesheet" href="analytics.css">
 <script src="analytics.js?v=3" defer></script>
+<style>
+/* Reading lists nested under the existing syllabus descriptions. */
+.syllabus-readings {
+  margin: -.12rem 0 .95rem 2.15rem;
+  font-size: .90rem;
+  line-height: 1.5;
+}
+.syllabus-readings .syllabus-reading-label {
+  margin: .4rem 0 .12rem;
+  font-size: .90rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.syllabus-readings ul {
+  margin: .1rem 0 .45rem;
+  padding-inline-start: 1.15rem;
+}
+.syllabus-readings li {
+  margin-bottom: .15rem;
+  padding-inline-start: .05rem;
+}
+.syllabus-readings a { font-weight: 500; }
+@media (max-width: 680px) {
+  .syllabus-readings { margin-inline-start: 1.75rem; }
+}
+@media print {
+  .syllabus-readings .syllabus-reading-label { color: #333; }
+}
+</style>
 </head>
 <body id="top" class="page-gga">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -56,32 +85,170 @@ try {
 <p>The following is a tentative list of topics. The emphasis will be on understanding the central algorithmic ideas, their mathematical foundations, and their broader applications.</p>
 <h3 id="1-borůvkas-minimum-spanning-tree-algorithm" class="syllabus-topic"><span class="syllabus-number">1.</span> <span class="syllabus-title">Borůvka’s Minimum Spanning Tree Algorithm</span></h3>
 <p>An elegant approach to constructing minimum spanning trees through simultaneous greedy choices and graph contraction. We will explore how local decisions can be combined to obtain a globally optimal solution and examine the role of contraction in algorithm design.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://jeffe.cs.illinois.edu/teaching/algorithms/book/07-mst.pdf#page=3" target="_blank" rel="noopener noreferrer">Jeff Erickson, <em>Algorithms</em> — Chapter 7, Sections 7.2–7.3</a></li>
+</ul>
+</div>
 <h3 id="2-biconnectivity-and-triconnectivity" class="syllabus-topic"><span class="syllabus-number">2.</span> <span class="syllabus-title">Biconnectivity and Triconnectivity</span></h3>
 <p>How can a depth-first search reveal the connectivity structure of a graph? We will study Tarjan’s linear-time algorithm for computing biconnected components, followed by separation pairs, triconnected components, and the main ideas of the Hopcroft–Tarjan algorithm for triconnected decomposition.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><strong>Biconnectivity:</strong> <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15451-s14/www/LectureNotes/lecture12.pdf" target="_blank" rel="noopener noreferrer">Carnegie Mellon University — Graph Algorithms II, Lecture 12</a></li>
+<li><strong>Triconnectivity:</strong> <a href="https://www.fim.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/rutter/abschlussarbeiten/2022-Marcel-Posch-MA.pdf#page=35" target="_blank" rel="noopener noreferrer">Marcel Posch, <em>SPQR-Tree Construction via Ear Decompositions — Theory and Experiments</em></a>, Section 5.2.</li>
+</ul>
+<h4 class="syllabus-reading-label">Further reading</h4>
+<ul>
+<li><a href="https://www.cs.cmu.edu/~cdm/resources/Tarjan1972-sccs.pdf#page=9" target="_blank" rel="noopener noreferrer">Robert E. Tarjan, <em>Depth-First Search and Linear Graph Algorithms</em></a> (1972) — the section on biconnected components.</li>
+</ul>
+</div>
 <h3 id="3-block-cut-trees-and-their-applications" class="syllabus-topic"><span class="syllabus-number">3.</span> <span class="syllabus-title">Block-Cut Trees and Their Applications</span></h3>
 <p>We will explore how the connectivity structure of a connected graph can be represented by a tree and how this representation simplifies questions concerning articulation points, biconnected components, and connectivity under vertex failures.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://www.math.uni-hamburg.de/home/diestel/books/graph.theory/preview/Ch3.pdf" target="_blank" rel="noopener noreferrer">Reinhard Diestel, <em>Graph Theory</em>, Sixth Edition — Chapter 3: Connectivity</a>; Section 3.1: 2-Connected Graphs and Subgraphs.</li>
+<li><a href="https://people.tamu.edu/~chliu/teaching/spring23math662/2023_01_30.pdf" target="_blank" rel="noopener noreferrer">Chun-Hung Liu, Texas A&amp;M University — Finding Blocks</a></li>
+</ul>
+</div>
 <h3 id="4-ear-decompositions-and-their-applications" class="syllabus-topic"><span class="syllabus-number">4.</span> <span class="syllabus-title">Ear Decompositions and Their Applications</span></h3>
 <p>A structural approach to understanding graph connectivity by constructing graphs incrementally from cycles and paths. We will study the algorithmic construction of ear decompositions, their applications to graph orientations, and connections with matching theory.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://www.or.uni-bonn.de/tspbook/book.pdf#page=293" target="_blank" rel="noopener noreferrer">Vera Traub and Jens Vygen, <em>Approximation Algorithms for Traveling Salesman Problems</em> — Section 13.1: Ear Decompositions</a></li>
+<li><a href="https://courses.grainger.illinois.edu/cs598csc/sp2010/Lectures/Lecture24.pdf" target="_blank" rel="noopener noreferrer">Chandra Chekuri, University of Illinois — Approximation Algorithms, Lecture 24</a> — Section 1, strongly connected orientations.</li>
+<li><a href="https://math.mit.edu/~goemans/18455S20/lecs-matching.pdf#page=11" target="_blank" rel="noopener noreferrer">Michel X. Goemans, <em>Lectures on Nonbipartite Matchings</em></a> — selected portions on odd ear decompositions and factor-critical graphs.</li>
+</ul>
+<h4 class="syllabus-reading-label">Further reading</h4>
+<ul>
+<li><a href="https://arxiv.org/abs/1209.0700" target="_blank" rel="noopener noreferrer">Jens M. Schmidt, <em>A Simple Test on 2-Vertex- and 2-Edge-Connectivity</em></a> (2013).</li>
+</ul>
+</div>
 <h3 id="5-eventarjan-algorithm-for-st-numbering-and-its-applications" class="syllabus-topic"><span class="syllabus-number">5.</span> <span class="syllabus-title">Even–Tarjan Algorithm for st-Numbering and Its Applications</span></h3>
 <p>Given an edge <em>st</em> in a biconnected graph, we will investigate how its vertices can be ordered with <em>s</em> first and <em>t</em> last so that every other vertex has both an earlier and a later neighbor. This seemingly simple ordering leads to elegant algorithms for graph orientations and connected graph partitions.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://www.cs.princeton.edu/courses/archive/fall03/cs528/handouts/two_stremlined.pdf" target="_blank" rel="noopener noreferrer">Robert E. Tarjan, <em>Two Streamlined Depth-First Search Algorithms</em></a> (1986) — the algorithm for computing st-numberings.</li>
+</ul>
+</div>
 <h3 id="6-pushrelabel-maximum-flow" class="syllabus-topic"><span class="syllabus-number">6.</span> <span class="syllabus-title">Push–Relabel Maximum Flow</span></h3>
 <p>An alternative perspective on the maximum-flow problem based on local operations, preflows, and vertex labels. We will study how these operations gradually transform a preflow into a maximum flow and understand the mathematical invariants that ensure correctness and efficiency.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://theory.stanford.edu/~trevisan/books/cs261.pdf#page=89" target="_blank" rel="noopener noreferrer">Luca Trevisan, <em>CS261: Optimization</em> — Lecture 12: The Push–Relabel Algorithm</a>; Sections 12.1–12.2.</li>
+</ul>
+<h4 class="syllabus-reading-label">Further reading</h4>
+<ul>
+<li><a href="https://www.lrde.epita.fr/~jchazalo/SHARE/goldberg-tarjan-88-maximum-flow.pdf" target="_blank" rel="noopener noreferrer">Andrew V. Goldberg and Robert E. Tarjan, <em>A New Approach to the Maximum-Flow Problem</em></a> (1988).</li>
+</ul>
+</div>
 <h3 id="7-random-contraction-and-minimum-cuts" class="syllabus-topic"><span class="syllabus-number">7.</span> <span class="syllabus-title">Random Contraction and Minimum Cuts</span></h3>
 <p>Karger’s random contraction algorithm illustrates how a remarkably simple randomized procedure can solve a fundamental graph optimization problem. We will explore its probability of success, amplification, and the structural insights it provides into the number of global minimum cuts in a graph.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://sites.cs.ucsb.edu/~vigoda/6550/Notes/Lec1.pdf" target="_blank" rel="noopener noreferrer">Eric Vigoda, <em>Randomized Algorithms</em> — Lecture 1: Minimum Cuts</a></li>
+<li><a href="https://www.cs.toronto.edu/~anikolov/CSC473W20/Lectures/Karger-Stein.pdf" target="_blank" rel="noopener noreferrer">Aleksandar Nikolov, University of Toronto — The Karger–Stein Algorithm</a></li>
+</ul>
+<h4 class="syllabus-reading-label">Further reading</h4>
+<ul>
+<li><a href="https://www.cs.ox.ac.uk/people/elias.koutsoupias/pc2017-18/lectures.html#min-cut-contraction-algorithm" target="_blank" rel="noopener noreferrer">Elias Koutsoupias, University of Oxford, <em>Probability and Computing</em> — Minimum Cut: Contraction Algorithm</a></li>
+</ul>
+</div>
 <h3 id="8-gomoryhu-trees-and-their-applications" class="syllabus-topic"><span class="syllabus-number">8.</span> <span class="syllabus-title">Gomory–Hu Trees and Their Applications</span></h3>
 <p>A remarkable representation of the minimum-cut values between every pair of vertices in an undirected graph using a single weighted tree. We will study the structure of minimum cuts, uncrossing arguments, and the construction and applications of cut-equivalent trees.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://webdocs.cs.ualberta.ca/~zacharyf/courses/combopt_2016/notes/lec5.pdf" target="_blank" rel="noopener noreferrer">Zachary Friggstad, University of Alberta — Lecture 5: Undirected Cuts and Gomory–Hu Trees</a> (<a href="https://cse.iitkgp.ac.in/~palash/Courses/2025SelectedTopicsInAlgorithms/Files/lec5-Gomory-Hu.pdf" target="_blank" rel="noopener noreferrer">mirror</a>)</li>
+<li><a href="https://webdocs.cs.ualberta.ca/~zacharyf/courses/combopt_2016/notes/lec6.pdf" target="_blank" rel="noopener noreferrer">Zachary Friggstad, University of Alberta — Lecture 6: Gomory–Hu Trees</a> (<a href="https://cse.iitkgp.ac.in/~palash/Courses/2025SelectedTopicsInAlgorithms/Files/lec6-Gomory-Hu.pdf" target="_blank" rel="noopener noreferrer">mirror</a>)</li>
+</ul>
+<h4 class="syllabus-reading-label">Further reading</h4>
+<ul>
+<li><a href="https://www.researchgate.net/publication/242703842_Multi-Terminal_Network_Flows" target="_blank" rel="noopener noreferrer">Ralph E. Gomory and T. C. Hu, <em>Multi-Terminal Network Flows</em></a> (1961).</li>
+</ul>
+</div>
 <h3 id="9-cactus-representation-of-all-global-minimum-cuts" class="syllabus-topic"><span class="syllabus-number">9.</span> <span class="syllabus-title">Cactus Representation of All Global Minimum Cuts</span></h3>
 <p>Although a graph may have many distinct global minimum cuts, their structure can be captured by a compact representation known as a cactus. We will investigate the structural properties of minimum cuts that make this representation possible and explore its algorithmic construction.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://egres.elte.hu/qp/egresqp-09-03.pdf" target="_blank" rel="noopener noreferrer">Tamás Fleiner and András Frank, <em>A Quick Proof for the Cactus Representation of Mincuts</em></a></li>
+<li><a href="https://orsj.org/wp-content/or-archives50/pdf/e_mag/Vol.47_04_199.pdf" target="_blank" rel="noopener noreferrer">Hiroshi Nagamochi, <em>Graph Algorithms for Network Connectivity Problems</em></a> — Sections 5, 7.1, and 7.2.</li>
+</ul>
+<h4 class="syllabus-reading-label">Further reading</h4>
+<ul>
+<li><a href="https://www.laszlovegh.eu/combopt-gatech/combopt-5-7.pdf" target="_blank" rel="noopener noreferrer">László A. Végh, <em>Combinatorial Optimization</em> — Lectures 5–7</a>; Section 1.</li>
+</ul>
+</div>
 <h3 id="10-edge-connectivity-augmentation" class="syllabus-topic"><span class="syllabus-number">10.</span> <span class="syllabus-title">Edge-Connectivity Augmentation</span></h3>
 <p>How can we make a graph more robust against edge failures by adding as few edges as possible? We will study algorithms for increasing the edge-connectivity of a connected undirected graph by one, allowing parallel edges, and see how cactus representations provide useful insights into this optimization problem.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://orsj.org/wp-content/or-archives50/pdf/e_mag/Vol.47_04_199.pdf#page=15" target="_blank" rel="noopener noreferrer">Hiroshi Nagamochi, <em>Graph Algorithms for Network Connectivity Problems</em></a> — Section 7.3, pages 213–214.</li>
+<li><a href="https://dms.sztaki.hu/~benczur/Mypapers/MathProg-99.pdf#page=5" target="_blank" rel="noopener noreferrer">András A. Benczúr and David R. Karger, <em>Parallel and Fast Sequential Algorithms for Undirected Edge Connectivity Augmentation</em></a> — <em>Augmenting by One: The Cactus-Increase</em>.</li>
+</ul>
+<h4 class="syllabus-reading-label">Further reading</h4>
+<ul>
+<li><a href="https://www.cse.iitd.ac.in/~naveen/courses/CSL851/lec10.pdf" target="_blank" rel="noopener noreferrer">Naveen Garg, IIT Delhi — Lecture 10: Connectivity Augmentation</a></li>
+</ul>
+</div>
 <h3 id="11-a-constructive-proof-of-vizings-theorem" class="syllabus-topic"><span class="syllabus-number">11.</span> <span class="syllabus-title">A Constructive Proof of Vizing’s Theorem</span></h3>
 <p>Vizing’s theorem guarantees that the edges of a simple graph can be properly colored using at most one more color than its maximum degree. We will study how alternating paths, fans, and carefully chosen recoloring operations lead to the constructive Misra–Gries algorithm.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://www.cs.utexas.edu/~misra/psp.dir/vizing.pdf" target="_blank" rel="noopener noreferrer">Jayadev Misra and David Gries, <em>A Constructive Proof of Vizing’s Theorem</em></a> (1992).</li>
+</ul>
+<h4 class="syllabus-reading-label">Further reading</h4>
+<ul>
+<li><a href="https://iuuk.mff.cuni.cz/~ipenev/KG2S2022Lecture06.pdf" target="_blank" rel="noopener noreferrer">Irena Penev, Charles University — Graph Theory, Lecture 6</a></li>
+</ul>
+</div>
 <h3 id="12-planarity-testing" class="syllabus-topic"><span class="syllabus-number">12.</span> <span class="syllabus-title">Planarity Testing</span></h3>
 <p>How can an algorithm determine whether a graph can be drawn in the plane without crossing edges? We will explore planar embeddings, their structural properties, and an algorithm that incrementally constructs a planar embedding.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://doi.org/10.1007/978-1-349-03521-2" target="_blank" rel="noopener noreferrer">J. Adrian Bondy and U. S. R. Murty, <em>Graph Theory with Applications</em></a> (1976) — Section 9.8: A Planarity Algorithm, page 163 onward (library access may be required).</li>
+<li><a href="https://archive.nptel.ac.in/content/storage2/courses/111106050/Module10.pdf#page=27" target="_blank" rel="noopener noreferrer">NPTEL, <em>Graph Theory</em> — Module 10: Planar Graphs</a>; Section 10.5 (Demoucron–Malgrange–Pertuiset algorithm).</li>
+</ul>
+<h4 class="syllabus-reading-label">Further reading</h4>
+<ul>
+<li><a href="https://ecommons.cornell.edu/entities/publication/0932ac1e-ddd9-4f62-9c88-866db4d868e9" target="_blank" rel="noopener noreferrer">John E. Hopcroft and Robert E. Tarjan, <em>Efficient Planarity Testing</em></a> (1974; freely accessible 1973 technical report).</li>
+</ul>
+</div>
 <h3 id="13-planar-separators-and-divide-and-conquer" class="syllabus-topic"><span class="syllabus-number">13.</span> <span class="syllabus-title">Planar Separators and Divide-and-Conquer</span></h3>
 <p>One of the most powerful structural properties of planar graphs is the existence of small vertex separators that divide a graph into substantially smaller pieces. We will study a constructive proof of the planar separator theorem and explore how recursive decomposition leads to efficient divide-and-conquer algorithms.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://planarity.org/Klein_separators_in_planar_graphs.pdf" target="_blank" rel="noopener noreferrer">Philip N. Klein and Shay Mozes, <em>Optimization Algorithms for Planar Graphs</em> — Chapter 5: Separators in Planar Graphs</a></li>
+</ul>
+<h4 class="syllabus-reading-label">Further reading</h4>
+<ul>
+<li><a href="https://www.cs.princeton.edu/courses/archive/fall06/cos528/handouts/sepplanar.pdf" target="_blank" rel="noopener noreferrer">Richard J. Lipton and Robert E. Tarjan, <em>A Separator Theorem for Planar Graphs</em></a> (1979).</li>
+</ul>
+</div>
 <h3 id="14-bakers-technique-and-approximation-schemes-for-planar-graphs" class="syllabus-topic"><span class="syllabus-number">14.</span> <span class="syllabus-title">Baker’s Technique and Approximation Schemes for Planar Graphs</span></h3>
 <p>We will explore how graph structure can be exploited to obtain solutions arbitrarily close to optimal for certain NP-hard problems on planar graphs. In particular, we will study Baker’s layering and shifting technique and its applications to approximation schemes for independent set problems.</p>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://www.wisdom.weizmann.ac.il/~robi/teaching/2012a-AdvancedAlgorithms/handout6-separators.pdf#page=2" target="_blank" rel="noopener noreferrer">Weizmann Institute of Science — Vertex Separators and Low-Treewidth Partitions</a> — particularly Theorems 7 and 8.</li>
+<li><a href="https://www.cs.princeton.edu/courses/archive/fall06/cos528/handouts/appplanar.pdf" target="_blank" rel="noopener noreferrer">Richard J. Lipton and Robert E. Tarjan, <em>Applications of a Planar Separator Theorem</em></a> (1980) — Section 2.</li>
+</ul>
+<h4 class="syllabus-reading-label">Further reading</h4>
+<ul>
+<li><a href="https://www.cs.cmu.edu/afs/cs.cmu.edu/academic/class/15850-f18/www/scribes/lecture13.pdf" target="_blank" rel="noopener noreferrer">Carnegie Mellon University, <em>Advanced Algorithms</em> — Lecture 13: FPT Algorithms: Treewidth and Planarity</a> (for students familiar with treewidth and dynamic programming over tree decompositions).</li>
+</ul>
+</div>
 <p><strong class="course-accent">Note:</strong> The extent to which individual topics are covered may vary depending on the pace of the course and the time allocated to student presentations.</p>
 </section><section aria-labelledby="tentative-evaluation-scheme"><h2 id="tentative-evaluation-scheme">Tentative Evaluation Scheme</h2>
 <table class="grade-table" aria-labelledby="tentative-evaluation-scheme"><tbody>
