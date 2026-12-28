@@ -275,6 +275,12 @@ figcaption {
 .news-list {
   padding-inline-start: 0;
 }
+.news-list > ul {
+  margin-bottom: 0;
+}
+.news-more ul {
+  margin-block: 0;
+}
 .news-list li {
   margin-bottom: .62rem;
 }
@@ -519,11 +525,14 @@ figcaption {
 }
 .thesis-more {
   grid-column: 1 / -1;
+}
+.thesis-more,
+.news-more {
   display: flex;
   flex-direction: column;
   text-wrap: pretty;
 }
-.thesis-more summary {
+:is(.thesis-more, .news-more) summary {
   display: flex;
   align-items: center;
   gap: .5em;
@@ -536,10 +545,10 @@ figcaption {
   cursor: pointer;
   list-style: none;
 }
-.thesis-more summary::-webkit-details-marker {
+:is(.thesis-more, .news-more) summary::-webkit-details-marker {
   display: none;
 }
-.thesis-more summary::after {
+:is(.thesis-more, .news-more) summary::after {
   content: "";
   width: .42em;
   height: .42em;
@@ -547,17 +556,17 @@ figcaption {
   border-bottom: 1.5px solid currentColor;
   transform: translateY(-.1em) rotate(45deg);
 }
-.thesis-more[open] summary::after {
+:is(.thesis-more, .news-more)[open] summary::after {
   transform: translateY(.1em) rotate(225deg);
 }
-.thesis-more:not([open]) .read-less,
-.thesis-more[open] .read-more {
+:is(.thesis-more, .news-more):not([open]) .read-less,
+:is(.thesis-more, .news-more)[open] .read-more {
   display: none;
 }
-.thesis-more summary:hover {
+:is(.thesis-more, .news-more) summary:hover {
   color: var(--link-hover);
 }
-.thesis-more summary:focus-visible {
+:is(.thesis-more, .news-more) summary:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
