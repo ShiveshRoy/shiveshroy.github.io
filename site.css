@@ -275,10 +275,12 @@ figcaption {
 .news-list {
   padding-inline-start: 0;
 }
-.news-list > ul {
+.news-list > ul,
+.advice-picks {
   margin-bottom: 0;
 }
-.news-more ul {
+.news-more ul,
+.advice-more ul {
   margin-block: 0;
 }
 .news-list li {
@@ -523,55 +525,77 @@ figcaption {
 .thesis-summary p {
   margin-bottom: 0;
 }
+.summary-end {
+  white-space: nowrap;
+}
 .thesis-more {
   grid-column: 1 / -1;
+  text-wrap: pretty;
 }
-.thesis-more,
-.news-more {
+.thesis-more p {
+  margin: .35rem 0;
+}
+.news-more,
+.advice-more {
   display: flex;
   flex-direction: column;
   text-wrap: pretty;
 }
-:is(.thesis-more, .news-more) summary {
-  display: flex;
+:is(.advice-more, .news-more) summary,
+.inline-toggle,
+.all-readings,
+.assessment-detail summary {
+  display: inline-flex;
   align-items: center;
   gap: .5em;
-  order: 1;
   width: fit-content;
-  padding-block: .18rem;
+  padding: .18rem 0;
+  border: none;
+  background: none;
   color: var(--link);
   font-size: .9rem;
   font-weight: 500;
   cursor: pointer;
   list-style: none;
 }
-:is(.thesis-more, .news-more) summary::-webkit-details-marker {
+:is(.advice-more, .news-more) summary {
+  order: 1;
+}
+.inline-toggle {
+  margin-inline-start: .25rem;
+  padding: 0;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+:is(.advice-more, .news-more, .assessment-detail) summary::-webkit-details-marker {
   display: none;
 }
-:is(.thesis-more, .news-more) summary::after {
+:is(.advice-more, .news-more, .assessment-detail) summary::after,
+.inline-toggle::after,
+.all-readings::after {
   content: "";
+  flex: none;
   width: .42em;
   height: .42em;
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: translateY(-.1em) rotate(45deg);
 }
-:is(.thesis-more, .news-more)[open] summary::after {
+:is(.advice-more, .news-more, .assessment-detail)[open] summary::after,
+:is(.inline-toggle, .all-readings)[aria-expanded="true"]::after {
   transform: translateY(.1em) rotate(225deg);
 }
-:is(.thesis-more, .news-more):not([open]) .read-less,
-:is(.thesis-more, .news-more)[open] .read-more {
+:is(.advice-more, .news-more):not([open]) .read-less,
+:is(.advice-more, .news-more)[open] .read-more {
   display: none;
 }
-:is(.thesis-more, .news-more) summary:hover {
+:is(.advice-more, .news-more, .assessment-detail) summary:hover,
+.inline-toggle:hover, .all-readings:hover {
   color: var(--link-hover);
 }
-:is(.thesis-more, .news-more) summary:focus-visible {
+:is(.advice-more, .news-more, .assessment-detail) summary:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
-}
-.thesis-more p {
-  margin: .35rem 0;
 }
 @media (min-width: 481px) {
   .thesis-layout {
@@ -667,9 +691,51 @@ picture {
 .course-accent, .footnote-reference a {
   color: var(--accent);
 }
-.topic-index {
+.syllabus-tools {
+  display: grid;
+  grid-template-columns: 9.7em 1fr;
+  align-items: start;
   font-size: .91rem;
   margin: 0 0 .7rem;
+}
+.topic-index {
+  grid-area: 1 / 1 / 2 / -1;
+  min-width: 0;
+}
+.all-readings {
+  grid-area: 1 / 2;
+  font: inherit;
+  font-weight: 550;
+  padding-block: .15rem;
+}
+@media (max-width: 370px) {
+  .syllabus-tools {
+    display: block;
+  }
+}
+.syllabus-readings .inline-toggle {
+  margin-inline-start: .55rem;
+  font-size: .84rem;
+}
+.syllabus-readings:has(.extra-readings) > ul {
+  margin-bottom: .15rem;
+}
+.assessment-detail {
+  margin-top: .5rem;
+}
+.assessment-detail summary {
+  display: flex;
+  padding: .3rem 0;
+  font-size: 1rem;
+}
+.assessment-detail h3 {
+  margin: 0;
+}
+.assessment-detail[open] summary {
+  margin-bottom: .3rem;
+}
+.assessment-detail summary:hover h3 {
+  color: var(--link-hover);
 }
 .topic-index summary {
   width: fit-content;
@@ -1062,7 +1128,14 @@ picture {
     font-size: 11.5pt;
     line-height: 1.4;
   }
-  .site-header, .site-footer, .theme-toggle, .skip-link, .topic-index {
+  .thesis-more[hidden], .extra-readings[hidden] {
+    display: block !important;
+  }
+  .assessment-detail::details-content {
+    content-visibility: visible;
+  }
+  .site-header, .site-footer, .theme-toggle, .skip-link, .syllabus-tools,
+  .inline-toggle, .assessment-detail summary::after {
     display: none !important;
   }
   main.site-main, .course-page {

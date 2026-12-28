@@ -2,7 +2,7 @@
 
 Live website: [shiveshroy.github.io](https://shiveshroy.github.io/)
 
-This is a simple static website hosted on GitHub Pages. The HTML files contain the text and links, the CSS file controls the design, and the JavaScript files handle the theme switch and optional website analytics.
+This is a simple static website hosted on GitHub Pages. The HTML files contain the text and links, the CSS file controls the design, and the JavaScript files handle the theme switch, expandable sections, and optional website analytics.
 
 ## File guide
 
@@ -15,6 +15,7 @@ This is a simple static website hosted on GitHub Pages. The HTML files contain t
 | [`links.html`](links.html) | Interesting Links page, including research advice and useful resources. |
 | [`site.css`](site.css) | Shared visual design: colors in both themes, fonts, spacing, image sizes, navigation, and responsive layouts. |
 | [`theme.js`](theme.js) | The light/dark mode toggle and saving the visitor's theme preference. |
+| [`disclosures.js`](disclosures.js) | Inline controls for the thesis summary and course readings, including Expand all readings. The news, advice, and assessment sections use native HTML details elements. |
 | [`analytics.js`](analytics.js) | Google Analytics 4 and cookieless GoatCounter integration with a shared footer privacy control. |
 | [`analytics.css`](analytics.css) | Styles for the analytics notice and footer privacy control, using the existing theme colors. |
 
