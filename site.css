@@ -668,6 +668,9 @@ var {
   text-underline-offset: .17em;
   text-decoration-thickness: 1px;
 }
+.research-reference {
+  text-decoration-color: color-mix(in srgb, var(--link) 30%, transparent);
+}
 .research-reference:is(:hover, :focus-visible),
 .thesis-result:is(:hover, :focus-visible) {
   color: var(--link);
