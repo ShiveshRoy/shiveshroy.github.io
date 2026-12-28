@@ -374,6 +374,10 @@ figcaption {
 .publication-details .overview-toggle {
   font-size: inherit;
 }
+.summary-label {
+  color: var(--heading);
+  font-weight: 650;
+}
 .publication-overview {
   margin-top: .32rem;
   text-wrap: pretty;
@@ -381,6 +385,7 @@ figcaption {
 .publication-overview .math {
   white-space: nowrap;
 }
+.publication-overview sub,
 .publication-overview sup {
   line-height: 0;
 }
