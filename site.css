@@ -103,7 +103,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  column-gap: clamp(12px, 3vw, 26px);
+  column-gap: 12px;
   row-gap: .65rem;
   flex-wrap: wrap;
 }
@@ -122,7 +122,7 @@ img {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .4rem clamp(.5rem, 1.7vw, 1.25rem);
+  gap: .4rem .9rem;
   margin: 0;
   padding: 0;
 }
@@ -130,7 +130,7 @@ img {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .4rem clamp(.5rem, 1.7vw, 1.25rem);
+  gap: .4rem .9rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -640,7 +640,10 @@ var {
   text-wrap: pretty;
 }
 .thesis-more p {
-  margin: .35rem 0;
+  margin: .2rem 0 .35rem;
+}
+.thesis-more .inline-toggle {
+  margin-inline-start: .6rem;
 }
 .news-more,
 .advice-more {
@@ -1152,7 +1155,8 @@ picture {
   text-align: right;
 }
 .page-gga .footer-inner,
-.page-links .footer-inner {
+.page-links .footer-inner,
+.page-talks .footer-inner {
   max-width: calc(var(--text-width) + 2 * var(--page-padding));
 }
 .profile-text p a,
@@ -1180,12 +1184,17 @@ picture {
     z-index: 5;
   }
   .thesis-layout {
-    grid-template-columns: minmax(0, 1fr) 205px;
+    grid-template-columns: minmax(0, 1fr) 190px;
     margin-block-end: 1.1rem;
   }
   .thesis-cover-link,
   .thesis-cover {
-    max-width: 205px;
+    max-width: 190px;
+  }
+  /* Equal venue widths align Overview without changing the phone layout. */
+  .publication-conference-row > :is(.conference-venue, .publication-context) {
+    flex: 0 0 9.25em;
+    margin-inline-end: 0;
   }
   .thesis-section + .publication-heading {
     margin-block-start: 1.4rem;
@@ -1193,7 +1202,7 @@ picture {
 }
 @media screen and (min-width: 851px) and (max-width: 1024px) {
   .header-inner {
-    column-gap: 12px;
+    padding-inline: clamp(16px, 3vw, 30px);
   }
   .site-nav {
     column-gap: .6rem;
@@ -1201,6 +1210,11 @@ picture {
   .header-actions {
     gap: .7rem;
   }
+}
+@media screen and (min-width: 851px) and (max-width: 930px) {
+  .header-inner { padding-inline: 14px; }
+  .site-nav a { font-size: .86rem; }
+  .site-brand { font-size: 1.22rem; }
 }
 @media (max-width: 850px) {
   .header-inner {
@@ -1294,7 +1308,7 @@ picture {
   }
 }
 /* On narrow headers, wrap the label rather than the row of controls. */
-@media (max-width: 450px), (min-width: 851px) and (max-width: 970px) {
+@media (max-width: 450px), (min-width: 851px) and (max-width: 1000px) {
   .header-actions .page-toggle {
     width: 7.3em;
     white-space: normal;
@@ -1378,6 +1392,7 @@ picture {
   margin: 0 0 1.65rem;
 }
 .course-jump a { color: var(--link); }
+.talks-page,
 .links-page {
   max-width: var(--text-width);
   margin-inline: auto;
@@ -1390,4 +1405,32 @@ picture {
 }
 .links-page li {
   margin-bottom: .68rem;
+}
+
+/* Keep talks compact, with slides and recordings immediately after the venue. */
+.talks-page h1 {
+  font-size: clamp(1.32rem, 2.7vw, 1.5rem);
+  margin-bottom: .7rem;
+}
+.talk-list {
+  margin-block: 0;
+}
+.talk-list li {
+  margin-bottom: 1rem;
+  text-wrap: pretty;
+}
+.talk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem 1.2rem;
+  align-items: baseline;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.talk-meta .publication-resources {
+  margin: 0;
+}
+.talks-page summary h2 {
+  font-size: 1.1rem;
+  margin: 0;
 }

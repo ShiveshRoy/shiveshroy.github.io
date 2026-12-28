@@ -3,9 +3,16 @@
   const sections = [];
   const groups = [];
 
+  const news = document.getElementById('older-news');
+  if (news) {
+    const count = news.querySelectorAll(':scope > ul > li').length;
+    news.querySelector('.read-more').append(' (' + count + ')');
+  }
+
   for (const button of document.querySelectorAll('main .inline-toggle[aria-controls]')) {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
     if (!panel) continue;
+    const summaryEnd = button.closest('.summary-end');
     const isReading = panel.classList.contains('extra-readings');
     const count = isReading ? panel.querySelectorAll('li').length : 0;
 
@@ -16,12 +23,16 @@
         button.textContent = open ? 'Show less' : 'Show ' + count + ' more';
         button.setAttribute('aria-label', open ? 'Show less of the reading list' :
           button.textContent + (count === 1 ? ' reading' : ' readings'));
-      } else if (panel.classList.contains('thesis-more')) {
+      } else if (summaryEnd) {
+        // Keep a single control at the end of the currently visible summary.
+        const end = open ? panel.querySelector('p:last-child') : summaryEnd;
+        if (button.parentElement !== end) end.append(button);
         button.textContent = open ? 'Read less' : 'Read more';
       }
     }
     button.addEventListener('click', () => {
       setOpen(panel.hidden);
+      if (summaryEnd) button.focus();
       syncGroups();
     });
     sections.push({ panel, isOpen: () => !panel.hidden, setOpen });
@@ -29,7 +40,7 @@
     button.hidden = false;
   }
 
-  // The topic menu is navigation. Leave its open/closed state to the reader.
+  // The topic menu is navigation, so page-wide expansion skips it.
   for (const panel of document.querySelectorAll('main details:not(.topic-index)')) {
     sections.push({
       panel,
@@ -65,7 +76,8 @@
   }
 
   const matching = name => sections.filter(item => item.panel.classList.contains(name));
-  connectGroup('.all-readings', matching('extra-readings'), ' readings');
+  const readings = matching('extra-readings');
+  connectGroup('.all-readings', readings, ' readings');
   connectGroup('.all-overviews', matching('publication-overview'), ' overviews');
   connectGroup('.all-descriptions', matching('topic-description'), ' descriptions');
   const pageToggle = document.querySelector('.page-toggle');
@@ -83,11 +95,39 @@
     pageToggle.addEventListener('focus', resetTip);
   }
 
-  // Direct links should still reveal the address or an assessment explanation.
+  // The Readings shortcut opens every reference without changing descriptions.
+  // A topic link closes the menu before positioning the selected heading.
   function revealSection() {
-    const target = document.getElementById(location.hash.slice(1));
-    const section = target?.closest('.assessment-detail, .postal-details');
-    if (section) section.open = true;
+    let id;
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return;
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (id === 'readings') {
+      for (const item of readings) item.setOpen(true);
+      syncGroups();
+    }
+    const section = target.closest('.assessment-detail, .postal-details, .topic-description');
+    if (!section) return;
+    section.open = true;
+    if (section.classList.contains('topic-description')) {
+      const menu = document.querySelector('.topic-index');
+      if (menu) menu.open = false;
+      const summary = section.querySelector('summary');
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  // Clicking the same fragment twice does not fire a second hashchange.
+  for (const link of document.querySelectorAll('.topic-index a, .course-jump a[href="#readings"]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.defaultPrevented) return;
+      if (link.hash === location.hash) revealSection();
+    });
   }
   revealSection();
   syncGroups();

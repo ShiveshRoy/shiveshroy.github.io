@@ -17,9 +17,9 @@ try {
 }
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=54210ca0b6">
-<link rel="stylesheet" href="site.css?v=section-labels-1">
+<link rel="stylesheet" href="site.css?v=talks-1">
 <script src="theme.js?v=9beecdfcfe" defer></script>
-<script src="disclosures.js?v=section-labels-1" defer></script>
+<script src="disclosures.js?v=course-links-1" defer></script>
 <link rel="stylesheet" href="analytics.css">
 <script src="analytics.js?v=4" defer></script>
 <style>
@@ -58,6 +58,7 @@ try {
 <a class="site-brand" href="index.html">Shivesh K. Roy</a>
 <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a>
 <a href="index.html#publications">Publications</a>
+<a href="talks.html">Talks</a>
 <a href="gga.html" aria-current="page">Teaching</a>
 <a href="links.html">Interesting Links</a>
 <a href="index.html#emails">Contact</a></nav>
@@ -78,12 +79,12 @@ try {
 <dt>Class meetings:</dt>
 <dd>Mondays and Thursdays, 15:30–16:45</dd>
 </dl>
-</header><nav class="course-jump" aria-label="Course sections"><a href="#course-description">Description</a><a href="#prerequisites">Prerequisites</a><a href="#tentative-syllabus">Syllabus</a><a href="#tentative-evaluation-scheme">Evaluation</a><a href="#resources">Resources</a></nav><section aria-labelledby="course-description"><h2 id="course-description">Course Description</h2>
+</header><nav class="course-jump" aria-label="Course sections"><a href="#course-description">Description</a><a href="#prerequisites">Prerequisites</a><a href="#tentative-syllabus">Syllabus</a><a href="#tentative-evaluation-scheme">Evaluation</a><a href="#readings">Readings</a></nav><section aria-labelledby="course-description"><h2 id="course-description">Course Description</h2>
 <p>This is a second course in graph algorithms for advanced undergraduate and graduate students who have completed an introductory algorithms course. We will study a selection of elegant graph algorithms, explore the ideas behind their design, prove their correctness, and analyze their running times.</p>
 <p>A central theme of the course is the interplay between graph theory and algorithm design. Often, the key to designing an efficient algorithm lies in discovering a structural property of the underlying graph, finding a suitable representation of the problem, or viewing a familiar problem from a different perspective. For instance, we will see how a single tree can encode the minimum-cut values between every pair of vertices in an undirected graph, how a simple randomized algorithm can find a global minimum cut, and how the structural properties of planar graphs can be exploited to design efficient approximation algorithms for certain computationally hard problems.</p>
 </section><section aria-labelledby="prerequisites"><h2 id="prerequisites">Prerequisites</h2>
 <p>An introductory course in data structures and algorithms is sufficient if you are also familiar with mathematical proofs and basic graph theory. Additional mathematical background will be introduced as needed.</p>
-</section><section aria-labelledby="tentative-syllabus"><h2 id="tentative-syllabus">Tentative Syllabus</h2>
+</section><section id="readings" aria-labelledby="tentative-syllabus"><h2 id="tentative-syllabus">Tentative Syllabus</h2>
 <div class="syllabus-tools">
 <div class="syllabus-actions">
 <button type="button" class="all-descriptions" hidden>Expand all descriptions</button>
@@ -130,11 +131,9 @@ try {
 <button type="button" class="inline-toggle" aria-controls="readings-2" aria-describedby="2-biconnectivity-and-triconnectivity" hidden>More readings</button>
 <ul>
 <li><strong>Biconnectivity:</strong> <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15451-s14/www/LectureNotes/lecture12.pdf" target="_blank" rel="noopener noreferrer">Lecture 12: Graph Algorithms II</a></li>
-</ul>
-<div id="readings-2" class="extra-readings">
-<ul>
 <li><strong>Triconnectivity:</strong> <a href="https://www.fim.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/rutter/abschlussarbeiten/2022-Marcel-Posch-MA.pdf#page=34" target="_blank" rel="noopener noreferrer">Marcel Posch, <em>SPQR-Tree Construction via Ear Decompositions — Theory and Experiments</em></a> — Section 5.2.1 and selected portions of Section 5.2.</li>
 </ul>
+<div id="readings-2" class="extra-readings">
 <h4 class="syllabus-reading-label">Further reading</h4>
 <ul>
 <li><a href="https://www.cs.cmu.edu/~cdm/resources/Tarjan1972-sccs.pdf#page=5" target="_blank" rel="noopener noreferrer">Robert E. Tarjan, <em>Depth-First Search and Linear Graph Algorithms</em></a> (1972) — Section 3: Biconnectivity.</li>
@@ -364,12 +363,11 @@ try {
 <h4 class="syllabus-reading-label">Suggested reading</h4>
 <button type="button" class="inline-toggle" aria-controls="readings-14" aria-describedby="14-bakers-technique-and-approximation-schemes-for-planar-graphs" hidden>More readings</button>
 <ul>
-<li><a href="https://www.wisdom.weizmann.ac.il/~robi/teaching/2012a-AdvancedAlgorithms/handout6-separators.pdf#page=2" target="_blank" rel="noopener noreferrer">Vertex Separators and Low-Treewidth Partitions</a> — particularly Theorems 7 and 8.</li>
+<li><a href="https://erikdemaine.org/papers/PlanarApprox_Encyclopedia2008/paper.pdf" target="_blank" rel="noopener noreferrer">Erik D. Demaine and MohammadTaghi Hajiaghayi, <em>Approximation Schemes for Planar Graph Problems</em></a> (2008) — pages 1–2.</li>
 </ul>
 <div id="readings-14" class="extra-readings">
 <ul>
 <li><a href="https://www.cs.princeton.edu/courses/archive/fall06/cos528/handouts/appplanar.pdf" target="_blank" rel="noopener noreferrer">Richard J. Lipton and Robert E. Tarjan, <em>Applications of a Planar Separator Theorem</em></a> (1980) — Section 2.</li>
-<li><a href="https://erikdemaine.org/papers/PlanarApprox_Encyclopedia2008/paper.pdf" target="_blank" rel="noopener noreferrer">Erik D. Demaine and MohammadTaghi Hajiaghayi, <em>Approximation Schemes for Planar Graph Problems</em></a> (2008).</li>
 <li><a href="https://www.cs.cmu.edu/afs/cs.cmu.edu/academic/class/15850-f18/www/scribes/lecture13.pdf" target="_blank" rel="noopener noreferrer">Jason Li, Lecture 13: FPT Algorithms: Treewidth and Planarity</a> — Section 4.1 (for students familiar with treewidth and dynamic programming over tree decompositions).</li>
 </ul>
 <h4 class="syllabus-reading-label">Further reading</h4>
