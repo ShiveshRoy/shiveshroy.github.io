@@ -642,6 +642,10 @@ var {
 .thesis-more p {
   margin: .2rem 0 .35rem;
 }
+.thesis-more .resource-link,
+.thesis-more .inline-toggle {
+  vertical-align: middle;
+}
 .thesis-more .inline-toggle {
   margin-inline-start: .6rem;
 }
@@ -1423,7 +1427,7 @@ picture {
   display: flex;
   flex-wrap: wrap;
   gap: .1rem 1.2rem;
-  align-items: baseline;
+  align-items: center;
   font-size: .9rem;
   color: var(--muted);
 }
