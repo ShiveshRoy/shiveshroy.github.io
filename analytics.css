@@ -1,14 +1,4 @@
 /* Optional analytics notice, using the existing light/dark theme colors. */
-.analytics-settings {
-  margin-inline-end: 1.25rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  cursor: pointer;
-}
-.analytics-settings:hover { color: var(--link-hover); }
 .analytics-notice {
   position: fixed;
   inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
@@ -52,5 +42,5 @@
   color: var(--heading);
 }
 @media print {
-  .analytics-notice, .analytics-settings { display: none !important; }
+  .analytics-notice { display: none !important; }
 }

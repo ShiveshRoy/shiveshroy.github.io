@@ -15,7 +15,6 @@
   const browserOptOut = window.navigator?.globalPrivacyControl === true;
   let started = false;
   let preference = null;
-  let openedFromFooter = false;
   window[disableKey] = true;
 
   function storedPreference() {
@@ -98,17 +97,8 @@
     }
   }
 
-  const footer = document.querySelector('.footer-inner');
-  if (!footer) return;
-  const settings = document.createElement('button');
-  settings.type = 'button';
-  settings.className = 'analytics-settings';
-  settings.textContent = 'Privacy & analytics';
-  settings.setAttribute('aria-controls', 'analytics-notice');
-  settings.setAttribute('aria-expanded', 'false');
-  const showSettings = !document.body.matches('.page-home, .page-gga, .page-links');
-  if (showSettings) footer.prepend(settings);
-
+  // No footer control on any page. Only a direct settings link opens the panel.
+  const settingsHash = '#analytics-settings';
   const notice = document.createElement('aside');
   notice.id = 'analytics-notice';
   notice.className = 'analytics-notice';
@@ -117,20 +107,27 @@
   notice.innerHTML = `<p id="analytics-notice-title" class="analytics-notice-title">Optional website analytics</p>
 <p>This website uses Google Analytics and GoatCounter to understand visits, page usage, approximate location, and device information. Google Analytics uses analytics cookies according to regional settings and your choice; limited cookieless measurement may occur where cookies are disabled. GoatCounter measures traffic without setting visitor cookies. You can disable both services anytime without affecting access to the site. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google processes data</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy</a> · <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter privacy policy</a>.</p>
 <p class="analytics-status" aria-live="polite"></p>
-<div class="analytics-actions"><button type="button" data-analytics-choice="decline">Disable analytics</button><button type="button" data-analytics-choice="allow">Allow analytics</button></div>`;
-  if (showSettings) document.body.appendChild(notice);
+<div class="analytics-actions"><button type="button" data-analytics-choice="decline">Disable analytics</button><button type="button" data-analytics-choice="allow">Allow analytics</button><button type="button" data-analytics-close>Close</button></div>`;
   const status = notice.querySelector('.analytics-status');
   if (browserOptOut) notice.querySelector('[data-analytics-choice="allow"]').disabled = true;
 
   function toggleNotice(show) {
+    if (show && !notice.isConnected) document.body.appendChild(notice);
     notice.hidden = !show;
-    settings.setAttribute('aria-expanded', String(show));
     status.textContent = browserOptOut ? 'Analytics is disabled by your browser privacy preference.' :
       preference === 'allow' ? 'Current choice: allowed.' :
       preference === 'decline' ? 'Current choice: disabled.' : 'Automatic measurement; cookies depend on your region.';
   }
 
+  function closeNotice() {
+    toggleNotice(false);
+    if (location.hash === settingsHash) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+  }
+
   function applyChoice(value, save) {
+    if (save) closeNotice();
     if (browserOptOut) return;
     const wasTracking = started && !window[disableKey];
     preference = value;
@@ -151,34 +148,28 @@
     } else {
       startAnalytics();
     }
-    toggleNotice(false);
-    if (save && openedFromFooter) settings.focus({ preventScroll: true });
-    openedFromFooter = false;
+    if (!notice.hidden) toggleNotice(true);
   }
 
-  settings.addEventListener('click', () => {
-    const show = notice.hidden;
-    openedFromFooter = show;
-    toggleNotice(show);
-    if (show) notice.querySelector('button').focus({ preventScroll: true });
-  });
   notice.addEventListener('click', (event) => {
+    if (event.target.closest('[data-analytics-close]')) return closeNotice();
     const button = event.target.closest('[data-analytics-choice]');
     if (button) applyChoice(button.dataset.analyticsChoice, true);
   });
   notice.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      toggleNotice(false);
-      if (openedFromFooter) settings.focus({ preventScroll: true });
-      openedFromFooter = false;
-    }
+    if (event.key === 'Escape') closeNotice();
   });
+  function syncNotice() {
+    const show = location.hash === settingsHash;
+    toggleNotice(show);
+    if (show) notice.querySelector('button').focus({ preventScroll: true });
+  }
 
   preference = storedPreference();
   if (browserOptOut || preference === 'decline') stopAnalytics();
   else startAnalytics();
-  // Never show a consent popup automatically; settings open only on request.
-  toggleNotice(false);
+  syncNotice();
+  window.addEventListener('hashchange', syncNotice);
 
   // Respect changes made in other tabs or while this page was cached.
   function syncPreference() {

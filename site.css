@@ -1272,6 +1272,9 @@ picture {
   html {
     scroll-padding-top: 6rem;
   }
+  .site-brand {
+    font-size: 1.45rem;
+  }
   .site-header {
     position: sticky;
     top: 0;
@@ -1308,7 +1311,6 @@ picture {
 @media screen and (min-width: 851px) and (max-width: 930px) {
   .header-inner { padding-inline: 14px; }
   .site-nav a { font-size: .86rem; }
-  .site-brand { font-size: 1.22rem; }
 }
 @media (max-width: 850px) {
   .header-inner {
