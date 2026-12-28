@@ -637,7 +637,10 @@ picture {
 .footnote-reference a {
   text-decoration: none;
 }
-/* Immediate, theme-aware tooltip for the course-title gem. */
+/* Immediate, theme-aware, clickable tooltip for the course-title gem. */
+.course-title-interaction {
+  position: relative;
+}
 #title-note-ref {
   position: relative;
 }
@@ -660,6 +663,7 @@ picture {
   z-index: 4;
   visibility: hidden;
   pointer-events: none;
+  cursor: pointer;
   white-space: nowrap;
   padding: .3rem .5rem;
   border: 1px solid var(--border);
@@ -672,11 +676,22 @@ picture {
   letter-spacing: normal;
 }
 @media (hover: hover) {
+  /* Bridge the space above the title only while it is hovered, so a pointer
+     moving from any part of the title to the floating link keeps it visible. */
+  .course-title-interaction:hover::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(100% - 1px);
+    height: 2.4rem;
+    cursor: default;
+  }
   .course-title-interaction:hover #title-note-ref .title-gem-icon {
     transform: scale(1.5);
   }
   .course-title-interaction:hover #title-note-ref .title-gem-tooltip {
     visibility: visible;
+    pointer-events: auto;
   }
 }
 #title-note-ref:focus-visible .title-gem-icon {
@@ -684,6 +699,7 @@ picture {
 }
 #title-note-ref:focus-visible .title-gem-tooltip {
   visibility: visible;
+  pointer-events: auto;
 }
 @media (prefers-reduced-motion: reduce) {
   #title-note-ref .title-gem-icon {
