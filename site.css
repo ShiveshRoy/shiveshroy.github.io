@@ -150,7 +150,7 @@ img {
 .site-nav a:hover {
   color: var(--heading);
 }
-.site-nav a[aria-current="page"], .site-nav a.active {
+.site-nav a[aria-current] {
   color: var(--heading);
   font-weight: 650;
 }
@@ -659,6 +659,7 @@ var {
 .inline-toggle,
 .syllabus-actions button,
 .postal-details summary,
+.lecture-schedule summary,
 .assessment-detail summary {
   display: inline-flex;
   align-items: center;
@@ -684,10 +685,10 @@ var {
   line-height: 1.4;
   white-space: nowrap;
 }
-:is(.advice-more, .news-more, .assessment-detail, .postal-details) summary::-webkit-details-marker {
+:is(.advice-more, .news-more, .assessment-detail, .postal-details, .lecture-schedule) summary::-webkit-details-marker {
   display: none;
 }
-:is(.advice-more, .news-more, .assessment-detail, .postal-details) summary::after,
+:is(.advice-more, .news-more, .assessment-detail, .postal-details, .lecture-schedule) summary::after,
 .inline-toggle::after,
 .syllabus-actions button::after,
 .syllabus-title::after {
@@ -701,7 +702,7 @@ var {
   scale: 1.18;
   transform: translateY(-.1em) rotate(45deg);
 }
-:is(.advice-more, .news-more, .assessment-detail, .postal-details)[open] summary::after,
+:is(.advice-more, .news-more, .assessment-detail, .postal-details, .lecture-schedule)[open] summary::after,
 :is(.inline-toggle, .all-descriptions, .all-readings)[aria-expanded="true"]::after,
 .topic-description[open] .syllabus-title::after {
   transform: translateY(.1em) rotate(225deg);
@@ -710,11 +711,11 @@ var {
 :is(.advice-more, .news-more)[open] .read-more {
   display: none;
 }
-:is(.advice-more, .news-more, .assessment-detail, .postal-details) summary:hover,
+:is(.advice-more, .news-more, .assessment-detail, .postal-details, .lecture-schedule) summary:hover,
 .inline-toggle:hover, .syllabus-actions button:hover {
   color: var(--link-hover);
 }
-:is(.advice-more, .news-more, .assessment-detail, .postal-details) summary:focus-visible {
+:is(.advice-more, .news-more, .assessment-detail, .postal-details, .lecture-schedule) summary:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
@@ -853,6 +854,42 @@ picture {
 }
 .course-accent, .footnote-reference a {
   color: var(--accent);
+}
+.lecture-schedule summary {
+  display: flex;
+  padding: 0;
+  font-size: 1rem;
+  gap: .7rem;
+}
+.lecture-schedule h2 {
+  margin: 0;
+}
+.lecture-schedule summary:hover h2 {
+  color: var(--link-hover);
+}
+.lecture-schedule table {
+  border-collapse: collapse;
+  margin-top: .65rem;
+}
+.lecture-schedule th, .lecture-schedule td {
+  padding: .3rem 0;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.lecture-schedule tr > :not(:last-child) {
+  padding-right: clamp(.75rem, 3vw, 2rem);
+  white-space: nowrap;
+}
+.lecture-schedule thead th {
+  color: var(--accent);
+  font-weight: 600;
+}
+.lecture-schedule tr {
+  border-bottom: 1px solid var(--border);
+}
+.lecture-schedule tbody tr:last-child {
+  border-bottom: none;
 }
 .syllabus-tools {
   container-type: inline-size;
@@ -1381,11 +1418,11 @@ picture {
   .conference-details[hidden] {
     display: block !important;
   }
-  :is(.assessment-detail, .postal-details, .topic-description)::details-content {
+  :is(.assessment-detail, .postal-details, .topic-description, .lecture-schedule)::details-content {
     content-visibility: visible;
   }
   .site-header, .site-footer, .theme-toggle, .skip-link, .syllabus-tools,
-  .inline-toggle, .assessment-detail summary::after, .postal-details summary::after,
+  .inline-toggle, .assessment-detail summary::after, .postal-details summary::after, .lecture-schedule summary::after,
   .syllabus-title::after {
     display: none !important;
   }

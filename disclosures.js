@@ -9,6 +9,12 @@
     news.querySelector('.read-more').append(' (' + count + ')');
   }
 
+  const advice = document.getElementById('more-advice');
+  if (advice) {
+    const count = advice.querySelectorAll(':scope > ul > li').length;
+    advice.querySelector('.read-more').textContent = 'Show ' + count + ' more';
+  }
+
   for (const button of document.querySelectorAll('main .inline-toggle[aria-controls]')) {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
     if (!panel) continue;
@@ -110,7 +116,7 @@
       for (const item of readings) item.setOpen(true);
       syncGroups();
     }
-    const section = target.closest('.assessment-detail, .postal-details, .topic-description');
+    const section = target.closest('.assessment-detail, .postal-details, .topic-description, .lecture-schedule');
     if (!section) return;
     section.open = true;
     if (section.classList.contains('topic-description')) {
@@ -123,7 +129,7 @@
   }
 
   // Clicking the same fragment twice does not fire a second hashchange.
-  for (const link of document.querySelectorAll('.topic-index a, .course-jump a[href="#readings"]')) {
+  for (const link of document.querySelectorAll('.topic-index a, .course-jump a')) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.defaultPrevented) return;
       if (link.hash === location.hash) revealSection();

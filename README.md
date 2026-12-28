@@ -15,9 +15,10 @@ This is a simple static website hosted on GitHub Pages. The HTML files contain t
 | [`talks.html`](talks.html) | Selected talks, slides, recordings, and additional conference slides. |
 | [`links.html`](links.html) | Interesting Links page, including research advice and useful resources. |
 | [`site.css`](site.css) | Shared visual design: colors in both themes, fonts, spacing, image sizes, navigation, and responsive layouts. |
+| [`navigation.js`](navigation.js) | Highlights Home, Publications, or Contact as readers move through the homepage. |
 | [`theme.js`](theme.js) | The light/dark mode toggle and saving the visitor's theme preference. |
 | [`disclosures.js`](disclosures.js) | Controls for the thesis summary, additional readings, and expanding all topic descriptions. Individual descriptions, news, advice, the postal address, and assessment sections use native HTML details elements. |
-| [`analytics.js`](analytics.js) | Google Analytics 4 and cookieless GoatCounter integration with shared privacy settings on the Teaching, Talks, and Interesting Links pages. |
+| [`analytics.js`](analytics.js) | Google Analytics 4 and cookieless GoatCounter integration with shared privacy settings available from the Talks footer. |
 | [`analytics.css`](analytics.css) | Styles for the analytics notice and footer privacy control, using the existing theme colors. |
 
 ### Images
@@ -50,7 +51,9 @@ This is a simple static website hosted on GitHub Pages. The HTML files contain t
 | Change the theme-switch behavior | [`theme.js`](theme.js) |
 | Replace the profile photograph or thesis cover | Update both the WebP and fallback image files, preserving their filenames. |
 
-The older news count is generated from the list in `#older-news` on each page load. On the course page, `#readings` opens the reference lists, and the topic menu opens the selected description.
+The lecture schedule in `gga.html` opens by default. To add a lecture, copy a row inside the schedule’s `<tbody>` and update the number, date, and topic. When notes are available, link the topic to the notes.
+
+The news and advice counts are generated from `#older-news` and `#more-advice` on each page load. On the course page, `#readings` opens the reference lists, and the topic menu opens the selected description.
 
 To adjust the thesis cover on desktop, search for `@media screen and (min-width: 851px)` in `site.css`. Inside this block, keep the width of the right-hand column in `.thesis-layout` and the `max-width` of `.thesis-cover-link, .thesis-cover` equal.
 
@@ -68,6 +71,6 @@ The website files refer to each other by name, and the HTML names determine publ
 
 ## Website analytics
 
-The four HTML pages load `analytics.js` and `analytics.css`. The GA4 stream is `G-GYT1HV6H2E`. The cookieless GoatCounter endpoint is `https://shiveshroy.goatcounter.com/count`. Both services load without an automatic consent notice. Google Analytics uses regional consent defaults: analytics cookies are not enabled by default in the EEA, UK and Switzerland (including listed outermost regions); limited cookieless measurement may be sent there. Elsewhere analytics storage is enabled by default. GoatCounter counts page paths without visitor cookies. Prior choices are retained. The **Privacy & analytics** control in the Teaching, Talks, and Interesting Links footers explains measurement and lets visitors change their choice for the whole site. Explicit opt-out or Global Privacy Control blocks both tags. Advertising signals and personalization remain disabled in the site configuration. Regional defaults are not a comprehensive legal compliance assessment. To change the GA4 stream, edit the `measurementId` constant in `analytics.js`; to change GoatCounter, edit `goatCounterEndpoint`. For a future custom domain, update the hostname check as well (it intentionally prevents local previews from affecting the live analytics). Add both shared files to any new page.
+The four HTML pages load `analytics.js` and `analytics.css`. The GA4 stream is `G-GYT1HV6H2E`. The cookieless GoatCounter endpoint is `https://shiveshroy.goatcounter.com/count`. Both services load without an automatic consent notice. Google Analytics uses regional consent defaults: analytics cookies are not enabled by default in the EEA, UK and Switzerland (including listed outermost regions); limited cookieless measurement may be sent there. Elsewhere analytics storage is enabled by default. GoatCounter counts page paths without visitor cookies. Prior choices are retained. The **Privacy & analytics** control in the Talks footer explains measurement and lets visitors change their choice for the whole site. Explicit opt-out or Global Privacy Control blocks both tags. Advertising signals and personalization remain disabled in the site configuration. Regional defaults are not a comprehensive legal compliance assessment. To change the GA4 stream, edit the `measurementId` constant in `analytics.js`; to change GoatCounter, edit `goatCounterEndpoint`. For a future custom domain, update the hostname check as well (it intentionally prevents local previews from affecting the live analytics). Add both shared files to any new page.
 
 After a test visit where analytics is enabled, check Google Analytics → Reports → Realtime and the [GoatCounter dashboard](https://shiveshroy.goatcounter.com/). Dashboard visibility is controlled in each analytics account; this site does not display visitor statistics.

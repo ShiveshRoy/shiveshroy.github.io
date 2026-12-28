@@ -106,7 +106,7 @@
   settings.textContent = 'Privacy & analytics';
   settings.setAttribute('aria-controls', 'analytics-notice');
   settings.setAttribute('aria-expanded', 'false');
-  const showSettings = !document.body.classList.contains('page-home');
+  const showSettings = !document.body.matches('.page-home, .page-gga, .page-links');
   if (showSettings) footer.prepend(settings);
 
   const notice = document.createElement('aside');
