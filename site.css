@@ -1544,12 +1544,31 @@ picture {
   font-size: clamp(1.32rem, 2.7vw, 1.5rem);
   margin-bottom: .7rem;
 }
+.talks-page h2 {
+  margin: 0 0 .12rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.4;
+  text-wrap: pretty;
+  break-after: avoid;
+}
 .talk-list {
-  margin-block: 0;
+  margin: 0 0 1rem;
+  padding-inline-start: 1.25rem;
 }
 .talk-list li {
-  margin-bottom: 1rem;
+  margin-bottom: 0;
+  padding-inline-start: 0;
   text-wrap: pretty;
+}
+.talk-list li::marker {
+  font-size: .75em;
+  color: var(--muted);
+}
+.talk-list li + li {
+  margin-top: .12rem;
 }
 .talk-meta {
   display: flex;
@@ -1560,9 +1579,5 @@ picture {
   color: var(--muted);
 }
 .talk-meta .publication-resources {
-  margin: 0;
-}
-.talks-page summary h2 {
-  font-size: 1.1rem;
   margin: 0;
 }
