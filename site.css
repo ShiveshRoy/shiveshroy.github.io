@@ -658,8 +658,9 @@ picture {
 }
 #title-note-ref .title-gem-tooltip {
   position: absolute;
-  right: 0;
-  bottom: calc(100% + .35rem);
+  left: calc(100% + .5rem);
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 4;
   visibility: hidden;
   pointer-events: none;
@@ -700,6 +701,16 @@ picture {
 #title-note-ref:focus-visible .title-gem-tooltip {
   visibility: visible;
   pointer-events: auto;
+}
+/* Keep the tooltip within the viewport on narrow screens. */
+@media (max-width: 680px) {
+  #title-note-ref .title-gem-tooltip {
+    left: auto;
+    right: 0;
+    top: auto;
+    bottom: calc(100% + .35rem);
+    transform: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   #title-note-ref .title-gem-icon {
