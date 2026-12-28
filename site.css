@@ -628,6 +628,8 @@ var {
   height: .42em;
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
+  /* Enlarge the chevron and its stroke together without shifting the text. */
+  scale: 1.18;
   transform: translateY(-.1em) rotate(45deg);
 }
 :is(.advice-more, .news-more, .assessment-detail, .postal-details)[open] summary::after,
