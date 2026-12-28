@@ -457,22 +457,23 @@ figcaption {
 }
 .thesis-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(180px, 26%);
+  grid-template-columns: minmax(0, 1fr) min(32%, 306px);
   align-items: center;
   column-gap: clamp(1rem, 3vw, 1.75rem);
-  row-gap: .75rem;
+  row-gap: .85rem;
   margin: .8rem 0 1.75rem;
+}
+.thesis-text {
+  grid-column: 1 / -1;
 }
 .thesis-cover-link {
   display: block;
   justify-self: end;
   width: 100%;
-  max-width: 230px;
   min-width: 0;
 }
 .thesis-cover {
   display: block;
-  max-width: 230px;
   width: 100%;
   height: auto;
   border: 1px solid var(--border);
@@ -513,8 +514,12 @@ figcaption {
 .thesis-committee a {
   white-space: nowrap;
 }
-.thesis-text .thesis-summary {
-  margin: .75rem 0 0;
+.thesis-text p:last-child,
+.thesis-summary p:last-child {
+  margin-bottom: 0;
+}
+.thesis-summary {
+  min-width: 0;
   text-wrap: pretty;
 }
 .contact a {
@@ -886,12 +891,7 @@ picture {
     z-index: 5;
   }
   .thesis-layout {
-    grid-template-columns: minmax(0, 1fr) min(26.2%, 250px);
     margin-block-end: 1.1rem;
-  }
-  .thesis-cover-link,
-  .thesis-cover {
-    max-width: 250px;
   }
   .thesis-section + .publication-heading {
     margin-block-start: 1.4rem;
