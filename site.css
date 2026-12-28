@@ -436,6 +436,15 @@ figcaption {
 .publication-details .publication-resources {
   margin: .12rem 0;
 }
+/* Keep the venue, Overview, and icons level with the first line of a two-line slide link. */
+.split-slide-row,
+.split-slide-row .publication-resources,
+.split-slide-row .resource-link {
+  align-items: flex-start;
+}
+.split-slide-row .publication-resources {
+  margin-block-start: 0;
+}
 .publication-heading .all-overviews,
 .publication-details .overview-toggle {
   margin-inline-start: 0;

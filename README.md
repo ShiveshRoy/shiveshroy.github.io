@@ -17,7 +17,7 @@ This is a simple static website hosted on GitHub Pages. The HTML files contain t
 | [`site.css`](site.css) | Shared visual design: colors in both themes, fonts, spacing, image sizes, navigation, and responsive layouts. |
 | [`navigation.js`](navigation.js) | Highlights Home, Publications, or Contact as readers move through the homepage. |
 | [`theme.js`](theme.js) | The light/dark mode toggle and saving the visitor's theme preference. |
-| [`disclosures.js`](disclosures.js) | Controls for the thesis summary, additional readings, and expanding all topic descriptions. Individual descriptions, news, advice, the postal address, and assessment sections use native HTML details elements. |
+| [`disclosures.js`](disclosures.js) | Controls for the thesis summary, additional readings, and expanding all topic descriptions. Individual descriptions, advice, the postal address, and assessment sections use native HTML details elements. |
 | [`analytics.js`](analytics.js) | Google Analytics 4 and cookieless GoatCounter integration with shared privacy settings available from the Talks footer. |
 | [`analytics.css`](analytics.css) | Styles for the analytics notice and footer privacy control, using the existing theme colors. |
 
@@ -53,7 +53,7 @@ This is a simple static website hosted on GitHub Pages. The HTML files contain t
 
 The lecture schedule in `gga.html` opens by default. To add a lecture, copy a row inside the schedule’s `<tbody>` and update the number, date, and topic. When notes are available, link the topic to the notes.
 
-The news and advice counts are generated from `#older-news` and `#more-advice` on each page load. On the course page, `#readings` opens the reference lists, and the topic menu opens the selected description.
+Recent News is a single, fully visible list. If you bring back the optional `#older-news` disclosure, its count will update automatically, just like the count for `#more-advice`. On the course page, `#readings` opens the reference lists, and the topic menu opens the selected description.
 
 To adjust the thesis cover on desktop, search for `@media screen and (min-width: 851px)` in `site.css`. Inside this block, keep the width of the right-hand column in `.thesis-layout` and the `max-width` of `.thesis-cover-link, .thesis-cover` equal.
 
