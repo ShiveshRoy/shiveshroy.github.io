@@ -140,10 +140,10 @@
       currentTip = null;
     }
 
-    for (const link of thesis.querySelectorAll('[data-thesis-ref]')) {
+    for (const [index, link] of thesis.querySelectorAll('[data-thesis-ref]').entries()) {
       const page = link.hash.slice('#page='.length);
       const tip = document.createElement('span');
-      tip.id = 'thesis-ref-' + page;
+      tip.id = 'thesis-ref-' + index;
       tip.className = 'thesis-ref-tip';
       tip.setAttribute('role', 'tooltip');
       tip.textContent = link.dataset.thesisRef + ' · PhD thesis · PDF page ' + page;
