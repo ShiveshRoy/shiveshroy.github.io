@@ -10,7 +10,7 @@ This is a simple static website hosted on GitHub Pages. The HTML files contain t
 
 | File | What it controls |
 | --- | --- |
-| [`index.html`](index.html) | Homepage: biography, research interests, recent news, PhD thesis, publications, preprints, and contact information. Keep this filename because GitHub Pages uses it as the default homepage. |
+| [`index.html`](index.html) | Homepage: biography, research interests, recent news, PhD thesis, publications, preprints, academic service, and contact information. Keep this filename because GitHub Pages uses it as the default homepage. |
 | [`gga.html`](gga.html) | Teaching page: Gems in Graph Algorithms, including the course description, schedule, syllabus, prerequisites, readings, and evaluation scheme. GGA stands for Gems in Graph Algorithms. |
 | [`talks.html`](talks.html) | Selected talks, slides, recordings, and additional conference slides. |
 | [`links.html`](links.html) | Interesting Links page, including research advice and useful resources. |
@@ -42,7 +42,7 @@ This is a simple static website hosted on GitHub Pages. The HTML files contain t
 
 | To change… | Edit… |
 | --- | --- |
-| Add a publication, preprint, news item, or update the contact address | [`index.html`](index.html) |
+| Update publications, preprints, news, reviewing roles, or the contact address | [`index.html`](index.html) |
 | Update the course syllabus, classroom, schedule, assignments, or lecture material | [`gga.html`](gga.html) |
 | Add a talk or recording | [`talks.html`](talks.html) |
 | Add an interesting resource | [`links.html`](links.html) |

@@ -727,6 +727,34 @@ var {
     grid-row: 1;
   }
 }
+.service-details {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: .35rem 1rem;
+  margin: 0;
+}
+.service-details dt {
+  font-weight: 600;
+}
+.service-details dd {
+  margin: 0;
+}
+.service-details a {
+  font-weight: 500;
+}
+.service-details dd:last-child a {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .service-details {
+    grid-template-columns: 1fr;
+    row-gap: .1rem;
+  }
+  .service-details dd + dt {
+    margin-top: .5rem;
+  }
+}
 .contact a {
   overflow-wrap: anywhere;
 }
