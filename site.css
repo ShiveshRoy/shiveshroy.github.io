@@ -560,6 +560,8 @@ figcaption {
   list-style: none;
 }
 :is(.advice-more, .news-more) summary {
+  /* Match the list inset (1.5rem) plus the item text padding (0.1rem). */
+  margin-inline-start: 1.6rem;
   order: 1;
 }
 .inline-toggle {
@@ -709,18 +711,26 @@ picture {
   color: var(--accent);
 }
 .syllabus-tools {
-  display: grid;
-  grid-template-columns: 9.7em 1fr;
-  align-items: start;
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem 2.5rem;
   font-size: .91rem;
   margin: 0 0 .7rem;
 }
 .topic-index {
-  grid-area: 1 / 1 / 2 / -1;
+  flex: 1 1 9.5em;
   min-width: 0;
 }
+@supports (width: 1cqi) {
+  /* Keep the open topic list as wide as the syllabus, below both controls. */
+  .topic-index nav {
+    width: 100cqi;
+    margin-inline-start: calc(100% - 100cqi);
+  }
+}
 .syllabus-actions {
-  grid-area: 1 / 2;
   display: flex;
   flex-wrap: wrap;
   gap: .12rem 1.4rem;
@@ -729,11 +739,6 @@ picture {
   font: inherit;
   font-weight: 550;
   padding-block: .15rem;
-}
-@media (max-width: 650px) {
-  .syllabus-tools {
-    display: block;
-  }
 }
 .syllabus-readings > .syllabus-reading-label {
   display: inline-block;
