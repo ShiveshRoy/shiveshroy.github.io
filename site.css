@@ -512,6 +512,7 @@ figcaption {
 }
 .thesis-text .thesis-summary {
   margin: .75rem 0 0;
+  text-wrap: pretty;
 }
 .contact a {
   overflow-wrap: anywhere;
@@ -626,7 +627,7 @@ picture {
   margin: 0;
 }
 .topic-index a {
-  display: inline-block;
+  display: block;
   padding-block: .16rem;
   line-height: 1.45;
 }
