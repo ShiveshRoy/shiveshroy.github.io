@@ -3,6 +3,28 @@
   const sections = [];
   const groups = [];
 
+  // Use the tenth item's actual bottom edge, including any lines wrapped on phones.
+  const newsList = document.querySelector('.news-list[data-visible-items]');
+  if (newsList) {
+    const count = Number(newsList.dataset.visibleItems);
+    const list = newsList.querySelector('ul');
+    if (count > 0 && list.children.length > count) {
+      newsList.tabIndex = 0;
+      const last = list.children[count - 1];
+      const fitNews = () => {
+        const visibleHeight = last.getBoundingClientRect().bottom
+          - newsList.getBoundingClientRect().top + newsList.scrollTop;
+        newsList.style.setProperty('--news-height', Math.ceil(visibleHeight + 3) + 'px');
+      };
+      fitNews();
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(fitNews).observe(list);
+      } else {
+        window.addEventListener('resize', fitNews);
+      }
+    }
+  }
+
   // Activates when the two older-news blocks in index.html are uncommented.
   const news = document.getElementById('older-news');
   if (news) {
@@ -21,12 +43,16 @@
     if (!panel) continue;
     const summaryEnd = button.closest('.summary-end');
     const isReading = panel.classList.contains('extra-readings');
-    const count = isReading ? panel.querySelectorAll('li').length : 0;
+    const firstListEnd = isReading ? button.parentElement : null;
+    const citations = isReading ? panel.querySelectorAll('li') : null;
 
     function setOpen(open) {
       panel.hidden = !open;
       button.setAttribute('aria-expanded', String(open));
       if (isReading) {
+        const count = citations.length;
+        const end = open ? citations[count - 1] : firstListEnd;
+        if (button.parentElement !== end) end.append(button);
         button.textContent = open ? 'Show less' : 'Show ' + count + ' more';
         button.setAttribute('aria-label', open ? 'Show less of the reading list' :
           button.textContent + (count === 1 ? ' reading' : ' readings'));
@@ -40,8 +66,8 @@
     button.addEventListener('click', () => {
       const opening = panel.hidden;
       setOpen(opening);
-      // Read less moves to the end. Focusing it must not scroll past the new text.
-      if (summaryEnd) button.focus({ preventScroll: opening });
+      // Keep focus when a control moves, without skipping the newly revealed text.
+      if (summaryEnd || isReading) button.focus({ preventScroll: opening });
       syncGroups();
     });
     sections.push({ panel, isOpen: () => !panel.hidden, setOpen });
@@ -203,7 +229,8 @@
       for (const item of readings) item.setOpen(true);
       syncGroups();
     }
-    const section = target.closest('.assessment-detail, .postal-details, .topic-description, .lecture-schedule');
+    const section = id === 'postal-address' ? document.getElementById('address-details')
+      : target.closest('.assessment-detail, .postal-details, .topic-description, .lecture-schedule');
     if (!section) return;
     section.open = true;
     if (section.classList.contains('topic-description')) {

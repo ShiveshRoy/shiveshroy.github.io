@@ -17,9 +17,9 @@ try {
 }
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=54210ca0b6">
-<link rel="stylesheet" href="site.css?v=06caa96141">
+<link rel="stylesheet" href="site.css?v=a531a38681">
 <script src="theme.js?v=9beecdfcfe" defer></script>
-<script src="disclosures.js?v=6341685941" defer></script>
+<script src="disclosures.js?v=a464ec6c06" defer></script>
 <script src="navigation.js?v=1" defer></script>
 <script src="contact.js?v=1" defer></script>
 <link rel="stylesheet" href="analytics.css?v=6">
@@ -64,7 +64,7 @@ Berg</a>.</p>
 </div>
 </div>
 <h2 id="news">Recent News</h2>
-<div class="news-list">
+<div class="news-list" data-visible-items="10" role="region" aria-labelledby="news">
 <ul>
 <li>In Spring 2027, I will teach <a href="gga.html" target="_blank" rel="noopener noreferrer">Gems in Graph
 Algorithms</a> at CMI!&nbsp;<span class="news-celebration" aria-hidden="true">🎉</span></li>
@@ -82,7 +82,7 @@ Recent Advances in Algorithms</a> at IIT Delhi.</li>
 href="https://www.imsc.res.in/outreach/events/foundation-series/2026/fstcs2026/" target="_blank" rel="noopener noreferrer">Foundational
 Lecture Series on Theoretical Computer Science 2026</a>. <span class="publication-resources news-resources"><a class="resource-link resource-slides" href="https://docs.google.com/presentation/d/1HvGXK51VlQTKnAlkurekAn60Q9ufBbps/edit?ouid=107423017627154892409&amp;rtpof=true&amp;sd=true&amp;usp=drive_link" target="_blank" rel="noopener noreferrer"><span class="resource-icon resource-icon--slides" aria-hidden="true"></span>Slides</a>
 <a class="resource-link resource-video" href="https://www.youtube.com/watch?v=RI9h554P_EY" target="_blank" rel="noopener noreferrer"><span class="resource-icon resource-icon--video" aria-hidden="true"></span>Video</a></span></li>
-<!-- Optional older news. All entries are visible for now.
+<!-- Optional alternative to scrolling. Remove data-visible-items above before using these blocks.
      To collapse earlier years, move block A just before the first item to hide.
      Uncomment the HTML in both A and B. The count updates automatically. -->
 <!-- Block A -->
@@ -96,7 +96,7 @@ Lecture Series on Theoretical Computer Science 2026</a>. <span class="publicatio
 href="https://algo.csa.iisc.ac.in/graphworkshop/" target="_blank" rel="noopener noreferrer">Frontiers of Graph
 Algorithms</a> workshop at IISc Bangalore in 2025.</li>
 <li>Gave a talk at <a
-href="https://mtpa25.weebly.com/schedule.html" target="_blank" rel="noopener noreferrer">Modern Trends in
+href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRJ9sh-kmdRzOOPNmzIbAfL7UlA7AfPlUbN20447XcmE6TqqPOrRdONGeKbuMJJQiOXyDDZI61q-1UD/pubhtml/sheet?headers=false&amp;gid=0&amp;range=F3:F10#:~:text=Shivesh%20Roy" target="_blank" rel="noopener noreferrer">Modern Trends in
 Parameterized Algorithms</a>, a workshop held at IIT Madras. <span class="publication-resources news-resources"><a class="resource-link resource-slides" href="https://docs.google.com/presentation/d/1XvdX7v5EfyxkIKXasf0J-psXK4bhx4nU/edit?slide=id.p1" target="_blank" rel="noopener noreferrer"><span class="resource-icon resource-icon--slides" aria-hidden="true"></span>Slides</a></span></li>
 <li>Gave a talk on <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.MFCS.2025.20" target="_blank" rel="noopener noreferrer">Kernelization for Clustering into Bounded Vertex Cover Components</a> at IIT Dharwad. <span class="publication-resources news-resources"><a class="resource-link resource-slides" href="https://drive.google.com/file/d/1W-kb4HZL9oJ4BIIka6ERpxWnAqDMeUZI/view?usp=sharing" target="_blank" rel="noopener noreferrer"><span class="resource-icon resource-icon--slides" aria-hidden="true"></span>Slides</a></span></li>
 </ul>
@@ -112,7 +112,7 @@ Parameterized Algorithms</a>, a workshop held at IIT Madras. <span class="public
   <span>Defended on <time datetime="2024-09-19">September 19, 2024</time></span>
   <span class="thesis-links"><a class="resource-link resource-pdf" href="https://pure.tue.nl/ws/portalfiles/portal/339853505/20240919_Roy_hf.pdf" target="_blank" rel="noopener noreferrer"><span class="resource-icon resource-icon--pdf" aria-hidden="true"></span>Thesis PDF</a> <span class="defense-resource">
     <a aria-describedby="defense-note" class="resource-link resource-slides" href="https://docs.google.com/presentation/d/1rVPmuENqQRNn0H2orcbt_nvZu4lfbgjE/edit?ouid=107423017627154892409&amp;rtpof=true&amp;sd=true&amp;usp=sharing" target="_blank" rel="noopener noreferrer"><span class="resource-icon resource-icon--slides" aria-hidden="true"></span>Defense Slides</a>
-    <span id="defense-note" role="tooltip" hidden>As is common at Dutch universities, my PhD defense began with a 10-minute talk for a general audience, followed by questions from the committee.</span>
+    <span id="defense-note" role="tooltip" hidden>As is common at Dutch universities, my PhD defense began with a short 10-minute talk for a general audience, followed by questions from the committee.</span>
   </span></span>
 </p>
 <p class="thesis-committee">Committee: <a
@@ -341,20 +341,6 @@ Sandeep</a>.</span><br />
 </div></li>
 </ol>
 </div>
-<section aria-labelledby="academic-service">
-<h2 id="academic-service">Academic Service</h2>
-<dl class="service-details">
-  <dt>Journal Reviewer:</dt>
-  <dd><a href="https://epubs.siam.org/journal/sjdmec" target="_blank" rel="noopener noreferrer">SIAM Journal on Discrete Mathematics</a>,
-      <a href="https://www.springer.com/journal/453" target="_blank" rel="noopener noreferrer">Algorithmica</a></dd>
-  <dt>Conference Reviewer:</dt>
-  <dd><a href="https://events.gwdg.de/event/1460/" target="_blank" rel="noopener noreferrer">STACS 2027</a>,
-      <a href="https://www.algo-door.com/isaac2026/" target="_blank" rel="noopener noreferrer">ISAAC 2026</a>,
-      <a href="https://www.sofsem.sk/" target="_blank" rel="noopener noreferrer">SOFSEM 2025</a>,
-      <a href="https://fct2025.cs.uni.wroc.pl/" target="_blank" rel="noopener noreferrer">FCT 2025</a>,
-      <a href="https://link.springer.com/book/10.1007/978-3-031-15914-5" target="_blank" rel="noopener noreferrer">WG 2022</a></dd>
-</dl>
-</section>
 <section class="contact" aria-labelledby="emails">
 <h2 id="emails">Contact</h2>
 <h3 id="contact-email">Email</h3>
@@ -388,8 +374,15 @@ Sandeep</a>.</span><br />
   </button>
   <span class="email-status visually-hidden" role="status"></span>
 </template>
+<h3 id="postal-address">Postal Address</h3>
 <details class="postal-details" id="address-details">
-<summary><h3 id="postal-address">Postal Address</h3></summary>
+<summary>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+    <circle cx="12" cy="10" r="3"/>
+  </svg>
+  <span class="read-more">Show postal address</span><span class="read-less">Hide postal address</span>
+</summary>
 <address>Room 203, New Building<br />
 Chennai Mathematical Institute<br />
 SIPCOT IT Park, Siruseri<br />
