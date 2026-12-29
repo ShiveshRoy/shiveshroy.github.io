@@ -554,6 +554,18 @@ var {
   font: 700 7px/1.1 Arial, sans-serif;
   color: #fff;
 }
+.resource-icon--paper {
+  width: 16px;
+  height: 19px;
+  border: 1.5px solid currentColor;
+}
+.resource-icon--paper::before {
+  content: "";
+  position: absolute;
+  inset: 4px 2.5px;
+  border-block: 1px solid;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
 .resource-icon--video {
   width: 23px;
   height: 16px;
@@ -689,7 +701,11 @@ var {
   text-align: center;
   text-wrap: balance;
 }
-.summary-end {
+.inline-toggle[aria-controls="thesis-details"] {
+  overflow-anchor: none;
+}
+.summary-end,
+.math-term {
   white-space: nowrap;
 }
 .thesis-more {
@@ -919,7 +935,15 @@ var {
 .contact-preferred {
   margin-inline-start: .2rem;
   color: var(--accent);
-  font-weight: 550;
+  font-size: .9em;
+  font-weight: 400;
+}
+@media (min-width: 761px) {
+  .service-details,
+  .contact-emails {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
 }
 picture {
   display: block;
@@ -1009,7 +1033,21 @@ picture {
 }
 .lecture-schedule tr > :not(:last-child) {
   padding-right: clamp(.75rem, 3vw, 2rem);
+}
+.lecture-schedule tr > :nth-child(-n+2) {
   white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .lecture-schedule table {
+    font-size: .875rem;
+  }
+  .lecture-schedule tr > :not(:last-child) {
+    padding-right: .45rem;
+    white-space: normal;
+  }
+  .lecture-schedule td {
+    overflow-wrap: anywhere;
+  }
 }
 .lecture-schedule thead th {
   color: var(--accent);
@@ -1656,6 +1694,19 @@ picture {
   font-size: .9rem;
   color: var(--muted);
 }
+.talk-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .1rem 1.2rem;
+  margin-bottom: .12rem;
+}
+.talk-heading h2 {
+  flex: 1 1 28rem;
+  min-width: 0;
+  margin: 0;
+}
+.talk-heading .publication-resources,
 .talk-meta .publication-resources {
   margin: 0;
 }

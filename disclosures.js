@@ -38,8 +38,10 @@
       }
     }
     button.addEventListener('click', () => {
-      setOpen(panel.hidden);
-      if (summaryEnd) button.focus();
+      const opening = panel.hidden;
+      setOpen(opening);
+      // Read less moves to the end. Focusing it must not scroll past the new text.
+      if (summaryEnd) button.focus({ preventScroll: opening });
       syncGroups();
     });
     sections.push({ panel, isOpen: () => !panel.hidden, setOpen });
@@ -214,7 +216,7 @@
   }
 
   // Clicking the same fragment twice does not fire a second hashchange.
-  for (const link of document.querySelectorAll('.topic-index a, .course-jump a')) {
+  for (const link of document.querySelectorAll('.topic-index a, .course-jump a, .lecture-schedule a[href^="#"]')) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.defaultPrevented) return;
       if (link.hash === location.hash) revealSection();
