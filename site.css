@@ -169,7 +169,10 @@ img {
   justify-content: flex-end;
   font-size: .84rem;
 }
-.page-toggle::before {
+.links-nav {
+  position: relative;
+}
+:is(.page-toggle, .links-nav)::before {
   content: attr(aria-label);
   visibility: hidden;
   position: absolute;
@@ -188,11 +191,22 @@ img {
   font-size: .8rem;
   line-height: 1.35;
 }
-.page-toggle:focus-visible:not([data-tip-dismissed])::before {
+.links-nav::before {
+  content: attr(aria-description);
+  font-weight: 500;
+  inset-inline-end: 50%;
+  transform: translateX(50%);
+}
+/* On small screens Links can wrap to the start of a new row. */
+@media (max-width: 480px) {
+  .site-nav { position: relative; }
+  .links-nav { position: static; }
+}
+:is(.page-toggle, .links-nav):focus-visible:not([data-tip-dismissed])::before {
   visibility: visible;
 }
 @media (hover: hover) {
-  .page-toggle:hover:not([data-tip-dismissed])::before {
+  :is(.page-toggle, .links-nav):hover:not([data-tip-dismissed])::before {
     visibility: visible;
   }
 }
@@ -358,7 +372,7 @@ figcaption {
 .publication-dblp {
   color: var(--text);
   font-size: .9rem;
-  font-weight: 650;
+  font-weight: 700;
 }
 .publication-list {
   padding-inline-start: 0;
@@ -1653,6 +1667,18 @@ picture {
 }
 .links-page li {
   margin-bottom: .68rem;
+}
+.erdos-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.erdos-path span {
+  white-space: nowrap;
+}
+.erdos-path a {
+  display: inline-block;
+  padding-inline: .35em;
 }
 
 /* Keep talks compact, with slides and recordings immediately after the venue. */

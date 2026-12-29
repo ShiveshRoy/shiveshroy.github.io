@@ -92,16 +92,16 @@
   const pageToggle = document.querySelector('.page-toggle');
   connectGroup('.page-toggle', sections, ' sections');
 
-  // The immediate tooltip uses the same wording as the accessible label.
-  if (pageToggle) {
+  // Both header tooltips support Escape, pointer hover and keyboard focus.
+  for (const trigger of document.querySelectorAll('.page-toggle, .links-nav')) {
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && pageToggle.matches(':hover, :focus-visible')) {
-        pageToggle.setAttribute('data-tip-dismissed', '');
+      if (event.key === 'Escape' && trigger.matches(':hover, :focus-visible')) {
+        trigger.setAttribute('data-tip-dismissed', '');
       }
     });
-    const resetTip = () => pageToggle.removeAttribute('data-tip-dismissed');
-    pageToggle.addEventListener('pointerenter', resetTip);
-    pageToggle.addEventListener('focus', resetTip);
+    const resetTip = () => trigger.removeAttribute('data-tip-dismissed');
+    trigger.addEventListener('pointerenter', resetTip);
+    trigger.addEventListener('focus', resetTip);
   }
 
   // Keep the defense note within the viewport, including when the link wraps.
