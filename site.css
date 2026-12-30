@@ -339,15 +339,6 @@ figcaption {
 .news-list {
   padding-inline-start: 0;
 }
-@media screen {
-  .news-list[tabindex] {
-    max-height: var(--news-height);
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--muted) transparent;
-    padding-inline-end: .5rem;
-  }
-}
 .news-celebration {
   font-size: 90%;
 }
@@ -1451,7 +1442,7 @@ picture {
     flex: 0 0 9.25em;
     margin-inline-end: 0;
   }
-  .thesis-section + .publication-heading {
+  .thesis-section + .contact h2 {
     margin-block-start: 1.4rem;
   }
 }
@@ -1604,10 +1595,10 @@ picture {
   .conference-details[hidden] {
     display: block !important;
   }
-  :is(.assessment-detail, .postal-details, .topic-description, .lecture-schedule)::details-content {
+  :is(.assessment-detail, .postal-details, .topic-description, .lecture-schedule, .news-more)::details-content {
     content-visibility: visible;
   }
-  .site-header, .site-footer, .theme-toggle, .skip-link, .syllabus-tools,
+  .site-header, .site-footer, .theme-toggle, .skip-link, .syllabus-tools, .news-more summary,
   .inline-toggle, .assessment-detail summary::after, .lecture-schedule summary::after,
   .syllabus-title::after {
     display: none !important;

@@ -3,33 +3,20 @@
   const sections = [];
   const groups = [];
 
-  // Use the tenth item's actual bottom edge, including any lines wrapped on phones.
+  // Keep one chronological list in the HTML so all news is readable without JavaScript.
   const newsList = document.querySelector('.news-list[data-visible-items]');
   if (newsList) {
-    const count = Number(newsList.dataset.visibleItems);
+    const limit = Number(newsList.dataset.visibleItems);
     const list = newsList.querySelector('ul');
-    if (count > 0 && list.children.length > count) {
-      newsList.tabIndex = 0;
-      const last = list.children[count - 1];
-      const fitNews = () => {
-        const visibleHeight = last.getBoundingClientRect().bottom
-          - newsList.getBoundingClientRect().top + newsList.scrollTop;
-        newsList.style.setProperty('--news-height', Math.ceil(visibleHeight + 3) + 'px');
-      };
-      fitNews();
-      if ('ResizeObserver' in window) {
-        new ResizeObserver(fitNews).observe(list);
-      } else {
-        window.addEventListener('resize', fitNews);
-      }
+    const older = newsList.querySelector('.news-more');
+    const extra = Array.from(list.children).slice(limit);
+    if (extra.length) {
+      older.querySelector('ul').append(...extra);
+      older.querySelector('.read-more').append(' (' + extra.length + ')');
+      older.hidden = false;
+    } else {
+      older.remove();
     }
-  }
-
-  // Activates when the two older-news blocks in index.html are uncommented.
-  const news = document.getElementById('older-news');
-  if (news) {
-    const count = news.querySelectorAll(':scope > ul > li').length;
-    news.querySelector('.read-more').append(' (' + count + ')');
   }
 
   const advice = document.getElementById('more-advice');
