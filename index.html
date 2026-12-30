@@ -17,11 +17,11 @@ try {
 }
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=54210ca0b6">
-<link rel="stylesheet" href="site.css?v=17e4bd6f2c">
+<link rel="stylesheet" href="site.css?v=651b86d51f">
 <script src="theme.js?v=9beecdfcfe" defer></script>
 <script src="disclosures.js?v=a464ec6c06" defer></script>
 <script src="navigation.js?v=1" defer></script>
-<script src="contact.js?v=1" defer></script>
+<script src="contact.js?v=7dc9c109f6" defer></script>
 <link rel="stylesheet" href="analytics.css?v=6">
 <script src="analytics.js?v=6" defer></script>
 </head>
@@ -362,10 +362,12 @@ Sandeep</a>.</span><br />
         </svg>
         <span class="read-more">Show address</span><span class="read-less">Hide address</span>
       </summary>
-      <address>Room 203, New Building<br />
-      Chennai Mathematical Institute<br />
-      SIPCOT IT Park, Siruseri<br />
-      Kelambakkam, Chennai 603103</address>
+      <div class="postal-content">
+        <address>Room 203, New Building<br />
+        Chennai Mathematical Institute<br />
+        SIPCOT IT Park, Siruseri<br />
+        Kelambakkam, Chennai 603103</address>
+      </div>
     </details>
   </dd>
 </dl>
@@ -378,7 +380,9 @@ Sandeep</a>.</span><br />
     Show email
   </button>
   <a class="email-address" hidden></a>
-  <button class="email-copy" type="button" hidden>
+</template>
+<template id="contact-copy-controls">
+  <button class="contact-copy" type="button">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <g class="copy-icon">
         <rect x="8" y="8" width="12" height="13" rx="2"/>
@@ -387,7 +391,7 @@ Sandeep</a>.</span><br />
       <path class="copy-check" d="m4 12 5 5L20 6"/>
     </svg>
   </button>
-  <span class="email-status visually-hidden" role="status"></span>
+  <span class="contact-status visually-hidden" role="status"></span>
 </template>
 </section>
 

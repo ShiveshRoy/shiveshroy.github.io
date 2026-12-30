@@ -827,13 +827,20 @@ var {
 .contact a {
   overflow-wrap: anywhere;
 }
-/* Place the same control beside the last address line, or below it on narrow screens. */
-.postal-details[open] {
+/* Keep Hide address on its own line below the full address. */
+.postal-details {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  align-items: last baseline;
-  column-gap: .65rem;
+  flex-direction: column;
+  max-width: 100%;
+}
+.postal-content {
+  display: grid;
+  grid-template-columns: minmax(0, auto) max-content;
+  align-items: start;
+  column-gap: .2rem;
+}
+.postal-content .contact-status {
+  grid-column: 1 / -1;
 }
 .postal-details summary {
   font: inherit;
@@ -859,9 +866,6 @@ var {
 }
 .contact-list dt {
   line-height: 2rem;
-}
-.postal-details:not([open]) {
-  display: flex;
 }
 .contact-list dd {
   display: flex;
@@ -898,18 +902,18 @@ var {
 .email-address {
   max-width: calc(100% - 2.2rem);
 }
-.email-copy {
+.contact-copy {
   width: 2rem;
 }
-.email-copy .copy-check,
-.email-copy.copied .copy-icon {
+.contact-copy .copy-check,
+.contact-copy.copied .copy-icon {
   display: none;
 }
-.email-copy.copied .copy-check {
+.contact-copy.copied .copy-check {
   display: block;
   color: var(--heading);
 }
-.email-status:not(.visually-hidden) {
+.contact-status:not(.visually-hidden) {
   flex-basis: 100%;
   font-size: .9rem;
 }
@@ -926,7 +930,7 @@ var {
   .contact-list .email-fallback[hidden] {
     display: inline !important;
   }
-  .contact-list button, .email-address, .email-status, .postal-details summary {
+  .contact-list button, .email-address, .contact-status, .postal-details summary {
     display: none;
   }
 }
