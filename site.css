@@ -695,6 +695,7 @@ var {
 .thesis-problem {
   font-variant-caps: small-caps;
 }
+/* Dotted underlines mark explanatory links. Keep their width unchanged on hover. */
 .research-reference,
 .thesis-result {
   color: inherit;
@@ -706,7 +707,7 @@ var {
 }
 .research-reference:hover,
 .thesis-result:hover {
-  font-weight: 700;
+  text-shadow: .25px 0 currentColor, -.25px 0 currentColor;
 }
 .research-reference:is(:hover, :focus-visible),
 .thesis-result:is(:hover, :focus-visible) {
