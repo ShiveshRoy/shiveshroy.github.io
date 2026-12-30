@@ -833,8 +833,21 @@ var {
   font-size: 1.035rem;
   font-weight: 600;
 }
+/* Place the same control beside the last address line, or below it on narrow screens. */
+.postal-details[open] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-items: last baseline;
+  column-gap: .65rem;
+}
 .postal-details summary {
   font: inherit;
+  order: 1;
+  white-space: nowrap;
+}
+.postal-details[open] summary svg {
+  display: none;
 }
 .contact address {
   font-style: normal;
