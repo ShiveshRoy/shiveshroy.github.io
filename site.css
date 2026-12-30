@@ -827,12 +827,6 @@ var {
 .contact a {
   overflow-wrap: anywhere;
 }
-.contact h3 {
-  margin: 1rem 0 .3rem;
-  color: var(--text);
-  font-size: 1.035rem;
-  font-weight: 600;
-}
 /* Place the same control beside the last address line, or below it on narrow screens. */
 .postal-details[open] {
   display: flex;
@@ -856,14 +850,20 @@ var {
 :root[data-theme="light"] .contact address {
   color: #111111;
 }
-.contact-emails {
+.contact-list {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: .15rem 1.25rem;
   margin: 0;
 }
-.contact-emails dd {
+.contact-list dt {
+  line-height: 2rem;
+}
+.postal-details:not([open]) {
+  display: flex;
+}
+.contact-list dd {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -871,7 +871,7 @@ var {
   margin: 0;
 }
 .postal-details summary,
-.contact-emails button {
+.contact-list button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -883,11 +883,10 @@ var {
   color: var(--link);
   cursor: pointer;
 }
-.contact-emails button:hover {
+.contact-list button:hover {
   color: var(--link-hover);
 }
-.postal-details svg,
-.contact-emails svg {
+.contact-list svg {
   width: 1em;
   height: 1em;
   fill: none;
@@ -915,19 +914,19 @@ var {
   font-size: .9rem;
 }
 @media (max-width: 560px) {
-  .contact-emails {
+  .contact-list {
     grid-template-columns: 1fr;
     row-gap: 0;
   }
-  .contact-emails dd + dt {
+  .contact-list dd + dt {
     margin-top: .5rem;
   }
 }
 @media print {
-  .contact-emails .email-fallback[hidden] {
+  .contact-list .email-fallback[hidden] {
     display: inline !important;
   }
-  .contact-emails button, .email-address, .email-status, .postal-details summary {
+  .contact-list button, .email-address, .email-status, .postal-details summary {
     display: none;
   }
 }
@@ -936,12 +935,6 @@ var {
   color: var(--accent);
   font-size: .9em;
   font-weight: 400;
-}
-@media (min-width: 761px) {
-  .contact-emails {
-    grid-template-columns: 11rem minmax(0, 1fr);
-    column-gap: 1rem;
-  }
 }
 picture {
   display: block;

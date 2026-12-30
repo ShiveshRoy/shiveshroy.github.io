@@ -17,7 +17,7 @@ try {
 }
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=54210ca0b6">
-<link rel="stylesheet" href="site.css?v=9b3a81c495">
+<link rel="stylesheet" href="site.css?v=17e4bd6f2c">
 <script src="theme.js?v=9beecdfcfe" defer></script>
 <script src="disclosures.js?v=a464ec6c06" defer></script>
 <script src="navigation.js?v=1" defer></script>
@@ -343,15 +343,30 @@ Sandeep</a>.</span><br />
 </div>
 <section class="contact" aria-labelledby="emails">
 <h2 id="emails">Contact</h2>
-<h3 id="contact-email">Email</h3>
-<dl class="contact-emails">
-  <dt>Personal <span class="contact-preferred">(Preferred)</span></dt>
+<dl class="contact-list">
+  <dt id="contact-email">Personal Email <span class="contact-preferred">(Preferred)</span>:</dt>
   <dd data-email-kind="personal">
     <span class="email-fallback"><span>roykumarshivesh</span> [at] <span>gmail</span> [dot] <span>com</span></span>
   </dd>
-  <dt>Institutional</dt>
+  <dt>Institutional Email:</dt>
   <dd data-email-kind="institutional">
     <span class="email-fallback"><span>skroy</span> [at] <span>cmi</span> [dot] <span>ac</span> [dot] <span>in</span></span>
+  </dd>
+  <dt id="postal-address">Postal Address:</dt>
+  <dd>
+    <details class="postal-details" id="address-details">
+      <summary>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span class="read-more">Show address</span><span class="read-less">Hide address</span>
+      </summary>
+      <address>Room 203, New Building<br />
+      Chennai Mathematical Institute<br />
+      SIPCOT IT Park, Siruseri<br />
+      Kelambakkam, Chennai 603103</address>
+    </details>
   </dd>
 </dl>
 <template id="email-controls">
@@ -374,20 +389,6 @@ Sandeep</a>.</span><br />
   </button>
   <span class="email-status visually-hidden" role="status"></span>
 </template>
-<h3 id="postal-address">Postal Address</h3>
-<details class="postal-details" id="address-details">
-<summary>
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
-    <circle cx="12" cy="10" r="3"/>
-  </svg>
-  <span class="read-more">Show address</span><span class="read-less">Hide address</span>
-</summary>
-<address>Room 203, New Building<br />
-Chennai Mathematical Institute<br />
-SIPCOT IT Park, Siruseri<br />
-Kelambakkam, Chennai 603103</address>
-</details>
 </section>
 
 </main>
