@@ -698,8 +698,8 @@ var {
 .research-reference,
 .thesis-result {
   color: inherit;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--link) 30%, transparent);
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, var(--link) 85%, transparent);
   text-underline-offset: .17em;
   text-decoration-thickness: 1px;
 }
@@ -1078,6 +1078,14 @@ picture {
   overflow-anchor: none;
   margin-inline-start: .55rem;
   font-size: .84rem;
+}
+/* Give Show more its own line while keeping Show less beside the final citation. */
+.syllabus-readings > ul .inline-toggle:not(
+  [aria-controls="readings-2"], [aria-controls="readings-10"], [aria-controls="readings-12"]
+) {
+  display: flex;
+  margin-inline-start: 0;
+  margin-top: .12rem;
 }
 .syllabus-readings:has(.extra-readings) > ul {
   margin-bottom: .15rem;
