@@ -346,6 +346,15 @@ figcaption {
 .advice-picks {
   margin-bottom: 0;
 }
+.news-list .inline-toggle {
+  display: flex;
+  margin-inline-start: 1.6rem;
+  padding: .18rem 0;
+  overflow-anchor: none;
+  line-height: inherit;
+  white-space: normal;
+  text-align: start;
+}
 .news-more ul,
 .advice-more ul {
   margin-block: 0;
@@ -654,7 +663,8 @@ var {
   padding: .2rem;
   margin: -.2rem;
 }
-#defense-note {
+#defense-note,
+#news-defense-note {
   position: absolute;
   z-index: 4;
   top: 100%;
@@ -669,7 +679,8 @@ var {
   line-height: 1.45;
   text-wrap: pretty;
 }
-#defense-note.above {
+#defense-note.above,
+#news-defense-note.above {
   top: auto;
   bottom: 100%;
 }
@@ -1592,7 +1603,7 @@ picture {
     line-height: 1.4;
   }
   .thesis-more[hidden], .extra-readings[hidden], .publication-overview[hidden],
-  .conference-details[hidden] {
+  .conference-details[hidden], .news-more[hidden] {
     display: block !important;
   }
   :is(.assessment-detail, .postal-details, .topic-description, .lecture-schedule, .news-more)::details-content {

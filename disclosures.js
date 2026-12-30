@@ -7,16 +7,24 @@
   const newsList = document.querySelector('.news-list[data-visible-items]');
   if (newsList) {
     const limit = Number(newsList.dataset.visibleItems);
-    const list = newsList.querySelector('ul');
-    const older = newsList.querySelector('.news-more');
-    const extra = Array.from(list.children).slice(limit);
-    if (extra.length) {
-      older.querySelector('ul').append(...extra);
-      older.querySelector('.read-more').append(' (' + extra.length + ')');
-      older.hidden = false;
-    } else {
-      older.remove();
+    const items = Array.from(newsList.querySelector('ul').children);
+    const older = newsList.querySelector('#older-news');
+    const earlier = newsList.querySelector('#earlier-news');
+
+    // Each count includes everything behind the control, even nested entries.
+    function fillArchive(panel, start, end) {
+      const count = items.length - start;
+      if (count <= 0) {
+        panel.nextElementSibling.remove();
+        panel.remove();
+        return;
+      }
+      panel.querySelector('ul').append(...items.slice(start, end));
+      panel.nextElementSibling.append(' (' + count + ')');
     }
+
+    fillArchive(older, limit, 2 * limit);
+    fillArchive(earlier, 2 * limit);
   }
 
   const advice = document.getElementById('more-advice');
@@ -29,6 +37,8 @@
     const panel = document.getElementById(button.getAttribute('aria-controls'));
     if (!panel) continue;
     const summaryEnd = button.closest('.summary-end');
+    const isNews = panel.classList.contains('news-more');
+    const newsLabel = isNews ? button.textContent : '';
     const isReading = panel.classList.contains('extra-readings');
     const firstListEnd = isReading ? button.parentElement : null;
     const citations = isReading ? panel.querySelectorAll('li') : null;
@@ -36,7 +46,9 @@
     function setOpen(open) {
       panel.hidden = !open;
       button.setAttribute('aria-expanded', String(open));
-      if (isReading) {
+      if (isNews) {
+        button.textContent = open ? button.dataset.collapse : newsLabel;
+      } else if (isReading) {
         const count = citations.length;
         const end = open ? citations[count - 1] : firstListEnd;
         if (button.parentElement !== end) end.append(button);
@@ -52,7 +64,17 @@
     }
     button.addEventListener('click', () => {
       const opening = panel.hidden;
+      if (isNews && !opening) {
+        // Reopening the archive should reveal only the next ten entries.
+        for (const child of sections) {
+          if (child.panel !== panel && panel.contains(child.panel)) child.setOpen(false);
+        }
+      }
       setOpen(opening);
+      if (isNews) {
+        if (!opening) button.scrollIntoView({ block: 'nearest' });
+        else if (button.matches(':focus-visible')) panel.focus({ preventScroll: true });
+      }
       // Keep focus when a control moves, without skipping the newly revealed text.
       if (summaryEnd || isReading) button.focus({ preventScroll: opening });
       syncGroups();
@@ -118,8 +140,7 @@
   }
 
   // Keep the defense note within the viewport, including when the link wraps.
-  const note = document.getElementById('defense-note');
-  if (note) {
+  for (const note of document.querySelectorAll('.defense-resource [role="tooltip"]')) {
     const group = note.parentElement;
     const link = group.querySelector('a');
     function showNote() {
