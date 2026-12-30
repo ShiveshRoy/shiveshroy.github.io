@@ -698,10 +698,15 @@ var {
 .research-reference,
 .thesis-result {
   color: inherit;
+  font-weight: 400;
   text-decoration: underline dotted;
   text-decoration-color: color-mix(in srgb, var(--link) 85%, transparent);
   text-underline-offset: .17em;
   text-decoration-thickness: 1px;
+}
+.research-reference:hover,
+.thesis-result:hover {
+  font-weight: 700;
 }
 .research-reference:is(:hover, :focus-visible),
 .thesis-result:is(:hover, :focus-visible) {
@@ -1397,7 +1402,7 @@ picture {
 .page-talks .footer-inner {
   max-width: calc(var(--text-width) + 2 * var(--page-padding));
 }
-.profile-text p a,
+.profile-text p a:not(.research-reference),
 .news-list li a:not(.resource-link),
 .publication-authors a,
 .publication-context a,
