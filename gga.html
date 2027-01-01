@@ -19,10 +19,28 @@ try {
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=54210ca0b6">
 <link rel="stylesheet" href="site.css?v=5b4f2af771">
 <script src="theme.js?v=9beecdfcfe" defer></script>
-<script src="disclosures.js?v=a710760e39" defer></script>
+<script src="disclosures.js?v=cc2f0b6c7d" defer></script>
 <link rel="stylesheet" href="analytics.css?v=6">
 <script src="analytics.js?v=6" defer></script>
 <style>
+.schedule-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .18rem 1rem;
+}
+.next-lecture {
+  font-size: .96rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.next-lecture svg {
+  width: 1em;
+  height: 1em;
+  margin-left: .22em;
+  vertical-align: -.15em;
+}
 /* Keep the topic and its question aligned as the full-width row opens. */
 .lecture-schedule table { width: 100%; margin-bottom: .75rem; }
 .lecture-schedule .inline-toggle {
@@ -41,6 +59,7 @@ try {
 }
 .lecture-question p:last-child { margin-bottom: 0; }
 @media print {
+  .next-lecture { display: none; }
   .lecture-schedule .lecture-question[hidden] { display: table-row !important; }
 }
 
@@ -106,10 +125,12 @@ try {
 </section><section aria-labelledby="prerequisites"><h2 id="prerequisites">Prerequisites</h2>
 <p>An introductory course in data structures and algorithms is sufficient if you are also familiar with mathematical proofs and basic graph theory. Additional mathematical background will be introduced as needed.</p>
 </section>
-<section aria-labelledby="schedule-heading">
-<!-- Set data-upcoming-question to the question row's id, or leave it empty to start with all questions closed. -->
-<details class="lecture-schedule" id="lecture-schedule" data-upcoming-question="lecture-1-question" open>
-<summary><h2 id="schedule-heading">Lecture Schedule</h2></summary>
+<!-- Set data-upcoming-question to the next question row's id. An empty value hides the link and closes all questions. -->
+<section class="lecture-schedule" id="lecture-schedule" aria-labelledby="schedule-heading" data-upcoming-question="lecture-1-question">
+<div class="schedule-heading">
+  <h2 id="schedule-heading">Lecture Schedule</h2>
+  <a class="next-lecture" hidden>Next lecture (<span></span>)<svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5V17 M4.5 11.5 10 17 15.5 11.5"/></svg></a>
+</div>
 <table aria-labelledby="schedule-heading">
 <thead>
 <tr><th scope="col">Lecture</th><th scope="col">Date</th><th scope="col">Topic</th><th scope="col">Materials</th></tr>
@@ -133,7 +154,6 @@ try {
 </tbody>
 </table>
 <p><strong class="course-accent">Note:</strong> I would encourage you to go through the suggested reading material <span class="course-accent">before each lecture</span>, or at least skim through it to get a sense of the main ideas. This would allow us to spend more time in class exploring why an algorithm works, questioning its assumptions, discussing alternative approaches, and thinking about <span class="course-accent">how we might have discovered it ourselves</span>. Hopefully, we will collectively gain insights that we might miss when reading on our own. Whenever a question to ponder is provided, take a few minutes to <span class="course-accent">think about it before reading</span>.</p>
-</details>
 </section>
 <section id="readings" aria-labelledby="tentative-syllabus"><h2 id="tentative-syllabus">Tentative Syllabus</h2>
 <div class="syllabus-tools">
