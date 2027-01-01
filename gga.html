@@ -166,8 +166,8 @@ try {
   <nav aria-label="Syllabus topics">
     <ol>
       <li><a href="#1-borůvkas-minimum-spanning-tree-algorithm">Borůvka’s Minimum Spanning Tree Algorithm</a></li>
-      <li><a href="#2-biconnectivity-and-triconnectivity">Biconnectivity and Triconnectivity</a></li>
-      <li><a href="#3-block-cut-trees-and-their-applications">Block-Cut Trees and Their Applications</a></li>
+      <li><a href="#2-biconnectivity-and-block-cut-trees">Biconnectivity and Block-Cut Trees</a></li>
+      <li><a href="#3-triconnectivity-and-separation-pairs">Triconnectivity and Separation Pairs</a></li>
       <li><a href="#4-ear-decompositions-and-their-applications">Ear Decompositions and Their Applications</a></li>
       <li><a href="#5-eventarjan-algorithm-for-st-numbering-and-its-applications">Even–Tarjan Algorithm for st-Numbering and Its Applications</a></li>
       <li><a href="#6-pushrelabel-maximum-flow">Push–Relabel Maximum Flow</a></li>
@@ -193,33 +193,19 @@ try {
 <li><a href="https://jeffe.cs.illinois.edu/teaching/algorithms/book/07-mst.pdf#page=3" target="_blank" rel="noopener noreferrer">Jeff Erickson, Chapter 7: Minimum Spanning Trees, Sections 7.2–7.3</a></li>
 </ul>
 </div>
+<!-- The previous biconnectivity and block-cut tree links both lead to Topic 2. -->
 <details class="topic-description" id="description-2">
-<summary><h3 id="2-biconnectivity-and-triconnectivity" class="syllabus-topic"><span class="syllabus-number">2.</span> <span class="syllabus-title">Biconnectivity and Triconnectivity</span></h3></summary>
-<p>How can a depth-first search reveal the connectivity structure of a graph? We will study Tarjan’s linear-time algorithm for computing biconnected components, followed by separation pairs, triconnected components, and the main ideas of the Hopcroft–Tarjan algorithm for triconnected decomposition.</p>
+<summary id="2-biconnectivity-and-triconnectivity"><h3 id="2-biconnectivity-and-block-cut-trees" class="syllabus-topic"><span class="syllabus-number">2.</span> <span class="syllabus-title" id="3-block-cut-trees-and-their-applications">Biconnectivity and Block-Cut Trees</span></h3></summary>
+<p>How can we tell whether two vertices will remain connected after a third vertex is deleted? We will study how Tarjan’s linear-time algorithm finds articulation points and biconnected components in a single depth-first search. We will then see how a block-cut tree helps us answer such connectivity queries.</p>
 </details>
 <div class="syllabus-readings">
 <h4 class="syllabus-reading-label">Suggested reading</h4>
 <ul>
-<li><strong>Biconnectivity:</strong> <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15451-s14/www/LectureNotes/lecture12.pdf" target="_blank" rel="noopener noreferrer">Lecture 12: Graph Algorithms II</a></li>
-<li><strong>Triconnectivity:</strong> <a href="https://www.fim.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/rutter/abschlussarbeiten/2022-Marcel-Posch-MA.pdf#page=34" target="_blank" rel="noopener noreferrer">Marcel Posch, <em>SPQR-Tree Construction via Ear Decompositions</em></a>, Section 5.2.1 and selected portions of Section 5.2.<button type="button" class="inline-toggle" aria-controls="readings-2" aria-describedby="2-biconnectivity-and-triconnectivity" hidden>More readings</button></li>
+<li><strong>Biconnectivity:</strong> <a href="https://www.cs.cmu.edu/~cdm/resources/Tarjan1972-sccs.pdf#page=5" target="_blank" rel="noopener noreferrer">Robert E. Tarjan, <em>Depth-First Search and Linear Graph Algorithms</em></a> (1972), Section 3 (<a href="https://www.cs.cmu.edu/~cdm/resources/Tarjan1972-sccs.pdf#page=8" target="_blank" rel="noopener noreferrer">BICONNECT, p. 153</a>).</li>
+<li><a href="https://www.cs.cmu.edu/afs/cs/academic/class/15451-s14/www/LectureNotes/lecture12.pdf" target="_blank" rel="noopener noreferrer">Lecture 12: Graph Algorithms II</a>. For the stack operations, see Tarjan’s pseudocode above.</li>
+<li><strong>Block-cut trees:</strong> <a href="https://www.math.uni-hamburg.de/home/diestel/books/graph.theory/preview/Ch3.pdf" target="_blank" rel="noopener noreferrer">Reinhard Diestel, Chapter 3: Connectivity</a> (6th ed.), Section 3.1: 2-Connected Graphs and Subgraphs.<button type="button" class="inline-toggle" aria-controls="readings-2" aria-describedby="2-biconnectivity-and-block-cut-trees" hidden>More readings</button></li>
 </ul>
 <div id="readings-2" class="extra-readings">
-<h4 class="syllabus-reading-label">Further reading</h4>
-<ul>
-<li><a href="https://www.cs.cmu.edu/~cdm/resources/Tarjan1972-sccs.pdf#page=5" target="_blank" rel="noopener noreferrer">Robert E. Tarjan, <em>Depth-First Search and Linear Graph Algorithms</em></a> (1972), Section 3: Biconnectivity.</li>
-</ul>
-</div>
-</div>
-<details class="topic-description" id="description-3">
-<summary><h3 id="3-block-cut-trees-and-their-applications" class="syllabus-topic"><span class="syllabus-number">3.</span> <span class="syllabus-title">Block-Cut Trees and Their Applications</span></h3></summary>
-<p>We will explore how the connectivity structure of a connected graph can be represented by a tree and how this representation simplifies questions concerning articulation points, biconnected components, and connectivity under vertex failures.</p>
-</details>
-<div class="syllabus-readings">
-<h4 class="syllabus-reading-label">Suggested reading</h4>
-<ul>
-<li><a href="https://www.math.uni-hamburg.de/home/diestel/books/graph.theory/preview/Ch3.pdf" target="_blank" rel="noopener noreferrer">Reinhard Diestel, Chapter 3: Connectivity</a> (6th ed.), Section 3.1: 2-Connected Graphs and Subgraphs.<button type="button" class="inline-toggle" aria-controls="readings-3" aria-describedby="3-block-cut-trees-and-their-applications" hidden>More readings</button></li>
-</ul>
-<div id="readings-3" class="extra-readings">
 <ul>
 <li><a href="https://people.tamu.edu/~chliu/teaching/spring23math662/2023_01_30.pdf" target="_blank" rel="noopener noreferrer">Chun-Hung Liu, Finding Blocks</a></li>
 </ul>
@@ -228,6 +214,16 @@ try {
 <li><a href="https://usaco.guide/adv/BCC-2CC#biconnected-components" target="_blank" rel="noopener noreferrer">Biconnected Components</a>, connectivity queries under vertex failures.</li>
 </ul>
 </div>
+</div>
+<details class="topic-description" id="description-3">
+<summary><h3 id="3-triconnectivity-and-separation-pairs" class="syllabus-topic"><span class="syllabus-number">3.</span> <span class="syllabus-title">Triconnectivity and Separation Pairs</span></h3></summary>
+<p>Deleting any two nonadjacent vertices disconnects a cycle. How can a linear-time algorithm represent all these separation pairs when there are quadratically many of them? We will study separation pairs, triconnected components, and the main ideas behind the Hopcroft–Tarjan algorithm for triconnected decomposition.</p>
+</details>
+<div class="syllabus-readings">
+<h4 class="syllabus-reading-label">Suggested reading</h4>
+<ul>
+<li><a href="https://www.fim.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/rutter/abschlussarbeiten/2022-Marcel-Posch-MA.pdf#page=34" target="_blank" rel="noopener noreferrer">Marcel Posch, <em>SPQR-Tree Construction via Ear Decompositions</em></a>, Section 5.2.1 and selected portions of Section 5.2.</li>
+</ul>
 </div>
 <details class="topic-description" id="description-4">
 <summary><h3 id="4-ear-decompositions-and-their-applications" class="syllabus-topic"><span class="syllabus-number">4.</span> <span class="syllabus-title">Ear Decompositions and Their Applications</span></h3></summary>
@@ -289,7 +285,7 @@ try {
 <div class="syllabus-readings">
 <h4 class="syllabus-reading-label">Suggested reading</h4>
 <ul>
-<li><a href="https://sites.cs.ucsb.edu/~vigoda/6550/Notes/Lec1.pdf" target="_blank" rel="noopener noreferrer">Eric Vigoda, Lecture 1: Karger’s Min-Cut Algorithm and the Karger–Stein Algorithm</a><button type="button" class="inline-toggle" aria-controls="readings-7" aria-describedby="7-random-contraction-and-minimum-cuts" hidden>More readings</button></li>
+<li><a href="https://sites.cs.ucsb.edu/~vigoda/6550/Notes/Lec1.pdf" target="_blank" rel="noopener noreferrer">Eric Vigoda, Lecture 1: Karger’s Min-Cut Algorithm and the Karger–Stein Algorithm</a>. In <a href="https://sites.cs.ucsb.edu/~vigoda/6550/Notes/Lec1.pdf#page=2" target="_blank" rel="noopener noreferrer">Section 1.2.2</a>, read “minimum degree <var>k</var>” as “minimum degree <em>at least</em> <var>k</var>,” where <var>k</var> is the minimum cut size. Can the inequality be strict?<button type="button" class="inline-toggle" aria-controls="readings-7" aria-describedby="7-random-contraction-and-minimum-cuts" hidden>More readings</button></li>
 </ul>
 <div id="readings-7" class="extra-readings">
 <ul>
