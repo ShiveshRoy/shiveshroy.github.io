@@ -39,6 +39,7 @@
     const summaryEnd = button.closest('.summary-end');
     const isNews = panel.classList.contains('news-more');
     const newsLabel = isNews ? button.textContent : '';
+    const isQuestion = panel.classList.contains('lecture-question');
     const isReading = panel.classList.contains('extra-readings');
     const firstListEnd = isReading ? button.parentElement : null;
     const citations = isReading ? panel.querySelectorAll('li') : null;
@@ -48,6 +49,8 @@
       button.setAttribute('aria-expanded', String(open));
       if (isNews) {
         button.textContent = open ? button.dataset.collapse : newsLabel;
+      } else if (isQuestion) {
+        button.textContent = open ? 'Hide question' : 'Question to ponder';
       } else if (isReading) {
         const count = citations.length;
         const end = open ? citations[count - 1] : firstListEnd;
@@ -81,7 +84,7 @@
     });
     sections.push({ panel, isOpen: () => !panel.hidden, setOpen });
     const schedule = panel.closest('.lecture-schedule');
-    const upcoming = panel.classList.contains('lecture-question') && panel.id === schedule?.dataset.upcomingQuestion;
+    const upcoming = isQuestion && panel.id === schedule?.dataset.upcomingQuestion;
     setOpen(upcoming);
     if (upcoming) connectNextLecture(schedule, button, setOpen);
     button.hidden = false;
