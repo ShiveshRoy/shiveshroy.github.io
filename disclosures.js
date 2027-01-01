@@ -80,7 +80,8 @@
       syncGroups();
     });
     sections.push({ panel, isOpen: () => !panel.hidden, setOpen });
-    setOpen(false);
+    const schedule = panel.closest('.lecture-schedule');
+    setOpen(panel.classList.contains('lecture-question') && panel.id === schedule?.dataset.upcomingQuestion);
     button.hidden = false;
   }
 
