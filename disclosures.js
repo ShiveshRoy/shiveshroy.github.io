@@ -81,7 +81,9 @@
     });
     sections.push({ panel, isOpen: () => !panel.hidden, setOpen });
     const schedule = panel.closest('.lecture-schedule');
-    setOpen(panel.classList.contains('lecture-question') && panel.id === schedule?.dataset.upcomingQuestion);
+    const upcoming = panel.classList.contains('lecture-question') && panel.id === schedule?.dataset.upcomingQuestion;
+    setOpen(upcoming);
+    if (upcoming) connectNextLecture(schedule, button, setOpen);
     button.hidden = false;
   }
 
@@ -127,6 +129,43 @@
   connectGroup('.all-descriptions', matching('topic-description'), ' descriptions');
   const pageToggle = document.querySelector('.page-toggle');
   connectGroup('.page-toggle', sections, ' sections');
+
+  // Use the same designated question for both the initial state and the schedule shortcut.
+  function connectNextLecture(schedule, button, setOpen) {
+    const link = schedule.querySelector('.next-lecture');
+    const row = button.closest('tr');
+    const date = row?.querySelector('time');
+    if (!link || !date) return;
+
+    if (!row.id) row.id = 'next-lecture';
+    row.tabIndex = -1;
+    link.href = '#' + row.id;
+    link.querySelector('span').textContent = date.textContent.trim();
+    link.hidden = false;
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.defaultPrevented) return;
+      event.preventDefault();
+      setOpen(true);
+      syncGroups();
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.focus({ preventScroll: true });
+      // The sticky desktop header can wrap onto two lines on narrower screens.
+      const header = document.querySelector('.site-header');
+      const inset = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+      window.scrollTo({
+        top: window.scrollY + row.getBoundingClientRect().top - inset - 16,
+        behavior: reduced ? 'auto' : 'smooth'
+      });
+
+      // Keep a soft golden tint visible during the jump, then let it fade.
+      const tint = 'rgba(242, 202, 128, 0.18)';
+      row.animate([
+        { backgroundColor: tint },
+        { backgroundColor: tint, offset: 0.35 },
+        { backgroundColor: 'transparent' }
+      ], 1500);
+    });
+  }
 
   // Both header tooltips support Escape, pointer hover and keyboard focus.
   for (const trigger of document.querySelectorAll('.page-toggle, .links-nav')) {
@@ -239,7 +278,7 @@
       syncGroups();
     }
     const section = id === 'postal-address' ? document.getElementById('address-details')
-      : target.closest('.assessment-detail, .postal-details, .topic-description, .lecture-schedule');
+      : target.closest('.assessment-detail, .postal-details, .topic-description, details.lecture-schedule');
     if (!section) return;
     section.open = true;
     if (section.classList.contains('topic-description')) {
