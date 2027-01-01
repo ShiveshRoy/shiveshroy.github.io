@@ -23,6 +23,22 @@ try {
 <link rel="stylesheet" href="analytics.css?v=6">
 <script src="analytics.js?v=6" defer></script>
 <style>
+/* Keep the topic and its question aligned as the full-width row opens. */
+.lecture-schedule table { width: 100%; margin-bottom: .75rem; }
+.lecture-schedule .inline-toggle {
+  display: flex;
+  margin: .15rem 0 0;
+  white-space: normal;
+  text-align: left;
+}
+.lecture-schedule tr:has(+ .lecture-question) { border-bottom: 0; }
+.lecture-schedule .lecture-question td { white-space: normal; }
+.lecture-question p { margin-bottom: .45rem; }
+.lecture-question p:last-child { margin-bottom: 0; }
+@media print {
+  .lecture-schedule .lecture-question[hidden] { display: table-row !important; }
+}
+
 /* Reading lists nested under the existing syllabus descriptions. */
 .syllabus-readings {
   margin: -.12rem 0 .95rem 2.5rem;
@@ -96,11 +112,21 @@ try {
 <tr>
   <th scope="row">1</th>
   <td><time datetime="2027-01-04">January 4</time></td>
-  <td><a href="#1-borůvkas-minimum-spanning-tree-algorithm">Borůvka’s Minimum Spanning Tree Algorithm</a></td>
-  <td><a href="https://jeffe.cs.illinois.edu/teaching/algorithms/book/07-mst.pdf#page=3" target="_blank" rel="noopener noreferrer" aria-label="Reading for Lecture 1, Erickson, Sections 7.2–7.3 (PDF)">Reading</a></td>
+  <td>
+    <a href="#1-borůvkas-minimum-spanning-tree-algorithm">Borůvka’s Minimum Spanning Tree Algorithm</a>
+    <button type="button" class="inline-toggle" aria-controls="lecture-1-question" hidden>Question to ponder</button>
+  </td>
+  <td><a href="https://jeffe.cs.illinois.edu/teaching/algorithms/book/07-mst.pdf#page=5" target="_blank" rel="noopener noreferrer" aria-label="Erickson, Section 7.3 (PDF, page 5)">Erickson, Section 7.3</a></td>
+</tr>
+<tr class="lecture-question" id="lecture-1-question">
+  <td colspan="4">
+    <p>Prim’s and Kruskal’s algorithms make one greedy choice at a time. Can we safely make several greedy choices simultaneously?</p>
+    <p>For instance, suppose every vertex of a connected, weighted graph independently chooses an incident edge of minimum weight. Must there exist a minimum spanning tree containing all the chosen edges? Does your answer change if all edge weights are distinct?</p>
+  </td>
 </tr>
 </tbody>
 </table>
+<p>I would encourage you to go through the suggested reading material before each lecture, or at least skim through it to get a sense of the main ideas. This would allow us to spend more time in class exploring why an algorithm works, questioning its assumptions, discussing alternative approaches, and thinking about <span class="course-accent">how we might have discovered it ourselves</span>. Hopefully, we will collectively gain insights that we might miss when reading on our own.</p>
 </details>
 </section>
 <section id="readings" aria-labelledby="tentative-syllabus"><h2 id="tentative-syllabus">Tentative Syllabus</h2>
